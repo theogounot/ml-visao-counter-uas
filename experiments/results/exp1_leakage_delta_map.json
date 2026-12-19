@@ -1,0 +1,1019 @@
+{
+  "subset_sizes": {
+    "naive_test_all": 889,
+    "naive_test_contaminated": 0,
+    "naive_test_leakfree": 889,
+    "clean_test": 3091,
+    "common_heldout": 338
+  },
+  "evaluations": [
+    {
+      "num_images": 889,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9354232564610342,
+      "mAP50_95": 0.5052298555714799,
+      "AP_tiny": 0.42096399857107325,
+      "AP50_tiny": 0.8027414122180119,
+      "AP_small": 0.38376154971320003,
+      "AP50_small": 0.9353885039237797,
+      "AP_medium": 0.5502550963471603,
+      "AP50_medium": 0.951899188141006,
+      "precision": 0.92,
+      "recall": 0.8885209713024282,
+      "f1": 0.9039865244244806,
+      "far_per_image": 0.07874015748031496,
+      "per_class": {
+        "drone": {
+          "precision": 0.9205702647657841,
+          "recall": 0.8593155893536122,
+          "f1": 0.8888888888888888,
+          "tp": 452,
+          "fp": 39,
+          "fn": 74,
+          "support": 526,
+          "AP50": 0.9285206670461205,
+          "AP50_95": 0.3997050661039751
+        },
+        "bird": {
+          "precision": 0.9192708333333334,
+          "recall": 0.9289473684210526,
+          "f1": 0.9240837696335079,
+          "tp": 353,
+          "fp": 31,
+          "fn": 27,
+          "support": 380,
+          "AP50": 0.9423258458759479,
+          "AP50_95": 0.6107546450389848
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9354232564610342,
+          "mAP50_95": 0.5052298555714799,
+          "per_class_AP50": {
+            "drone": 0.9285206670461205,
+            "bird": 0.9423258458759479
+          },
+          "per_class_AP50_95": {
+            "drone": 0.3997050661039751,
+            "bird": 0.6107546450389848
+          },
+          "gt_counts": {
+            "drone": 526,
+            "bird": 380
+          },
+          "total_gt": 906
+        },
+        "tiny": {
+          "mAP50": 0.8027414122180119,
+          "mAP50_95": 0.42096399857107325,
+          "per_class_AP50": {
+            "drone": 0.7341956957231526,
+            "bird": 0.8712871287128713
+          },
+          "per_class_AP50_95": {
+            "drone": 0.2902204350815927,
+            "bird": 0.5517075620605538
+          },
+          "gt_counts": {
+            "drone": 73,
+            "bird": 8
+          },
+          "total_gt": 81
+        },
+        "small": {
+          "mAP50": 0.9353885039237797,
+          "mAP50_95": 0.38376154971320003,
+          "per_class_AP50": {
+            "drone": 0.9320041768518273,
+            "bird": 0.9387728309957322
+          },
+          "per_class_AP50_95": {
+            "drone": 0.19336876353600152,
+            "bird": 0.5741543358903985
+          },
+          "gt_counts": {
+            "drone": 117,
+            "bird": 30
+          },
+          "total_gt": 147
+        },
+        "medium": {
+          "mAP50": 0.951899188141006,
+          "mAP50_95": 0.5502550963471603,
+          "per_class_AP50": {
+            "drone": 0.956630227415649,
+            "bird": 0.9471681488663631
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4803705885494402,
+            "bird": 0.6201396041448803
+          },
+          "gt_counts": {
+            "drone": 336,
+            "bird": 342
+          },
+          "total_gt": 678
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            452,
+            0,
+            74
+          ],
+          [
+            0,
+            353,
+            27
+          ],
+          [
+            39,
+            31,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_naive/train/weights/best.pt",
+      "data_yaml": "./runs/exp1_eval_subsets/naive_test_all.yaml",
+      "eval_time_sec": 8.4873,
+      "ms_per_image": 9.547,
+      "fps": 104.74,
+      "eval_set": "naive_test_all",
+      "model_name": "yolo26s_mendeley_naive"
+    },
+    {
+      "num_images": 889,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9354232564610342,
+      "mAP50_95": 0.5052298555714799,
+      "AP_tiny": 0.42096399857107325,
+      "AP50_tiny": 0.8027414122180119,
+      "AP_small": 0.38376154971320003,
+      "AP50_small": 0.9353885039237797,
+      "AP_medium": 0.5502550963471603,
+      "AP50_medium": 0.951899188141006,
+      "precision": 0.92,
+      "recall": 0.8885209713024282,
+      "f1": 0.9039865244244806,
+      "far_per_image": 0.07874015748031496,
+      "per_class": {
+        "drone": {
+          "precision": 0.9205702647657841,
+          "recall": 0.8593155893536122,
+          "f1": 0.8888888888888888,
+          "tp": 452,
+          "fp": 39,
+          "fn": 74,
+          "support": 526,
+          "AP50": 0.9285206670461205,
+          "AP50_95": 0.3997050661039751
+        },
+        "bird": {
+          "precision": 0.9192708333333334,
+          "recall": 0.9289473684210526,
+          "f1": 0.9240837696335079,
+          "tp": 353,
+          "fp": 31,
+          "fn": 27,
+          "support": 380,
+          "AP50": 0.9423258458759479,
+          "AP50_95": 0.6107546450389848
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9354232564610342,
+          "mAP50_95": 0.5052298555714799,
+          "per_class_AP50": {
+            "drone": 0.9285206670461205,
+            "bird": 0.9423258458759479
+          },
+          "per_class_AP50_95": {
+            "drone": 0.3997050661039751,
+            "bird": 0.6107546450389848
+          },
+          "gt_counts": {
+            "drone": 526,
+            "bird": 380
+          },
+          "total_gt": 906
+        },
+        "tiny": {
+          "mAP50": 0.8027414122180119,
+          "mAP50_95": 0.42096399857107325,
+          "per_class_AP50": {
+            "drone": 0.7341956957231526,
+            "bird": 0.8712871287128713
+          },
+          "per_class_AP50_95": {
+            "drone": 0.2902204350815927,
+            "bird": 0.5517075620605538
+          },
+          "gt_counts": {
+            "drone": 73,
+            "bird": 8
+          },
+          "total_gt": 81
+        },
+        "small": {
+          "mAP50": 0.9353885039237797,
+          "mAP50_95": 0.38376154971320003,
+          "per_class_AP50": {
+            "drone": 0.9320041768518273,
+            "bird": 0.9387728309957322
+          },
+          "per_class_AP50_95": {
+            "drone": 0.19336876353600152,
+            "bird": 0.5741543358903985
+          },
+          "gt_counts": {
+            "drone": 117,
+            "bird": 30
+          },
+          "total_gt": 147
+        },
+        "medium": {
+          "mAP50": 0.951899188141006,
+          "mAP50_95": 0.5502550963471603,
+          "per_class_AP50": {
+            "drone": 0.956630227415649,
+            "bird": 0.9471681488663631
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4803705885494402,
+            "bird": 0.6201396041448803
+          },
+          "gt_counts": {
+            "drone": 336,
+            "bird": 342
+          },
+          "total_gt": 678
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            452,
+            0,
+            74
+          ],
+          [
+            0,
+            353,
+            27
+          ],
+          [
+            39,
+            31,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_naive/train/weights/best.pt",
+      "data_yaml": "./runs/exp1_eval_subsets/naive_test_leakfree.yaml",
+      "eval_time_sec": 4.9584,
+      "ms_per_image": 5.578,
+      "fps": 179.29,
+      "eval_set": "naive_test_leakfree",
+      "model_name": "yolo26s_mendeley_naive"
+    },
+    {
+      "num_images": 338,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.565301417448291,
+      "mAP50_95": 0.20425872886820612,
+      "AP_tiny": 0.0,
+      "AP50_tiny": 0.0,
+      "AP_small": 0.20920366230171406,
+      "AP50_small": 0.5201213669754072,
+      "AP_medium": 0.20967180323996132,
+      "AP50_medium": 0.5745258593928382,
+      "precision": 0.527536231884058,
+      "recall": 0.5185185185185185,
+      "f1": 0.5229885057471265,
+      "far_per_image": 0.4822485207100592,
+      "per_class": {
+        "drone": {
+          "precision": 0.956989247311828,
+          "recall": 0.9888888888888889,
+          "f1": 0.9726775956284154,
+          "tp": 89,
+          "fp": 4,
+          "fn": 1,
+          "support": 90,
+          "AP50": 0.9801980198019802,
+          "AP50_95": 0.3253434109375895
+        },
+        "bird": {
+          "precision": 0.36904761904761907,
+          "recall": 0.3563218390804598,
+          "f1": 0.3625730994152047,
+          "tp": 93,
+          "fp": 159,
+          "fn": 168,
+          "support": 261,
+          "AP50": 0.15040481509460174,
+          "AP50_95": 0.08317404679882275
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.565301417448291,
+          "mAP50_95": 0.20425872886820612,
+          "per_class_AP50": {
+            "drone": 0.9801980198019802,
+            "bird": 0.15040481509460174
+          },
+          "per_class_AP50_95": {
+            "drone": 0.3253434109375895,
+            "bird": 0.08317404679882275
+          },
+          "gt_counts": {
+            "drone": 90,
+            "bird": 261
+          },
+          "total_gt": 351
+        },
+        "tiny": {
+          "mAP50": 0.0,
+          "mAP50_95": 0.0,
+          "per_class_AP50": {
+            "drone": null,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": null,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 0,
+            "bird": 11
+          },
+          "total_gt": 11
+        },
+        "small": {
+          "mAP50": 0.5201213669754072,
+          "mAP50_95": 0.20920366230171406,
+          "per_class_AP50": {
+            "drone": 1.0,
+            "bird": 0.04024273395081444
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4006600660066007,
+            "bird": 0.017747258596827426
+          },
+          "gt_counts": {
+            "drone": 2,
+            "bird": 22
+          },
+          "total_gt": 24
+        },
+        "medium": {
+          "mAP50": 0.5745258593928382,
+          "mAP50_95": 0.20967180323996132,
+          "per_class_AP50": {
+            "drone": 0.9801980198019802,
+            "bird": 0.1688536989836961
+          },
+          "per_class_AP50_95": {
+            "drone": 0.3251050091760954,
+            "bird": 0.09423859730382722
+          },
+          "gt_counts": {
+            "drone": 88,
+            "bird": 228
+          },
+          "total_gt": 316
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            89,
+            0,
+            1
+          ],
+          [
+            0,
+            93,
+            168
+          ],
+          [
+            4,
+            159,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_naive/train/weights/best.pt",
+      "data_yaml": "./runs/exp1_eval_subsets/common_heldout.yaml",
+      "eval_time_sec": 2.2861,
+      "ms_per_image": 6.764,
+      "fps": 147.85,
+      "eval_set": "common_heldout",
+      "model_name": "yolo26s_mendeley_naive"
+    },
+    {
+      "num_images": 3091,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9428502528882832,
+      "mAP50_95": 0.7488365609089592,
+      "AP_tiny": 0.315783088363317,
+      "AP50_tiny": 0.5998703445206104,
+      "AP_small": 0.6295023784725657,
+      "AP50_small": 0.8957027370847015,
+      "AP_medium": 0.8065408760665755,
+      "AP50_medium": 0.9680107791165776,
+      "precision": 0.902534965034965,
+      "recall": 0.8996841302690338,
+      "f1": 0.9011072928598701,
+      "far_per_image": 0.28857974765448074,
+      "per_class": {
+        "drone": {
+          "precision": 0.9138728323699422,
+          "recall": 0.881107189299647,
+          "f1": 0.8971909581008229,
+          "tp": 4743,
+          "fp": 447,
+          "fn": 640,
+          "support": 5383,
+          "AP50": 0.9472949176134051,
+          "AP50_95": 0.6713306216323354
+        },
+        "bird": {
+          "precision": 0.8876829883897022,
+          "recall": 0.926013691416535,
+          "f1": 0.9064432989690722,
+          "tp": 3517,
+          "fp": 445,
+          "fn": 281,
+          "support": 3798,
+          "AP50": 0.9384055881631612,
+          "AP50_95": 0.8263425001855831
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9428502528882832,
+          "mAP50_95": 0.7488365609089592,
+          "per_class_AP50": {
+            "drone": 0.9472949176134051,
+            "bird": 0.9384055881631612
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6713306216323354,
+            "bird": 0.8263425001855831
+          },
+          "gt_counts": {
+            "drone": 5383,
+            "bird": 3798
+          },
+          "total_gt": 9181
+        },
+        "tiny": {
+          "mAP50": 0.5998703445206104,
+          "mAP50_95": 0.315783088363317,
+          "per_class_AP50": {
+            "drone": 0.5613027277296627,
+            "bird": 0.638437961311558
+          },
+          "per_class_AP50_95": {
+            "drone": 0.2417537707984143,
+            "bird": 0.38981240592821964
+          },
+          "gt_counts": {
+            "drone": 554,
+            "bird": 81
+          },
+          "total_gt": 635
+        },
+        "small": {
+          "mAP50": 0.8957027370847015,
+          "mAP50_95": 0.6295023784725657,
+          "per_class_AP50": {
+            "drone": 0.8967665325344323,
+            "bird": 0.8946389416349706
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5330299616297888,
+            "bird": 0.7259747953153428
+          },
+          "gt_counts": {
+            "drone": 1292,
+            "bird": 693
+          },
+          "total_gt": 1985
+        },
+        "medium": {
+          "mAP50": 0.9680107791165776,
+          "mAP50_95": 0.8065408760665755,
+          "per_class_AP50": {
+            "drone": 0.9816619148009942,
+            "bird": 0.9543596434321611
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7550446186361064,
+            "bird": 0.8580371334970446
+          },
+          "gt_counts": {
+            "drone": 3537,
+            "bird": 3024
+          },
+          "total_gt": 6561
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            4743,
+            0,
+            640
+          ],
+          [
+            0,
+            3517,
+            281
+          ],
+          [
+            447,
+            445,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_clean/train/weights/best.pt",
+      "data_yaml": "./runs/exp1_eval_subsets/clean_test.yaml",
+      "eval_time_sec": 17.9314,
+      "ms_per_image": 5.801,
+      "fps": 172.38,
+      "eval_set": "clean_test",
+      "model_name": "yolo26s_mendeley_clean"
+    },
+    {
+      "num_images": 338,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.5866956252549608,
+      "mAP50_95": 0.340005935723912,
+      "AP_tiny": 0.0,
+      "AP50_tiny": 0.0,
+      "AP_small": 0.32257045481908125,
+      "AP50_small": 0.5126618977719244,
+      "AP_medium": 0.3473744483025967,
+      "AP50_medium": 0.6006518132414553,
+      "precision": 0.5610561056105611,
+      "recall": 0.4843304843304843,
+      "f1": 0.5198776758409785,
+      "far_per_image": 0.39349112426035504,
+      "per_class": {
+        "drone": {
+          "precision": 1.0,
+          "recall": 0.9888888888888889,
+          "f1": 0.9944134078212291,
+          "tp": 89,
+          "fp": 0,
+          "fn": 1,
+          "support": 90,
+          "AP50": 0.9907434530435291,
+          "AP50_95": 0.5867609405741386
+        },
+        "bird": {
+          "precision": 0.37850467289719625,
+          "recall": 0.3103448275862069,
+          "f1": 0.34105263157894733,
+          "tp": 81,
+          "fp": 133,
+          "fn": 180,
+          "support": 261,
+          "AP50": 0.1826477974663924,
+          "AP50_95": 0.0932509308736854
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.5866956252549608,
+          "mAP50_95": 0.340005935723912,
+          "per_class_AP50": {
+            "drone": 0.9907434530435291,
+            "bird": 0.1826477974663924
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5867609405741386,
+            "bird": 0.0932509308736854
+          },
+          "gt_counts": {
+            "drone": 90,
+            "bird": 261
+          },
+          "total_gt": 351
+        },
+        "tiny": {
+          "mAP50": 0.0,
+          "mAP50_95": 0.0,
+          "per_class_AP50": {
+            "drone": null,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": null,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 0,
+            "bird": 11
+          },
+          "total_gt": 11
+        },
+        "small": {
+          "mAP50": 0.5126618977719244,
+          "mAP50_95": 0.32257045481908125,
+          "per_class_AP50": {
+            "drone": 1.0,
+            "bird": 0.025323795543848834
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6252475247524752,
+            "bird": 0.019893384885687246
+          },
+          "gt_counts": {
+            "drone": 2,
+            "bird": 22
+          },
+          "total_gt": 24
+        },
+        "medium": {
+          "mAP50": 0.6006518132414553,
+          "mAP50_95": 0.3473744483025967,
+          "per_class_AP50": {
+            "drone": 0.9953508394317693,
+            "bird": 0.20595278705114145
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5898676823118965,
+            "bird": 0.10488121429329693
+          },
+          "gt_counts": {
+            "drone": 88,
+            "bird": 228
+          },
+          "total_gt": 316
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            89,
+            0,
+            1
+          ],
+          [
+            0,
+            81,
+            180
+          ],
+          [
+            0,
+            133,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_clean/train/weights/best.pt",
+      "data_yaml": "./runs/exp1_eval_subsets/common_heldout.yaml",
+      "eval_time_sec": 2.5729,
+      "ms_per_image": 7.612,
+      "fps": 131.37,
+      "eval_set": "common_heldout",
+      "model_name": "yolo26s_mendeley_clean"
+    },
+    {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.12220963870812658,
+      "mAP50_95": 0.042962734432509274,
+      "AP_tiny": 0.022985878662285082,
+      "AP50_tiny": 0.06793176405062026,
+      "AP_small": 0.17308378745747702,
+      "AP50_small": 0.4736435577786642,
+      "AP_medium": 0.0857150008555001,
+      "AP50_medium": 0.18845411184465485,
+      "precision": 0.4003189792663477,
+      "recall": 0.11180400890868597,
+      "f1": 0.17479108635097493,
+      "far_per_image": 0.1640909090909091,
+      "per_class": {
+        "drone": {
+          "precision": 0.540948275862069,
+          "recall": 0.11180400890868597,
+          "f1": 0.18530823181985973,
+          "tp": 251,
+          "fp": 213,
+          "fn": 1994,
+          "support": 2245,
+          "AP50": 0.12220963870812658,
+          "AP50_95": 0.042962734432509274
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 163,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.12220963870812658,
+          "mAP50_95": 0.042962734432509274,
+          "per_class_AP50": {
+            "drone": 0.12220963870812658,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.042962734432509274,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.06793176405062026,
+          "mAP50_95": 0.022985878662285082,
+          "per_class_AP50": {
+            "drone": 0.06793176405062026,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.022985878662285082,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.4736435577786642,
+          "mAP50_95": 0.17308378745747702,
+          "per_class_AP50": {
+            "drone": 0.4736435577786642,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.17308378745747702,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.18845411184465485,
+          "mAP50_95": 0.0857150008555001,
+          "per_class_AP50": {
+            "drone": 0.18845411184465485,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.0857150008555001,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            251,
+            15,
+            1979
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            213,
+            148,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_naive/train/weights/best.pt",
+      "data_yaml": "./data/processed/dut_eval/data.yaml",
+      "eval_time_sec": 29.1082,
+      "ms_per_image": 13.231,
+      "fps": 75.58,
+      "eval_set": "dut_test_external",
+      "model_name": "yolo26s_mendeley_naive"
+    },
+    {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.24665052045620028,
+      "mAP50_95": 0.1068577724365412,
+      "AP_tiny": 0.036501755737041876,
+      "AP50_tiny": 0.10650828568030049,
+      "AP_small": 0.32634556961612515,
+      "AP50_small": 0.6950385712916937,
+      "AP_medium": 0.298535063923631,
+      "AP50_medium": 0.6076816321142002,
+      "precision": 0.5505882352941176,
+      "recall": 0.20846325167037863,
+      "f1": 0.30242326332794833,
+      "far_per_image": 0.16954545454545455,
+      "per_class": {
+        "drone": {
+          "precision": 0.7597402597402597,
+          "recall": 0.20846325167037863,
+          "f1": 0.3271583362460678,
+          "tp": 468,
+          "fp": 148,
+          "fn": 1777,
+          "support": 2245,
+          "AP50": 0.24665052045620028,
+          "AP50_95": 0.1068577724365412
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 234,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.24665052045620028,
+          "mAP50_95": 0.1068577724365412,
+          "per_class_AP50": {
+            "drone": 0.24665052045620028,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.1068577724365412,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.10650828568030049,
+          "mAP50_95": 0.036501755737041876,
+          "per_class_AP50": {
+            "drone": 0.10650828568030049,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.036501755737041876,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.6950385712916937,
+          "mAP50_95": 0.32634556961612515,
+          "per_class_AP50": {
+            "drone": 0.6950385712916937,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.32634556961612515,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.6076816321142002,
+          "mAP50_95": 0.298535063923631,
+          "per_class_AP50": {
+            "drone": 0.6076816321142002,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.298535063923631,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            468,
+            9,
+            1768
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            148,
+            225,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp1_mendeley_clean/train/weights/best.pt",
+      "data_yaml": "./data/processed/dut_eval/data.yaml",
+      "eval_time_sec": 29.3398,
+      "ms_per_image": 13.336,
+      "fps": 74.98,
+      "eval_set": "dut_test_external",
+      "model_name": "yolo26s_mendeley_clean"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Unified taxonomy & dataset policy for Counter-UAS
+names:
+  0: drone
+  1: bird
+
+taxonomy:
+  drone_aliases: ["uav", "drone", "quadcopter", "multirotor", "fixedwing", "1"]
+  bird_aliases: ["bird", "ave", "0"]
+
+size_buckets:
+  tiny_max_area_ratio: 0.01     # < 1% of image area
+  small_max_area_ratio: 0.05    # 1% - 5% of image area
+
+leakage_audit:
+  embedding_model: "facebook/dinov2-small"
+  cosine_similarity_threshold: 0.92
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  seed: 42
+
+anti_shortcut:
+  copy_paste_small_birds_ratio: 0.25
+  hard_negative_ratio: 0.08
+  anti_uav_train_frame_stride: 12
+
+regimes:
+  rgb_unified:
+    description: "DUT Anti-UAV + Mendeley (deduplicated) + Det-Fly + Anti-UAV RGB + multi-scale birds + hard negatives"
+    modalities: ["rgb"]
+    classes: [0, 1]
+  ir_specialist:
+    description: "Anti-UAV IR (from scratch vs transfer-learned from rgb_unified)"
+    modalities: ["ir"]
+    classes: [0]
+  rgb_ir_unified:
+    description: "Balanced union of rgb_unified and Anti-UAV IR (3-channel grayscale)"
+    modalities: ["rgb", "ir"]
+    classes: [0, 1]

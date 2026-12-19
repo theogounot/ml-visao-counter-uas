@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Course PDFs (large read-only reference files)
+aulas/
+
+# Datasets & large artifacts (never commit raw data or large weights)
+data/raw/
+data/processed/
+data/external/
+/datasets/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Training runs & temporary outputs
+runs/
+outputs/
+wandb/
+mlruns/
+logs/
+*.log
+incidents/
+*.mp4
+*.avi
+*.mov
+*.mkv
+!docs/assets/*.gif
+!docs/assets/*.png
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+weights/
+
+# TTS voice binary & LaTeX build artifacts
+*.bin
+docs/report/*.aux
+docs/report/*.bbl
+docs/report/*.blg
+docs/report/*.out
+docs/report/*.toc
+docs/report/*.fls
+docs/report/*.fdb_latexmk
+docs/video/clips/*.png

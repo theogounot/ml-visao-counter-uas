@@ -1,0 +1,69 @@
+# Counter-UAS Week 3 C2 Tactical Demo & Benchmark Configuration
+seed: 42
+
+spectral:
+  auto_detect: true
+  ir_saturation_threshold: 12.0
+  denoising_mode: "none"
+
+detection:
+  rgb_model: "yolo26s"
+  ir_model: "yolo26s"
+  imgsz: 1280
+  ir_imgsz: 640
+  conf_threshold: 0.25
+  low_conf_threshold: 0.10
+  sahi:
+    mode: "none"
+    slice_height: 640
+    slice_width: 640
+    overlap_ratio: 0.20
+    keyframe_interval: 5
+    roi_margin_scale: 2.8
+
+tracking:
+  algorithm: "botsort"
+  confirm_hits: 3
+  confirm_window: 5
+  max_age: 30
+  class_ema_alpha: 0.35
+
+temporal:
+  model: "lift_track"
+  history_len: 16
+  horizon_len: 15
+  looped_k_min: 2
+  looped_k_max: 8
+  ambiguity_entropy_threshold: 0.45
+  cfm_num_samples: 16
+  cfm_ode_steps: 4
+
+geofencing:
+  buffer_zone:
+    - [0.16, 0.16]
+    - [0.84, 0.16]
+    - [0.84, 0.84]
+    - [0.16, 0.84]
+  critical_zone:
+    - [0.33, 0.33]
+    - [0.67, 0.33]
+    - [0.67, 0.67]
+    - [0.33, 0.67]
+  warning_tti_sec: 5.0
+  critical_tti_sec: 2.0
+  warning_intrusion_prob: 0.35
+  critical_intrusion_prob: 0.70
+  near_margin: 0.08
+
+telemetry:
+  output_dir: "incidents"
+  save_crops: true
+  crop_zoom: 4
+  save_sqlite: true
+  save_jsonl: true
+
+visualization:
+  draw_hud: true
+  draw_cfm_cone: true
+  draw_pip_crop: true
+  draw_telemetry_panel: true

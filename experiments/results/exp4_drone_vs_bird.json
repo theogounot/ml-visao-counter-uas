@@ -1,0 +1,2618 @@
+[
+  {
+    "model": "yolo26s_drone_only_640",
+    "regime": "Drone-Only (No Bird)",
+    "imgsz": 640,
+    "mendeley_metrics": {
+      "num_images": 3091,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.029808991914342883,
+      "mAP50_95": 0.007749832583599276,
+      "AP_tiny": 0.016322844056067647,
+      "AP50_tiny": 0.07032881080407252,
+      "AP_small": 0.006876846394597606,
+      "AP50_small": 0.02275968691934354,
+      "AP_medium": 0.012057381799206155,
+      "AP50_medium": 0.03288916794892929,
+      "precision": 0.3011797362942401,
+      "recall": 0.04727153904803398,
+      "f1": 0.08171719073620785,
+      "far_per_image": 0.3054027822711097,
+      "per_class": {
+        "drone": {
+          "precision": 0.3011797362942401,
+          "recall": 0.08062418725617686,
+          "f1": 0.1271981242672919,
+          "tp": 434,
+          "fp": 1007,
+          "fn": 4949,
+          "support": 5383,
+          "AP50": 0.059617983828685765,
+          "AP50_95": 0.015499665167198551
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3798,
+          "support": 3798,
+          "AP50": 0.0,
+          "AP50_95": 0.0
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.029808991914342883,
+          "mAP50_95": 0.007749832583599276,
+          "per_class_AP50": {
+            "drone": 0.059617983828685765,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.015499665167198551,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 5383,
+            "bird": 3798
+          },
+          "total_gt": 9181
+        },
+        "tiny": {
+          "mAP50": 0.07032881080407252,
+          "mAP50_95": 0.016322844056067647,
+          "per_class_AP50": {
+            "drone": 0.14065762160814504,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.03264568811213529,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 554,
+            "bird": 81
+          },
+          "total_gt": 635
+        },
+        "small": {
+          "mAP50": 0.02275968691934354,
+          "mAP50_95": 0.006876846394597606,
+          "per_class_AP50": {
+            "drone": 0.04551937383868708,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.013753692789195212,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 1292,
+            "bird": 693
+          },
+          "total_gt": 1985
+        },
+        "medium": {
+          "mAP50": 0.03288916794892929,
+          "mAP50_95": 0.012057381799206155,
+          "per_class_AP50": {
+            "drone": 0.06577833589785859,
+            "bird": 0.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.02411476359841231,
+            "bird": 0.0
+          },
+          "gt_counts": {
+            "drone": 3537,
+            "bird": 3024
+          },
+          "total_gt": 6561
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            434,
+            0,
+            4949
+          ],
+          [
+            63,
+            0,
+            3735
+          ],
+          [
+            944,
+            0,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp4_rgb_drone_only_640/train/weights/best.pt",
+      "data_yaml": "./data/processed/mendeley_clean/data.yaml",
+      "eval_time_sec": 24.5004,
+      "ms_per_image": 7.926,
+      "fps": 126.16
+    },
+    "dut_test_metrics": {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9449390603527423,
+      "mAP50_95": 0.609409267733626,
+      "AP_tiny": 0.5820216241594373,
+      "AP50_tiny": 0.9441414479861695,
+      "AP_small": 0.7259143687815414,
+      "AP50_small": 0.9691412580916983,
+      "AP_medium": 0.6256486057007449,
+      "AP50_medium": 0.9454657965748082,
+      "precision": 0.9484253765403925,
+      "recall": 0.9256124721603564,
+      "f1": 0.9368800721370605,
+      "far_per_image": 0.05136363636363636,
+      "per_class": {
+        "drone": {
+          "precision": 0.9484253765403925,
+          "recall": 0.9256124721603564,
+          "f1": 0.9368800721370605,
+          "tp": 2078,
+          "fp": 113,
+          "fn": 167,
+          "support": 2245,
+          "AP50": 0.9449390603527423,
+          "AP50_95": 0.609409267733626
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9449390603527423,
+          "mAP50_95": 0.609409267733626,
+          "per_class_AP50": {
+            "drone": 0.9449390603527423,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.609409267733626,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.9441414479861695,
+          "mAP50_95": 0.5820216241594373,
+          "per_class_AP50": {
+            "drone": 0.9441414479861695,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5820216241594373,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.9691412580916983,
+          "mAP50_95": 0.7259143687815414,
+          "per_class_AP50": {
+            "drone": 0.9691412580916983,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7259143687815414,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.9454657965748082,
+          "mAP50_95": 0.6256486057007449,
+          "per_class_AP50": {
+            "drone": 0.9454657965748082,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6256486057007449,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            2078,
+            0,
+            167
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp4_rgb_drone_only_640/train/weights/best.pt",
+      "data_yaml": "./runs/exp4_eval_subsets/dut_anti_uav_test.yaml",
+      "eval_time_sec": 30.4749,
+      "ms_per_image": 13.852,
+      "fps": 72.19
+    },
+    "dut_tracking_far": {
+      "total_videos": 20,
+      "total_frames": 24804,
+      "duration_min": 13.78,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "gt_drones": 22218,
+      "tp_drone": 19778,
+      "fp_drone": 1933,
+      "fn_drone": 2440,
+      "drone_as_bird": 0,
+      "fp_bird": 0,
+      "precision_drone": 0.910967,
+      "recall_drone": 0.890179,
+      "f1_drone": 0.900453,
+      "far_drone_per_min": 140.2758,
+      "far_all_per_min": 140.2758,
+      "per_video": [
+        {
+          "sequence_id": "dut_trk_video01",
+          "frames": 1050,
+          "fps": 30.0,
+          "duration_min": 0.5833,
+          "gt_drones": 1050,
+          "tp_drone": 903,
+          "fp_drone": 16,
+          "fn_drone": 147,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.98259,
+          "recall_drone": 0.86,
+          "f1_drone": 0.917217,
+          "far_drone_per_min": 27.4286,
+          "far_all_per_min": 27.4286
+        },
+        {
+          "sequence_id": "dut_trk_video02",
+          "frames": 83,
+          "fps": 30.0,
+          "duration_min": 0.0461,
+          "gt_drones": 83,
+          "tp_drone": 83,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video03",
+          "frames": 100,
+          "fps": 30.0,
+          "duration_min": 0.0556,
+          "gt_drones": 100,
+          "tp_drone": 100,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video04",
+          "frames": 341,
+          "fps": 30.0,
+          "duration_min": 0.1894,
+          "gt_drones": 341,
+          "tp_drone": 316,
+          "fp_drone": 33,
+          "fn_drone": 25,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.905444,
+          "recall_drone": 0.926686,
+          "f1_drone": 0.915942,
+          "far_drone_per_min": 174.1935,
+          "far_all_per_min": 174.1935
+        },
+        {
+          "sequence_id": "dut_trk_video05",
+          "frames": 450,
+          "fps": 30.0,
+          "duration_min": 0.25,
+          "gt_drones": 450,
+          "tp_drone": 425,
+          "fp_drone": 35,
+          "fn_drone": 25,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.923913,
+          "recall_drone": 0.944444,
+          "f1_drone": 0.934066,
+          "far_drone_per_min": 140.0,
+          "far_all_per_min": 140.0
+        },
+        {
+          "sequence_id": "dut_trk_video06",
+          "frames": 200,
+          "fps": 30.0,
+          "duration_min": 0.1111,
+          "gt_drones": 200,
+          "tp_drone": 200,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video07",
+          "frames": 2480,
+          "fps": 30.0,
+          "duration_min": 1.3778,
+          "gt_drones": 1827,
+          "tp_drone": 1811,
+          "fp_drone": 266,
+          "fn_drone": 16,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.871931,
+          "recall_drone": 0.991242,
+          "f1_drone": 0.927766,
+          "far_drone_per_min": 193.0645,
+          "far_all_per_min": 193.0645
+        },
+        {
+          "sequence_id": "dut_trk_video08",
+          "frames": 2305,
+          "fps": 30.0,
+          "duration_min": 1.2806,
+          "gt_drones": 2072,
+          "tp_drone": 2068,
+          "fp_drone": 101,
+          "fn_drone": 4,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.953435,
+          "recall_drone": 0.998069,
+          "f1_drone": 0.975242,
+          "far_drone_per_min": 78.872,
+          "far_all_per_min": 78.872
+        },
+        {
+          "sequence_id": "dut_trk_video09",
+          "frames": 2500,
+          "fps": 30.0,
+          "duration_min": 1.3889,
+          "gt_drones": 1562,
+          "tp_drone": 1562,
+          "fp_drone": 123,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.927003,
+          "recall_drone": 1.0,
+          "f1_drone": 0.962119,
+          "far_drone_per_min": 88.56,
+          "far_all_per_min": 88.56
+        },
+        {
+          "sequence_id": "dut_trk_video10",
+          "frames": 2635,
+          "fps": 30.0,
+          "duration_min": 1.4639,
+          "gt_drones": 2307,
+          "tp_drone": 2214,
+          "fp_drone": 71,
+          "fn_drone": 93,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.968928,
+          "recall_drone": 0.959688,
+          "f1_drone": 0.964286,
+          "far_drone_per_min": 48.5009,
+          "far_all_per_min": 48.5009
+        },
+        {
+          "sequence_id": "dut_trk_video11",
+          "frames": 1000,
+          "fps": 30.0,
+          "duration_min": 0.5556,
+          "gt_drones": 998,
+          "tp_drone": 998,
+          "fp_drone": 2,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.998,
+          "recall_drone": 1.0,
+          "f1_drone": 0.998999,
+          "far_drone_per_min": 3.6,
+          "far_all_per_min": 3.6
+        },
+        {
+          "sequence_id": "dut_trk_video12",
+          "frames": 1485,
+          "fps": 30.0,
+          "duration_min": 0.825,
+          "gt_drones": 1338,
+          "tp_drone": 1034,
+          "fp_drone": 163,
+          "fn_drone": 304,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.863826,
+          "recall_drone": 0.772795,
+          "f1_drone": 0.815779,
+          "far_drone_per_min": 197.5758,
+          "far_all_per_min": 197.5758
+        },
+        {
+          "sequence_id": "dut_trk_video13",
+          "frames": 1915,
+          "fps": 30.0,
+          "duration_min": 1.0639,
+          "gt_drones": 1914,
+          "tp_drone": 1255,
+          "fp_drone": 492,
+          "fn_drone": 659,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.718374,
+          "recall_drone": 0.655695,
+          "f1_drone": 0.685605,
+          "far_drone_per_min": 462.4543,
+          "far_all_per_min": 462.4543
+        },
+        {
+          "sequence_id": "dut_trk_video14",
+          "frames": 590,
+          "fps": 30.0,
+          "duration_min": 0.3278,
+          "gt_drones": 590,
+          "tp_drone": 574,
+          "fp_drone": 21,
+          "fn_drone": 16,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.964706,
+          "recall_drone": 0.972881,
+          "f1_drone": 0.968776,
+          "far_drone_per_min": 64.0678,
+          "far_all_per_min": 64.0678
+        },
+        {
+          "sequence_id": "dut_trk_video15",
+          "frames": 1350,
+          "fps": 30.0,
+          "duration_min": 0.75,
+          "gt_drones": 1105,
+          "tp_drone": 1069,
+          "fp_drone": 283,
+          "fn_drone": 36,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.79068,
+          "recall_drone": 0.967421,
+          "f1_drone": 0.870167,
+          "far_drone_per_min": 377.3333,
+          "far_all_per_min": 377.3333
+        },
+        {
+          "sequence_id": "dut_trk_video16",
+          "frames": 1285,
+          "fps": 30.0,
+          "duration_min": 0.7139,
+          "gt_drones": 1285,
+          "tp_drone": 554,
+          "fp_drone": 9,
+          "fn_drone": 731,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.984014,
+          "recall_drone": 0.431128,
+          "f1_drone": 0.599567,
+          "far_drone_per_min": 12.607,
+          "far_all_per_min": 12.607
+        },
+        {
+          "sequence_id": "dut_trk_video17",
+          "frames": 780,
+          "fps": 30.0,
+          "duration_min": 0.4333,
+          "gt_drones": 780,
+          "tp_drone": 611,
+          "fp_drone": 165,
+          "fn_drone": 169,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.787371,
+          "recall_drone": 0.783333,
+          "f1_drone": 0.785347,
+          "far_drone_per_min": 380.7692,
+          "far_all_per_min": 380.7692
+        },
+        {
+          "sequence_id": "dut_trk_video18",
+          "frames": 1320,
+          "fps": 30.0,
+          "duration_min": 0.7333,
+          "gt_drones": 1281,
+          "tp_drone": 1244,
+          "fp_drone": 27,
+          "fn_drone": 37,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.978757,
+          "recall_drone": 0.971116,
+          "f1_drone": 0.974922,
+          "far_drone_per_min": 36.8182,
+          "far_all_per_min": 36.8182
+        },
+        {
+          "sequence_id": "dut_trk_video19",
+          "frames": 1300,
+          "fps": 30.0,
+          "duration_min": 0.7222,
+          "gt_drones": 1300,
+          "tp_drone": 1178,
+          "fp_drone": 88,
+          "fn_drone": 122,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.93049,
+          "recall_drone": 0.906154,
+          "f1_drone": 0.918161,
+          "far_drone_per_min": 121.8462,
+          "far_all_per_min": 121.8462
+        },
+        {
+          "sequence_id": "dut_trk_video20",
+          "frames": 1635,
+          "fps": 30.0,
+          "duration_min": 0.9083,
+          "gt_drones": 1635,
+          "tp_drone": 1579,
+          "fp_drone": 38,
+          "fn_drone": 56,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.9765,
+          "recall_drone": 0.965749,
+          "f1_drone": 0.971095,
+          "far_drone_per_min": 41.8349,
+          "far_all_per_min": 41.8349
+        }
+      ],
+      "weights": "./runs/exp4_rgb_drone_only_640/train/weights/best.pt",
+      "imgsz": 640,
+      "eval_time_sec": 323.637,
+      "fps_infer": 76.64,
+      "ms_per_frame": 13.048
+    }
+  },
+  {
+    "model": "yolo26s_mendeley_raw_640",
+    "regime": "Mendeley Raw (No Copy-Paste)",
+    "imgsz": 640,
+    "mendeley_metrics": {
+      "num_images": 3091,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.945356913137427,
+      "mAP50_95": 0.7514083835317729,
+      "AP_tiny": 0.313442076251285,
+      "AP50_tiny": 0.5917419044901905,
+      "AP_small": 0.6296520949247474,
+      "AP50_small": 0.8954066173815723,
+      "AP_medium": 0.8089798554352747,
+      "AP50_medium": 0.9709414932692102,
+      "precision": 0.9092011019283747,
+      "recall": 0.89870384489707,
+      "f1": 0.9039219982471517,
+      "far_per_image": 0.2662568747978001,
+      "per_class": {
+        "drone": {
+          "precision": 0.920889748549323,
+          "recall": 0.8844510496005945,
+          "f1": 0.902302662749929,
+          "tp": 4761,
+          "fp": 409,
+          "fn": 622,
+          "support": 5383,
+          "AP50": 0.947768017594501,
+          "AP50_95": 0.6706659594619504
+        },
+        "bird": {
+          "precision": 0.8937259923175416,
+          "recall": 0.9189046866771985,
+          "f1": 0.9061404647539919,
+          "tp": 3490,
+          "fp": 415,
+          "fn": 308,
+          "support": 3798,
+          "AP50": 0.9429458086803529,
+          "AP50_95": 0.8321508076015954
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.945356913137427,
+          "mAP50_95": 0.7514083835317729,
+          "per_class_AP50": {
+            "drone": 0.947768017594501,
+            "bird": 0.9429458086803529
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6706659594619504,
+            "bird": 0.8321508076015954
+          },
+          "gt_counts": {
+            "drone": 5383,
+            "bird": 3798
+          },
+          "total_gt": 9181
+        },
+        "tiny": {
+          "mAP50": 0.5917419044901905,
+          "mAP50_95": 0.313442076251285,
+          "per_class_AP50": {
+            "drone": 0.5763817733585949,
+            "bird": 0.6071020356217861
+          },
+          "per_class_AP50_95": {
+            "drone": 0.24560949328435142,
+            "bird": 0.38127465921821857
+          },
+          "gt_counts": {
+            "drone": 554,
+            "bird": 81
+          },
+          "total_gt": 635
+        },
+        "small": {
+          "mAP50": 0.8954066173815723,
+          "mAP50_95": 0.6296520949247474,
+          "per_class_AP50": {
+            "drone": 0.8951264865608947,
+            "bird": 0.89568674820225
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5295700988443095,
+            "bird": 0.7297340910051853
+          },
+          "gt_counts": {
+            "drone": 1292,
+            "bird": 693
+          },
+          "total_gt": 1985
+        },
+        "medium": {
+          "mAP50": 0.9709414932692102,
+          "mAP50_95": 0.8089798554352747,
+          "per_class_AP50": {
+            "drone": 0.9819390085700429,
+            "bird": 0.9599439779683776
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7548853134508295,
+            "bird": 0.8630743974197198
+          },
+          "gt_counts": {
+            "drone": 3537,
+            "bird": 3024
+          },
+          "total_gt": 6561
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            4761,
+            0,
+            622
+          ],
+          [
+            1,
+            3490,
+            307
+          ],
+          [
+            408,
+            415,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp4_rgb_mendeley_raw_640/train/weights/best.pt",
+      "data_yaml": "./data/processed/mendeley_clean/data.yaml",
+      "eval_time_sec": 16.6284,
+      "ms_per_image": 5.38,
+      "fps": 185.89
+    },
+    "dut_test_metrics": {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.925073533830676,
+      "mAP50_95": 0.5979174822095878,
+      "AP_tiny": 0.5646782225920249,
+      "AP50_tiny": 0.916797276694882,
+      "AP_small": 0.7362661072743338,
+      "AP50_small": 0.9701029045540098,
+      "AP_medium": 0.6837447207071994,
+      "AP50_medium": 0.9541959086011556,
+      "precision": 0.9261806510774874,
+      "recall": 0.8997772828507795,
+      "f1": 0.912788070492544,
+      "far_per_image": 0.07318181818181818,
+      "per_class": {
+        "drone": {
+          "precision": 0.9261806510774874,
+          "recall": 0.8997772828507795,
+          "f1": 0.912788070492544,
+          "tp": 2020,
+          "fp": 161,
+          "fn": 225,
+          "support": 2245,
+          "AP50": 0.925073533830676,
+          "AP50_95": 0.5979174822095878
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.925073533830676,
+          "mAP50_95": 0.5979174822095878,
+          "per_class_AP50": {
+            "drone": 0.925073533830676,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5979174822095878,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.916797276694882,
+          "mAP50_95": 0.5646782225920249,
+          "per_class_AP50": {
+            "drone": 0.916797276694882,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5646782225920249,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.9701029045540098,
+          "mAP50_95": 0.7362661072743338,
+          "per_class_AP50": {
+            "drone": 0.9701029045540098,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7362661072743338,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.9541959086011556,
+          "mAP50_95": 0.6837447207071994,
+          "per_class_AP50": {
+            "drone": 0.9541959086011556,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6837447207071994,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            2020,
+            0,
+            225
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            161,
+            0,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp4_rgb_mendeley_raw_640/train/weights/best.pt",
+      "data_yaml": "./runs/exp4_eval_subsets/dut_anti_uav_test.yaml",
+      "eval_time_sec": 30.116,
+      "ms_per_image": 13.689,
+      "fps": 73.05
+    },
+    "dut_tracking_far": {
+      "total_videos": 20,
+      "total_frames": 24804,
+      "duration_min": 13.78,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "gt_drones": 22218,
+      "tp_drone": 18834,
+      "fp_drone": 2872,
+      "fn_drone": 3379,
+      "drone_as_bird": 5,
+      "fp_bird": 2,
+      "precision_drone": 0.867686,
+      "recall_drone": 0.847691,
+      "f1_drone": 0.857572,
+      "far_drone_per_min": 208.418,
+      "far_all_per_min": 208.5631,
+      "per_video": [
+        {
+          "sequence_id": "dut_trk_video01",
+          "frames": 1050,
+          "fps": 30.0,
+          "duration_min": 0.5833,
+          "gt_drones": 1050,
+          "tp_drone": 905,
+          "fp_drone": 8,
+          "fn_drone": 145,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.991238,
+          "recall_drone": 0.861905,
+          "f1_drone": 0.922058,
+          "far_drone_per_min": 13.7143,
+          "far_all_per_min": 13.7143
+        },
+        {
+          "sequence_id": "dut_trk_video02",
+          "frames": 83,
+          "fps": 30.0,
+          "duration_min": 0.0461,
+          "gt_drones": 83,
+          "tp_drone": 83,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video03",
+          "frames": 100,
+          "fps": 30.0,
+          "duration_min": 0.0556,
+          "gt_drones": 100,
+          "tp_drone": 100,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video04",
+          "frames": 341,
+          "fps": 30.0,
+          "duration_min": 0.1894,
+          "gt_drones": 341,
+          "tp_drone": 284,
+          "fp_drone": 68,
+          "fn_drone": 52,
+          "drone_as_bird": 5,
+          "fp_bird": 2,
+          "precision_drone": 0.806818,
+          "recall_drone": 0.832845,
+          "f1_drone": 0.819625,
+          "far_drone_per_min": 358.9443,
+          "far_all_per_min": 369.5015
+        },
+        {
+          "sequence_id": "dut_trk_video05",
+          "frames": 450,
+          "fps": 30.0,
+          "duration_min": 0.25,
+          "gt_drones": 450,
+          "tp_drone": 424,
+          "fp_drone": 4,
+          "fn_drone": 26,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.990654,
+          "recall_drone": 0.942222,
+          "f1_drone": 0.965831,
+          "far_drone_per_min": 16.0,
+          "far_all_per_min": 16.0
+        },
+        {
+          "sequence_id": "dut_trk_video06",
+          "frames": 200,
+          "fps": 30.0,
+          "duration_min": 0.1111,
+          "gt_drones": 200,
+          "tp_drone": 200,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video07",
+          "frames": 2480,
+          "fps": 30.0,
+          "duration_min": 1.3778,
+          "gt_drones": 1827,
+          "tp_drone": 1801,
+          "fp_drone": 103,
+          "fn_drone": 26,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.945903,
+          "recall_drone": 0.985769,
+          "f1_drone": 0.965425,
+          "far_drone_per_min": 74.7581,
+          "far_all_per_min": 74.7581
+        },
+        {
+          "sequence_id": "dut_trk_video08",
+          "frames": 2305,
+          "fps": 30.0,
+          "duration_min": 1.2806,
+          "gt_drones": 2072,
+          "tp_drone": 2067,
+          "fp_drone": 48,
+          "fn_drone": 5,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.977305,
+          "recall_drone": 0.997587,
+          "f1_drone": 0.987342,
+          "far_drone_per_min": 37.4837,
+          "far_all_per_min": 37.4837
+        },
+        {
+          "sequence_id": "dut_trk_video09",
+          "frames": 2500,
+          "fps": 30.0,
+          "duration_min": 1.3889,
+          "gt_drones": 1562,
+          "tp_drone": 1562,
+          "fp_drone": 136,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.919906,
+          "recall_drone": 1.0,
+          "f1_drone": 0.958282,
+          "far_drone_per_min": 97.92,
+          "far_all_per_min": 97.92
+        },
+        {
+          "sequence_id": "dut_trk_video10",
+          "frames": 2635,
+          "fps": 30.0,
+          "duration_min": 1.4639,
+          "gt_drones": 2307,
+          "tp_drone": 2190,
+          "fp_drone": 82,
+          "fn_drone": 117,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.963908,
+          "recall_drone": 0.949285,
+          "f1_drone": 0.956541,
+          "far_drone_per_min": 56.0152,
+          "far_all_per_min": 56.0152
+        },
+        {
+          "sequence_id": "dut_trk_video11",
+          "frames": 1000,
+          "fps": 30.0,
+          "duration_min": 0.5556,
+          "gt_drones": 998,
+          "tp_drone": 993,
+          "fp_drone": 2,
+          "fn_drone": 5,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.99799,
+          "recall_drone": 0.99499,
+          "f1_drone": 0.996488,
+          "far_drone_per_min": 3.6,
+          "far_all_per_min": 3.6
+        },
+        {
+          "sequence_id": "dut_trk_video12",
+          "frames": 1485,
+          "fps": 30.0,
+          "duration_min": 0.825,
+          "gt_drones": 1338,
+          "tp_drone": 839,
+          "fp_drone": 160,
+          "fn_drone": 499,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.83984,
+          "recall_drone": 0.627055,
+          "f1_drone": 0.718015,
+          "far_drone_per_min": 193.9394,
+          "far_all_per_min": 193.9394
+        },
+        {
+          "sequence_id": "dut_trk_video13",
+          "frames": 1915,
+          "fps": 30.0,
+          "duration_min": 1.0639,
+          "gt_drones": 1914,
+          "tp_drone": 1184,
+          "fp_drone": 377,
+          "fn_drone": 730,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.758488,
+          "recall_drone": 0.6186,
+          "f1_drone": 0.681439,
+          "far_drone_per_min": 354.3603,
+          "far_all_per_min": 354.3603
+        },
+        {
+          "sequence_id": "dut_trk_video14",
+          "frames": 590,
+          "fps": 30.0,
+          "duration_min": 0.3278,
+          "gt_drones": 590,
+          "tp_drone": 561,
+          "fp_drone": 31,
+          "fn_drone": 29,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.947635,
+          "recall_drone": 0.950847,
+          "f1_drone": 0.949239,
+          "far_drone_per_min": 94.5763,
+          "far_all_per_min": 94.5763
+        },
+        {
+          "sequence_id": "dut_trk_video15",
+          "frames": 1350,
+          "fps": 30.0,
+          "duration_min": 0.75,
+          "gt_drones": 1105,
+          "tp_drone": 996,
+          "fp_drone": 65,
+          "fn_drone": 109,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.938737,
+          "recall_drone": 0.901357,
+          "f1_drone": 0.919668,
+          "far_drone_per_min": 86.6667,
+          "far_all_per_min": 86.6667
+        },
+        {
+          "sequence_id": "dut_trk_video16",
+          "frames": 1285,
+          "fps": 30.0,
+          "duration_min": 0.7139,
+          "gt_drones": 1285,
+          "tp_drone": 425,
+          "fp_drone": 1362,
+          "fn_drone": 860,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.237829,
+          "recall_drone": 0.330739,
+          "f1_drone": 0.276693,
+          "far_drone_per_min": 1907.8599,
+          "far_all_per_min": 1907.8599
+        },
+        {
+          "sequence_id": "dut_trk_video17",
+          "frames": 780,
+          "fps": 30.0,
+          "duration_min": 0.4333,
+          "gt_drones": 780,
+          "tp_drone": 534,
+          "fp_drone": 95,
+          "fn_drone": 246,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.848967,
+          "recall_drone": 0.684615,
+          "f1_drone": 0.757984,
+          "far_drone_per_min": 219.2308,
+          "far_all_per_min": 219.2308
+        },
+        {
+          "sequence_id": "dut_trk_video18",
+          "frames": 1320,
+          "fps": 30.0,
+          "duration_min": 0.7333,
+          "gt_drones": 1281,
+          "tp_drone": 1211,
+          "fp_drone": 54,
+          "fn_drone": 70,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.957312,
+          "recall_drone": 0.945355,
+          "f1_drone": 0.951296,
+          "far_drone_per_min": 73.6364,
+          "far_all_per_min": 73.6364
+        },
+        {
+          "sequence_id": "dut_trk_video19",
+          "frames": 1300,
+          "fps": 30.0,
+          "duration_min": 0.7222,
+          "gt_drones": 1300,
+          "tp_drone": 1014,
+          "fp_drone": 183,
+          "fn_drone": 286,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.847118,
+          "recall_drone": 0.78,
+          "f1_drone": 0.812175,
+          "far_drone_per_min": 253.3846,
+          "far_all_per_min": 253.3846
+        },
+        {
+          "sequence_id": "dut_trk_video20",
+          "frames": 1635,
+          "fps": 30.0,
+          "duration_min": 0.9083,
+          "gt_drones": 1635,
+          "tp_drone": 1461,
+          "fp_drone": 94,
+          "fn_drone": 174,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.93955,
+          "recall_drone": 0.893578,
+          "f1_drone": 0.915987,
+          "far_drone_per_min": 103.4862,
+          "far_all_per_min": 103.4862
+        }
+      ],
+      "weights": "./runs/exp4_rgb_mendeley_raw_640/train/weights/best.pt",
+      "imgsz": 640,
+      "eval_time_sec": 299.084,
+      "fps_infer": 82.93,
+      "ms_per_frame": 12.058
+    }
+  },
+  {
+    "model": "yolo26s_rgb_unified_640",
+    "regime": "RGB Unified (Anti-Shortcut)",
+    "imgsz": 640,
+    "mendeley_metrics": {
+      "num_images": 3091,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.940728736291383,
+      "mAP50_95": 0.7334342382695831,
+      "AP_tiny": 0.3193817272677535,
+      "AP50_tiny": 0.5810549173349315,
+      "AP_small": 0.6077534308735157,
+      "AP50_small": 0.8878954759909402,
+      "AP_medium": 0.7917172130070262,
+      "AP50_medium": 0.9683427503622991,
+      "precision": 0.8980148342059336,
+      "recall": 0.8967432741531424,
+      "f1": 0.8973786037386233,
+      "far_per_image": 0.302491103202847,
+      "per_class": {
+        "drone": {
+          "precision": 0.9068477429227237,
+          "recall": 0.8807356492662084,
+          "f1": 0.893600980114975,
+          "tp": 4741,
+          "fp": 487,
+          "fn": 642,
+          "support": 5383,
+          "AP50": 0.9411061066871007,
+          "AP50_95": 0.6541876217353525
+        },
+        "bird": {
+          "precision": 0.8862944162436548,
+          "recall": 0.919431279620853,
+          "f1": 0.9025588007237012,
+          "tp": 3492,
+          "fp": 448,
+          "fn": 306,
+          "support": 3798,
+          "AP50": 0.9403513658956651,
+          "AP50_95": 0.8126808548038136
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.940728736291383,
+          "mAP50_95": 0.7334342382695831,
+          "per_class_AP50": {
+            "drone": 0.9411061066871007,
+            "bird": 0.9403513658956651
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6541876217353525,
+            "bird": 0.8126808548038136
+          },
+          "gt_counts": {
+            "drone": 5383,
+            "bird": 3798
+          },
+          "total_gt": 9181
+        },
+        "tiny": {
+          "mAP50": 0.5810549173349315,
+          "mAP50_95": 0.3193817272677535,
+          "per_class_AP50": {
+            "drone": 0.5380517860420269,
+            "bird": 0.6240580486278363
+          },
+          "per_class_AP50_95": {
+            "drone": 0.23143467797669698,
+            "bird": 0.40732877655880995
+          },
+          "gt_counts": {
+            "drone": 554,
+            "bird": 81
+          },
+          "total_gt": 635
+        },
+        "small": {
+          "mAP50": 0.8878954759909402,
+          "mAP50_95": 0.6077534308735157,
+          "per_class_AP50": {
+            "drone": 0.8788483264645229,
+            "bird": 0.8969426255173575
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5047849308589079,
+            "bird": 0.7107219308881237
+          },
+          "gt_counts": {
+            "drone": 1292,
+            "bird": 693
+          },
+          "total_gt": 1985
+        },
+        "medium": {
+          "mAP50": 0.9683427503622991,
+          "mAP50_95": 0.7917172130070262,
+          "per_class_AP50": {
+            "drone": 0.9804102966172036,
+            "bird": 0.9562752041073946
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7398853506288344,
+            "bird": 0.8435490753852182
+          },
+          "gt_counts": {
+            "drone": 3537,
+            "bird": 3024
+          },
+          "total_gt": 6561
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            4741,
+            0,
+            642
+          ],
+          [
+            0,
+            3492,
+            306
+          ],
+          [
+            487,
+            448,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp2_yolo26s_640/train/weights/best.pt",
+      "data_yaml": "./data/processed/mendeley_clean/data.yaml",
+      "eval_time_sec": 22.783,
+      "ms_per_image": 7.371,
+      "fps": 135.67
+    },
+    "dut_test_metrics": {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9418114799180692,
+      "mAP50_95": 0.6228545066184095,
+      "AP_tiny": 0.5835204247088961,
+      "AP50_tiny": 0.9350759937023337,
+      "AP_small": 0.7650153830622123,
+      "AP50_small": 0.9710466616674434,
+      "AP_medium": 0.7394344273267667,
+      "AP50_medium": 0.9794947314713467,
+      "precision": 0.922566371681416,
+      "recall": 0.9287305122494433,
+      "f1": 0.9256381798002221,
+      "far_per_image": 0.07954545454545454,
+      "per_class": {
+        "drone": {
+          "precision": 0.9287305122494433,
+          "recall": 0.9287305122494433,
+          "f1": 0.9287305122494433,
+          "tp": 2085,
+          "fp": 160,
+          "fn": 160,
+          "support": 2245,
+          "AP50": 0.9418114799180692,
+          "AP50_95": 0.6228545066184095
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9418114799180692,
+          "mAP50_95": 0.6228545066184095,
+          "per_class_AP50": {
+            "drone": 0.9418114799180692,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6228545066184095,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.9350759937023337,
+          "mAP50_95": 0.5835204247088961,
+          "per_class_AP50": {
+            "drone": 0.9350759937023337,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5835204247088961,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.9710466616674434,
+          "mAP50_95": 0.7650153830622123,
+          "per_class_AP50": {
+            "drone": 0.9710466616674434,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7650153830622123,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.9794947314713467,
+          "mAP50_95": 0.7394344273267667,
+          "per_class_AP50": {
+            "drone": 0.9794947314713467,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7394344273267667,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            2085,
+            0,
+            160
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            160,
+            15,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 640,
+      "weights": "./runs/exp2_yolo26s_640/train/weights/best.pt",
+      "data_yaml": "./runs/exp4_eval_subsets/dut_anti_uav_test.yaml",
+      "eval_time_sec": 29.2491,
+      "ms_per_image": 13.295,
+      "fps": 75.22
+    },
+    "dut_tracking_far": {
+      "total_videos": 20,
+      "total_frames": 24804,
+      "duration_min": 13.78,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "gt_drones": 22218,
+      "tp_drone": 19858,
+      "fp_drone": 2145,
+      "fn_drone": 2360,
+      "drone_as_bird": 0,
+      "fp_bird": 98,
+      "precision_drone": 0.902513,
+      "recall_drone": 0.89378,
+      "f1_drone": 0.898125,
+      "far_drone_per_min": 155.6604,
+      "far_all_per_min": 162.7721,
+      "per_video": [
+        {
+          "sequence_id": "dut_trk_video01",
+          "frames": 1050,
+          "fps": 30.0,
+          "duration_min": 0.5833,
+          "gt_drones": 1050,
+          "tp_drone": 909,
+          "fp_drone": 72,
+          "fn_drone": 141,
+          "drone_as_bird": 0,
+          "fp_bird": 14,
+          "precision_drone": 0.926606,
+          "recall_drone": 0.865714,
+          "f1_drone": 0.895126,
+          "far_drone_per_min": 123.4286,
+          "far_all_per_min": 147.4286
+        },
+        {
+          "sequence_id": "dut_trk_video02",
+          "frames": 83,
+          "fps": 30.0,
+          "duration_min": 0.0461,
+          "gt_drones": 83,
+          "tp_drone": 83,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video03",
+          "frames": 100,
+          "fps": 30.0,
+          "duration_min": 0.0556,
+          "gt_drones": 100,
+          "tp_drone": 100,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video04",
+          "frames": 341,
+          "fps": 30.0,
+          "duration_min": 0.1894,
+          "gt_drones": 341,
+          "tp_drone": 314,
+          "fp_drone": 41,
+          "fn_drone": 27,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.884507,
+          "recall_drone": 0.920821,
+          "f1_drone": 0.902299,
+          "far_drone_per_min": 216.4223,
+          "far_all_per_min": 216.4223
+        },
+        {
+          "sequence_id": "dut_trk_video05",
+          "frames": 450,
+          "fps": 30.0,
+          "duration_min": 0.25,
+          "gt_drones": 450,
+          "tp_drone": 425,
+          "fp_drone": 11,
+          "fn_drone": 25,
+          "drone_as_bird": 0,
+          "fp_bird": 20,
+          "precision_drone": 0.974771,
+          "recall_drone": 0.944444,
+          "f1_drone": 0.959368,
+          "far_drone_per_min": 44.0,
+          "far_all_per_min": 124.0
+        },
+        {
+          "sequence_id": "dut_trk_video06",
+          "frames": 200,
+          "fps": 30.0,
+          "duration_min": 0.1111,
+          "gt_drones": 200,
+          "tp_drone": 200,
+          "fp_drone": 3,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.985222,
+          "recall_drone": 1.0,
+          "f1_drone": 0.992556,
+          "far_drone_per_min": 27.0,
+          "far_all_per_min": 27.0
+        },
+        {
+          "sequence_id": "dut_trk_video07",
+          "frames": 2480,
+          "fps": 30.0,
+          "duration_min": 1.3778,
+          "gt_drones": 1827,
+          "tp_drone": 1818,
+          "fp_drone": 89,
+          "fn_drone": 9,
+          "drone_as_bird": 0,
+          "fp_bird": 1,
+          "precision_drone": 0.95333,
+          "recall_drone": 0.995074,
+          "f1_drone": 0.973755,
+          "far_drone_per_min": 64.5968,
+          "far_all_per_min": 65.3226
+        },
+        {
+          "sequence_id": "dut_trk_video08",
+          "frames": 2305,
+          "fps": 30.0,
+          "duration_min": 1.2806,
+          "gt_drones": 2072,
+          "tp_drone": 2067,
+          "fp_drone": 59,
+          "fn_drone": 5,
+          "drone_as_bird": 0,
+          "fp_bird": 58,
+          "precision_drone": 0.972248,
+          "recall_drone": 0.997587,
+          "f1_drone": 0.984755,
+          "far_drone_per_min": 46.0738,
+          "far_all_per_min": 91.3666
+        },
+        {
+          "sequence_id": "dut_trk_video09",
+          "frames": 2500,
+          "fps": 30.0,
+          "duration_min": 1.3889,
+          "gt_drones": 1562,
+          "tp_drone": 1562,
+          "fp_drone": 194,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.889522,
+          "recall_drone": 1.0,
+          "f1_drone": 0.941531,
+          "far_drone_per_min": 139.68,
+          "far_all_per_min": 139.68
+        },
+        {
+          "sequence_id": "dut_trk_video10",
+          "frames": 2635,
+          "fps": 30.0,
+          "duration_min": 1.4639,
+          "gt_drones": 2307,
+          "tp_drone": 2251,
+          "fp_drone": 89,
+          "fn_drone": 56,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.961966,
+          "recall_drone": 0.975726,
+          "f1_drone": 0.968797,
+          "far_drone_per_min": 60.797,
+          "far_all_per_min": 60.797
+        },
+        {
+          "sequence_id": "dut_trk_video11",
+          "frames": 1000,
+          "fps": 30.0,
+          "duration_min": 0.5556,
+          "gt_drones": 998,
+          "tp_drone": 998,
+          "fp_drone": 2,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 2,
+          "precision_drone": 0.998,
+          "recall_drone": 1.0,
+          "f1_drone": 0.998999,
+          "far_drone_per_min": 3.6,
+          "far_all_per_min": 7.2
+        },
+        {
+          "sequence_id": "dut_trk_video12",
+          "frames": 1485,
+          "fps": 30.0,
+          "duration_min": 0.825,
+          "gt_drones": 1338,
+          "tp_drone": 888,
+          "fp_drone": 167,
+          "fn_drone": 450,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.841706,
+          "recall_drone": 0.663677,
+          "f1_drone": 0.742165,
+          "far_drone_per_min": 202.4242,
+          "far_all_per_min": 202.4242
+        },
+        {
+          "sequence_id": "dut_trk_video13",
+          "frames": 1915,
+          "fps": 30.0,
+          "duration_min": 1.0639,
+          "gt_drones": 1914,
+          "tp_drone": 1587,
+          "fp_drone": 511,
+          "fn_drone": 327,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.756435,
+          "recall_drone": 0.829154,
+          "f1_drone": 0.791127,
+          "far_drone_per_min": 480.3133,
+          "far_all_per_min": 480.3133
+        },
+        {
+          "sequence_id": "dut_trk_video14",
+          "frames": 590,
+          "fps": 30.0,
+          "duration_min": 0.3278,
+          "gt_drones": 590,
+          "tp_drone": 574,
+          "fp_drone": 79,
+          "fn_drone": 16,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.87902,
+          "recall_drone": 0.972881,
+          "f1_drone": 0.923572,
+          "far_drone_per_min": 241.0169,
+          "far_all_per_min": 241.0169
+        },
+        {
+          "sequence_id": "dut_trk_video15",
+          "frames": 1350,
+          "fps": 30.0,
+          "duration_min": 0.75,
+          "gt_drones": 1105,
+          "tp_drone": 1053,
+          "fp_drone": 124,
+          "fn_drone": 52,
+          "drone_as_bird": 0,
+          "fp_bird": 1,
+          "precision_drone": 0.894647,
+          "recall_drone": 0.952941,
+          "f1_drone": 0.922875,
+          "far_drone_per_min": 165.3333,
+          "far_all_per_min": 166.6667
+        },
+        {
+          "sequence_id": "dut_trk_video16",
+          "frames": 1285,
+          "fps": 30.0,
+          "duration_min": 0.7139,
+          "gt_drones": 1285,
+          "tp_drone": 563,
+          "fp_drone": 199,
+          "fn_drone": 722,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.738845,
+          "recall_drone": 0.438132,
+          "f1_drone": 0.550073,
+          "far_drone_per_min": 278.7549,
+          "far_all_per_min": 278.7549
+        },
+        {
+          "sequence_id": "dut_trk_video17",
+          "frames": 780,
+          "fps": 30.0,
+          "duration_min": 0.4333,
+          "gt_drones": 780,
+          "tp_drone": 575,
+          "fp_drone": 180,
+          "fn_drone": 205,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.761589,
+          "recall_drone": 0.737179,
+          "f1_drone": 0.749186,
+          "far_drone_per_min": 415.3846,
+          "far_all_per_min": 415.3846
+        },
+        {
+          "sequence_id": "dut_trk_video18",
+          "frames": 1320,
+          "fps": 30.0,
+          "duration_min": 0.7333,
+          "gt_drones": 1281,
+          "tp_drone": 1176,
+          "fp_drone": 106,
+          "fn_drone": 105,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.917317,
+          "recall_drone": 0.918033,
+          "f1_drone": 0.917675,
+          "far_drone_per_min": 144.5455,
+          "far_all_per_min": 144.5455
+        },
+        {
+          "sequence_id": "dut_trk_video19",
+          "frames": 1300,
+          "fps": 30.0,
+          "duration_min": 0.7222,
+          "gt_drones": 1300,
+          "tp_drone": 1126,
+          "fp_drone": 136,
+          "fn_drone": 174,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.892235,
+          "recall_drone": 0.866154,
+          "f1_drone": 0.879001,
+          "far_drone_per_min": 188.3077,
+          "far_all_per_min": 188.3077
+        },
+        {
+          "sequence_id": "dut_trk_video20",
+          "frames": 1635,
+          "fps": 30.0,
+          "duration_min": 0.9083,
+          "gt_drones": 1635,
+          "tp_drone": 1589,
+          "fp_drone": 83,
+          "fn_drone": 46,
+          "drone_as_bird": 0,
+          "fp_bird": 2,
+          "precision_drone": 0.950359,
+          "recall_drone": 0.971865,
+          "f1_drone": 0.960992,
+          "far_drone_per_min": 91.3761,
+          "far_all_per_min": 93.578
+        }
+      ],
+      "weights": "./runs/exp2_yolo26s_640/train/weights/best.pt",
+      "imgsz": 640,
+      "eval_time_sec": 303.977,
+      "fps_infer": 81.6,
+      "ms_per_frame": 12.255
+    }
+  },
+  {
+    "model": "yolo26s_rgb_unified_1280",
+    "regime": "RGB Unified (Baseline 1280)",
+    "imgsz": 1280,
+    "mendeley_metrics": {
+      "num_images": 3091,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9354780273574493,
+      "mAP50_95": 0.7156770945699704,
+      "AP_tiny": 0.3121486000965374,
+      "AP50_tiny": 0.5675366894455673,
+      "AP_small": 0.6052000458439566,
+      "AP50_small": 0.8784151189602967,
+      "AP_medium": 0.7692836169360606,
+      "AP50_medium": 0.9667523302268457,
+      "precision": 0.9141505182514646,
+      "recall": 0.8837817231238427,
+      "f1": 0.8987096416902033,
+      "far_per_image": 0.24652216111290845,
+      "per_class": {
+        "drone": {
+          "precision": 0.9339774557165862,
+          "recall": 0.861972877577559,
+          "f1": 0.8965317360641486,
+          "tp": 4640,
+          "fp": 328,
+          "fn": 743,
+          "support": 5383,
+          "AP50": 0.9327896582110555,
+          "AP50_95": 0.6312766964450716
+        },
+        "bird": {
+          "precision": 0.8889457523029682,
+          "recall": 0.9146919431279621,
+          "f1": 0.9016350895406177,
+          "tp": 3474,
+          "fp": 434,
+          "fn": 324,
+          "support": 3798,
+          "AP50": 0.9381663965038431,
+          "AP50_95": 0.8000774926948694
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9354780273574493,
+          "mAP50_95": 0.7156770945699704,
+          "per_class_AP50": {
+            "drone": 0.9327896582110555,
+            "bird": 0.9381663965038431
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6312766964450716,
+            "bird": 0.8000774926948694
+          },
+          "gt_counts": {
+            "drone": 5383,
+            "bird": 3798
+          },
+          "total_gt": 9181
+        },
+        "tiny": {
+          "mAP50": 0.5675366894455673,
+          "mAP50_95": 0.3121486000965374,
+          "per_class_AP50": {
+            "drone": 0.5433057358205519,
+            "bird": 0.5917676430705828
+          },
+          "per_class_AP50_95": {
+            "drone": 0.23128358565350463,
+            "bird": 0.3930136145395701
+          },
+          "gt_counts": {
+            "drone": 554,
+            "bird": 81
+          },
+          "total_gt": 635
+        },
+        "small": {
+          "mAP50": 0.8784151189602967,
+          "mAP50_95": 0.6052000458439566,
+          "per_class_AP50": {
+            "drone": 0.8688165125935234,
+            "bird": 0.88801372532707
+          },
+          "per_class_AP50_95": {
+            "drone": 0.499882255833685,
+            "bird": 0.7105178358542282
+          },
+          "gt_counts": {
+            "drone": 1292,
+            "bird": 693
+          },
+          "total_gt": 1985
+        },
+        "medium": {
+          "mAP50": 0.9667523302268457,
+          "mAP50_95": 0.7692836169360606,
+          "per_class_AP50": {
+            "drone": 0.9776720503758551,
+            "bird": 0.9558326100778363
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7106059639988349,
+            "bird": 0.8279612698732862
+          },
+          "gt_counts": {
+            "drone": 3537,
+            "bird": 3024
+          },
+          "total_gt": 6561
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            4640,
+            0,
+            743
+          ],
+          [
+            0,
+            3474,
+            324
+          ],
+          [
+            328,
+            434,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 1280,
+      "weights": "./runs/week1_yolo26s_baseline/train/weights/best.pt",
+      "data_yaml": "./data/processed/mendeley_clean/data.yaml",
+      "eval_time_sec": 45.1269,
+      "ms_per_image": 14.599,
+      "fps": 68.5
+    },
+    "dut_test_metrics": {
+      "num_images": 2200,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "mAP50": 0.9611657803597832,
+      "mAP50_95": 0.6906219252820215,
+      "AP_tiny": 0.677722283272191,
+      "AP50_tiny": 0.9645466465942185,
+      "AP_small": 0.7804565359808929,
+      "AP50_small": 0.9712648273382797,
+      "AP_medium": 0.7011269746699695,
+      "AP50_medium": 0.9721297170385221,
+      "precision": 0.9631460674157304,
+      "recall": 0.9545657015590201,
+      "f1": 0.9588366890380314,
+      "far_per_image": 0.03727272727272727,
+      "per_class": {
+        "drone": {
+          "precision": 0.9653153153153153,
+          "recall": 0.9545657015590201,
+          "f1": 0.9599104143337067,
+          "tp": 2143,
+          "fp": 77,
+          "fn": 102,
+          "support": 2245,
+          "AP50": 0.9611657803597832,
+          "AP50_95": 0.6906219252820215
+        },
+        "bird": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "support": 0,
+          "AP50": null,
+          "AP50_95": null
+        }
+      },
+      "stratified": {
+        "all": {
+          "mAP50": 0.9611657803597832,
+          "mAP50_95": 0.6906219252820215,
+          "per_class_AP50": {
+            "drone": 0.9611657803597832,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.6906219252820215,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 2245,
+            "bird": 0
+          },
+          "total_gt": 2245
+        },
+        "tiny": {
+          "mAP50": 0.9645466465942185,
+          "mAP50_95": 0.677722283272191,
+          "per_class_AP50": {
+            "drone": 0.9645466465942185,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.677722283272191,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 1703,
+            "bird": 0
+          },
+          "total_gt": 1703
+        },
+        "small": {
+          "mAP50": 0.9712648273382797,
+          "mAP50_95": 0.7804565359808929,
+          "per_class_AP50": {
+            "drone": 0.9712648273382797,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7804565359808929,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 381,
+            "bird": 0
+          },
+          "total_gt": 381
+        },
+        "medium": {
+          "mAP50": 0.9721297170385221,
+          "mAP50_95": 0.7011269746699695,
+          "per_class_AP50": {
+            "drone": 0.9721297170385221,
+            "bird": null
+          },
+          "per_class_AP50_95": {
+            "drone": 0.7011269746699695,
+            "bird": null
+          },
+          "gt_counts": {
+            "drone": 161,
+            "bird": 0
+          },
+          "total_gt": 161
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "bird",
+          "background"
+        ],
+        "matrix": [
+          [
+            2143,
+            0,
+            102
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            77,
+            5,
+            0
+          ]
+        ]
+      },
+      "split": "test",
+      "imgsz": 1280,
+      "weights": "./runs/week1_yolo26s_baseline/train/weights/best.pt",
+      "data_yaml": "./runs/exp4_eval_subsets/dut_anti_uav_test.yaml",
+      "eval_time_sec": 36.7433,
+      "ms_per_image": 16.702,
+      "fps": 59.87
+    },
+    "dut_tracking_far": {
+      "total_videos": 20,
+      "total_frames": 24804,
+      "duration_min": 13.78,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.5,
+      "gt_drones": 22218,
+      "tp_drone": 20424,
+      "fp_drone": 1598,
+      "fn_drone": 1794,
+      "drone_as_bird": 0,
+      "fp_bird": 5,
+      "precision_drone": 0.927436,
+      "recall_drone": 0.919255,
+      "f1_drone": 0.923327,
+      "far_drone_per_min": 115.9652,
+      "far_all_per_min": 116.328,
+      "per_video": [
+        {
+          "sequence_id": "dut_trk_video01",
+          "frames": 1050,
+          "fps": 30.0,
+          "duration_min": 0.5833,
+          "gt_drones": 1050,
+          "tp_drone": 945,
+          "fp_drone": 37,
+          "fn_drone": 105,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.962322,
+          "recall_drone": 0.9,
+          "f1_drone": 0.930118,
+          "far_drone_per_min": 63.4286,
+          "far_all_per_min": 63.4286
+        },
+        {
+          "sequence_id": "dut_trk_video02",
+          "frames": 83,
+          "fps": 30.0,
+          "duration_min": 0.0461,
+          "gt_drones": 83,
+          "tp_drone": 83,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video03",
+          "frames": 100,
+          "fps": 30.0,
+          "duration_min": 0.0556,
+          "gt_drones": 100,
+          "tp_drone": 100,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video04",
+          "frames": 341,
+          "fps": 30.0,
+          "duration_min": 0.1894,
+          "gt_drones": 341,
+          "tp_drone": 334,
+          "fp_drone": 12,
+          "fn_drone": 7,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.965318,
+          "recall_drone": 0.979472,
+          "f1_drone": 0.972344,
+          "far_drone_per_min": 63.3431,
+          "far_all_per_min": 63.3431
+        },
+        {
+          "sequence_id": "dut_trk_video05",
+          "frames": 450,
+          "fps": 30.0,
+          "duration_min": 0.25,
+          "gt_drones": 450,
+          "tp_drone": 427,
+          "fp_drone": 18,
+          "fn_drone": 23,
+          "drone_as_bird": 0,
+          "fp_bird": 2,
+          "precision_drone": 0.959551,
+          "recall_drone": 0.948889,
+          "f1_drone": 0.95419,
+          "far_drone_per_min": 72.0,
+          "far_all_per_min": 80.0
+        },
+        {
+          "sequence_id": "dut_trk_video06",
+          "frames": 200,
+          "fps": 30.0,
+          "duration_min": 0.1111,
+          "gt_drones": 200,
+          "tp_drone": 200,
+          "fp_drone": 0,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 1.0,
+          "recall_drone": 1.0,
+          "f1_drone": 1.0,
+          "far_drone_per_min": 0.0,
+          "far_all_per_min": 0.0
+        },
+        {
+          "sequence_id": "dut_trk_video07",
+          "frames": 2480,
+          "fps": 30.0,
+          "duration_min": 1.3778,
+          "gt_drones": 1827,
+          "tp_drone": 1817,
+          "fp_drone": 50,
+          "fn_drone": 10,
+          "drone_as_bird": 0,
+          "fp_bird": 2,
+          "precision_drone": 0.973219,
+          "recall_drone": 0.994527,
+          "f1_drone": 0.983757,
+          "far_drone_per_min": 36.2903,
+          "far_all_per_min": 37.7419
+        },
+        {
+          "sequence_id": "dut_trk_video08",
+          "frames": 2305,
+          "fps": 30.0,
+          "duration_min": 1.2806,
+          "gt_drones": 2072,
+          "tp_drone": 2067,
+          "fp_drone": 44,
+          "fn_drone": 5,
+          "drone_as_bird": 0,
+          "fp_bird": 1,
+          "precision_drone": 0.979157,
+          "recall_drone": 0.997587,
+          "f1_drone": 0.988286,
+          "far_drone_per_min": 34.3601,
+          "far_all_per_min": 35.141
+        },
+        {
+          "sequence_id": "dut_trk_video09",
+          "frames": 2500,
+          "fps": 30.0,
+          "duration_min": 1.3889,
+          "gt_drones": 1562,
+          "tp_drone": 1562,
+          "fp_drone": 80,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.951279,
+          "recall_drone": 1.0,
+          "f1_drone": 0.975031,
+          "far_drone_per_min": 57.6,
+          "far_all_per_min": 57.6
+        },
+        {
+          "sequence_id": "dut_trk_video10",
+          "frames": 2635,
+          "fps": 30.0,
+          "duration_min": 1.4639,
+          "gt_drones": 2307,
+          "tp_drone": 2304,
+          "fp_drone": 14,
+          "fn_drone": 3,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.99396,
+          "recall_drone": 0.9987,
+          "f1_drone": 0.996324,
+          "far_drone_per_min": 9.5636,
+          "far_all_per_min": 9.5636
+        },
+        {
+          "sequence_id": "dut_trk_video11",
+          "frames": 1000,
+          "fps": 30.0,
+          "duration_min": 0.5556,
+          "gt_drones": 998,
+          "tp_drone": 998,
+          "fp_drone": 2,
+          "fn_drone": 0,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.998,
+          "recall_drone": 1.0,
+          "f1_drone": 0.998999,
+          "far_drone_per_min": 3.6,
+          "far_all_per_min": 3.6
+        },
+        {
+          "sequence_id": "dut_trk_video12",
+          "frames": 1485,
+          "fps": 30.0,
+          "duration_min": 0.825,
+          "gt_drones": 1338,
+          "tp_drone": 1060,
+          "fp_drone": 211,
+          "fn_drone": 278,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.833989,
+          "recall_drone": 0.792227,
+          "f1_drone": 0.812572,
+          "far_drone_per_min": 255.7576,
+          "far_all_per_min": 255.7576
+        },
+        {
+          "sequence_id": "dut_trk_video13",
+          "frames": 1915,
+          "fps": 30.0,
+          "duration_min": 1.0639,
+          "gt_drones": 1914,
+          "tp_drone": 1331,
+          "fp_drone": 577,
+          "fn_drone": 583,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.697589,
+          "recall_drone": 0.695402,
+          "f1_drone": 0.696494,
+          "far_drone_per_min": 542.3499,
+          "far_all_per_min": 542.3499
+        },
+        {
+          "sequence_id": "dut_trk_video14",
+          "frames": 590,
+          "fps": 30.0,
+          "duration_min": 0.3278,
+          "gt_drones": 590,
+          "tp_drone": 582,
+          "fp_drone": 8,
+          "fn_drone": 8,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.986441,
+          "recall_drone": 0.986441,
+          "f1_drone": 0.986441,
+          "far_drone_per_min": 24.4068,
+          "far_all_per_min": 24.4068
+        },
+        {
+          "sequence_id": "dut_trk_video15",
+          "frames": 1350,
+          "fps": 30.0,
+          "duration_min": 0.75,
+          "gt_drones": 1105,
+          "tp_drone": 1091,
+          "fp_drone": 22,
+          "fn_drone": 14,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.980234,
+          "recall_drone": 0.98733,
+          "f1_drone": 0.983769,
+          "far_drone_per_min": 29.3333,
+          "far_all_per_min": 29.3333
+        },
+        {
+          "sequence_id": "dut_trk_video16",
+          "frames": 1285,
+          "fps": 30.0,
+          "duration_min": 0.7139,
+          "gt_drones": 1285,
+          "tp_drone": 997,
+          "fp_drone": 87,
+          "fn_drone": 288,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.919742,
+          "recall_drone": 0.775875,
+          "f1_drone": 0.841705,
+          "far_drone_per_min": 121.8677,
+          "far_all_per_min": 121.8677
+        },
+        {
+          "sequence_id": "dut_trk_video17",
+          "frames": 780,
+          "fps": 30.0,
+          "duration_min": 0.4333,
+          "gt_drones": 780,
+          "tp_drone": 650,
+          "fp_drone": 92,
+          "fn_drone": 130,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.876011,
+          "recall_drone": 0.833333,
+          "f1_drone": 0.854139,
+          "far_drone_per_min": 212.3077,
+          "far_all_per_min": 212.3077
+        },
+        {
+          "sequence_id": "dut_trk_video18",
+          "frames": 1320,
+          "fps": 30.0,
+          "duration_min": 0.7333,
+          "gt_drones": 1281,
+          "tp_drone": 1171,
+          "fp_drone": 107,
+          "fn_drone": 110,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.916275,
+          "recall_drone": 0.91413,
+          "f1_drone": 0.915201,
+          "far_drone_per_min": 145.9091,
+          "far_all_per_min": 145.9091
+        },
+        {
+          "sequence_id": "dut_trk_video19",
+          "frames": 1300,
+          "fps": 30.0,
+          "duration_min": 0.7222,
+          "gt_drones": 1300,
+          "tp_drone": 1090,
+          "fp_drone": 200,
+          "fn_drone": 210,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.844961,
+          "recall_drone": 0.838462,
+          "f1_drone": 0.841699,
+          "far_drone_per_min": 276.9231,
+          "far_all_per_min": 276.9231
+        },
+        {
+          "sequence_id": "dut_trk_video20",
+          "frames": 1635,
+          "fps": 30.0,
+          "duration_min": 0.9083,
+          "gt_drones": 1635,
+          "tp_drone": 1615,
+          "fp_drone": 37,
+          "fn_drone": 20,
+          "drone_as_bird": 0,
+          "fp_bird": 0,
+          "precision_drone": 0.977603,
+          "recall_drone": 0.987768,
+          "f1_drone": 0.982659,
+          "far_drone_per_min": 40.7339,
+          "far_all_per_min": 40.7339
+        }
+      ],
+      "weights": "./runs/week1_yolo26s_baseline/train/weights/best.pt",
+      "imgsz": 1280,
+      "eval_time_sec": 402.667,
+      "fps_infer": 61.6,
+      "ms_per_frame": 16.234
+    }
+  }
+]

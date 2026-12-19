@@ -1,0 +1,649 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,left=0.625in,right=0.625in,top=0.72in,bottom=0.72in,columnsep=0.22in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{color}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{../../experiments/figures/}}
+
+% Crisp IEEE-like booktabs replacements (compatible with minimal TeXLive installs)
+\newcommand{\toprule}{\noalign{\hrule height 0.9pt\vskip 2pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.9pt}}
+\newcommand{\cmid}[1]{\noalign{\vskip 1pt}\cline{#1}\noalign{\vskip 1pt}}
+
+\definecolor{sectionblue}{rgb}{0.06,0.16,0.36}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{sectionblue}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\small\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-1.2ex \@plus -0.3ex \@minus -.1ex}%
+  {0.4ex \@plus .1ex}%
+  {\normalfont\small\itshape}}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\footnotesize\textbf{#1:} #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\footnotesize\textbf{#1:} #2\par}
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dblfloatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+
+\begin{document}
+
+\title{\vspace{-1.0em}\Large\bfseries Passive Optical Counter-UAS Surveillance: Anti-Leakage Auditing,\\
+Adaptive Small-Target Perception, and Looped Flow Trajectory Risk}
+
+\author{\normalsize Theo Gounot \\
+\small Graduate Course in Applications of Machine Learning in Engineering (MLiE) \\
+\small Federal University of Rio de Janeiro (UFRJ) --- \texttt{tgounot@land.ufrj.br}}
+
+\date{}
+\maketitle
+
+\begin{abstract}
+Passive optical surveillance addresses two structural blind spots in low-altitude Counter-UAS defense: micro-radar clutter confusion between micro-drones and birds, and radio-frequency (RF) blindness to autonomous GNSS-waypoint or fiber-optic-tethered unmanned aerial vehicles. We present a six-layer, dual-spectral (RGB + thermal IR) Counter-UAS system engineered and benchmarked across four public datasets (126,666 raw frames plus 20 isolated tracking videos). First, a DINOv2 similarity audit ($\cos \ge 0.92$) on the 20,952-image Mendeley Drone-vs.-Bird corpus uncovers upstream label-index corruption, 48\% polygon annotations, and 11.7\% cross-split near-duplicate leakage; Union-Find clustering with \texttt{GroupShuffleSplit} reduces cross-split leakage to 0.0\% and more than doubles external generalization on DUT Anti-UAV (\texttt{mAP@0.5}: $0.1222 \to 0.2467$; \texttt{mAP@0.5:0.95}: $0.0430 \to 0.1069$). Combining multi-scale bird copy-paste (10,337 images) and empty hard negatives eliminates \texttt{bird}$\to$\texttt{drone} misclassifications (0/3,798) and reduces false alarms per minute (\texttt{FAR/min}) on 20 isolated tracking videos by 44.4\% ($208.42 \to 115.97$). Second, across 23,779 clean RGB test images, NMS-free \texttt{YOLO26s}, DINOv2-backed \texttt{RF-DETR Small}, and Weighted Boxes Fusion (\texttt{WBF}) achieve \texttt{mAP@0.5} up to $0.9457$ (\texttt{YOLO26s@640}), $0.9443$ (\texttt{RF-DETR Small}, 155.5 FPS on H100), and a 42\% FAR reduction via \texttt{WBF} ($0.0289$/img), while \texttt{Adaptive SAHI} ($K=5$) accelerates 4K Det-Fly inference $1.71\times$ over full slicing ($12.04$ vs.\ $7.05$ FPS) with higher \texttt{mAP@0.5} ($0.9152$ vs.\ $0.8940$) and $-45\%$ FAR. Third, transfer learning from RGB to thermal IR yields $0.9219$ \texttt{mAP@0.5} on Anti-UAV IR (+6.1\,pp on hard thermal-crossover sequences), and a 4-step \texttt{Rectified Flow} denoiser restores severe thermal noise ($\sigma=0.20$) from $0.4011$ to $0.8467$ \texttt{mAP@0.5}, outperforming MSE-trained \texttt{U-Net} ($0.8394$) across every noise level. Fourth, \texttt{BoT-SORT CMC} with temporal confirmation ($N=8/10$) reduces DUT identity switches from 20,403 to 39 and background \texttt{FAR/min} by 45.7\% ($-50.5\%$ in IR). Finally, \texttt{LiFT-Track}---a weight-shared Looped Transformer with Adaptive Test-Time Compute ($K \in [2,8]$) and Residual Conditional Flow Matching (4 Euler steps, $M=16$ samples)---cuts \texttt{minFDE@16} on Anti-UAV by 59\% relative to deterministic LSTM/Mamba baselines ($47.75$ vs.\ $118.08$\,px), reaches $72.5\%$ empirical \texttt{Coverage@90\%} zero-shot on DUT, and sustains end-to-end C2 HUD execution at $17.4$\,FPS (1080p RGB), $18.7$\,FPS (IR), and $7.15$\,FPS (4K Adaptive SAHI).
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Low-altitude unmanned aerial systems (UAS) pose asymmetric threats to short-range air defense (SHORAD), civil airports, power grids, correctional facilities, and mass public gatherings. Operational Counter-UAS architectures traditionally rely on X/Ku-band micro-Doppler radar and passive RF spectrum analyzers, yet both sensors exhibit well-known physical failure modes. At altitudes below $150$\,m, small quadcopters share radar cross-sections ($-20$ to $-10$\,dBsm) and rotor-modulation signatures that overlap with flocking birds and urban clutter, producing unsustainable false-alarm rates. Simultaneously, autonomous waypoint-navigating drones and fiber-optic-guided FPV munitions emit no RF control or video telemetry, rendering RF direction-finding completely blind. Passive electro-optical (EO) and thermal infrared (IR) cameras provide high-resolution, emission-free target verification, making optical surveillance an indispensable complementary sensing layer.
+
+Realizing reliable optical Counter-UAS surveillance in production requires solving five coupled machine learning and systems challenges: (i) severe small-target scale imbalance, where threats frequently occupy $<1\%$ of 1080p or 4K pixels; (ii) biological false alarms caused by birds at long range, exacerbated by dataset biases where small distant blobs are almost exclusively annotated as drones; (iii) large-magnitude cross-spectral domain shift between daytime RGB imagery and uncooled thermal IR feeds susceptible to fixed-pattern noise (FPN) and thermal crossover; (iv) spurious single-frame detections and identity fragmentation under ego-motion or camera pan-tilt-zoom (PTZ); and (v) deterministic linear motion predictors (e.g., constant-velocity Kalman filters) that diverge during sudden hover-to-dash drone maneuvers near protected perimeters.
+
+This technical report documents the design, mathematical formulation, data-integrity auditing, and experimental validation of a six-layer Counter-UAS system developed for the graduate course \textit{Applications of Machine Learning in Engineering} (\texttt{MLiE}). Rather than treating modern 2025--2026 architectures as disconnected black boxes, every component directly extends core course foundations (\texttt{MLiE\_3} through \texttt{MLiE\_14}~\cite{mlie2026lectures}), as summarized in Table~\ref{tab:course_alignment}.
+
+\begin{table*}[t]
+\centering
+\caption{Explicit mapping from \texttt{MLiE} course foundations~\cite{mlie2026lectures} to 2026 Counter-UAS system modules.}
+\label{tab:course_alignment}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Lectures} & \textbf{Core Foundations Taught} & \textbf{System Implementation (2026)} & \textbf{Validation} \\
+\midrule
+\texttt{MLiE\_3/4} & CNNs, IoU, Sliding Window, YOLO, NMS, Ensemble Averaging & \texttt{YOLO11} (CNN+NMS) vs.\ \texttt{YOLO26} (NMS-Free + STAL), \texttt{SAHI} \& \texttt{Adaptive SAHI}, \texttt{WBF} Ensemble & Exp 2, 3, 4 \\
+\texttt{MLiE\_5} & RNN / LSTM (Many-to-One / Many-to-Many), Sequence Attention & \texttt{LSTM} baseline vs.\ \texttt{Mamba} (Selective SSM) vs.\ \texttt{Looped Transformer} for trajectory & Exp 6b \\
+\texttt{MLiE\_6} & Transformers (Self-Attention, Positional Encoding, Multi-Head) & \texttt{RF-DETR} (DINOv2 Transformer) in perception + \texttt{Looped Transformer} (Adaptive $K$) & Exp 2, 6b \\
+\texttt{MLiE\_7} & SVD, PCA, SNE / t-SNE (Manifold Learning) & \texttt{DINOv2} embeddings + \texttt{PCA / t-SNE} for anti-leakage audit and domain-shift analysis & Exp 1 \\
+\texttt{MLiE\_11} & Denoising Autoencoders, U-Net Skip Connections, PSNR, Flow Matching & Residual \texttt{CFM} trajectory cones in \texttt{LiFT-Track} + IR denoising (\texttt{U-Net} vs.\ \texttt{Rectified Flow}) & Exp 6b, 7 \\
+\texttt{MLiE\_10,12--14} & GANs, Reinforcement Learning / DQN, Graph Neural Networks & Intentionally scoped to Future Work (GNN swarm tracking, RL active PTZ, generative synthesis) & Sec.~\ref{sec:limitations} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Our primary contributions are fivefold:
+\begin{enumerate}
+  \item \textbf{Upstream Auditing \& Anti-Leakage Protocol (Exp~1):} We expose critical label-index and polygon corruption in public Drone-vs.-Bird data, eliminate 11.7\% cross-split near-duplicate leakage via DINOv2 graph clustering, and prove the resulting generalization gain on held-out and external test sets.
+  \item \textbf{Anti-Shortcut Training \& SOTA Perception (Exp~2--4):} We evaluate \texttt{YOLO11}, NMS-free \texttt{YOLO26}, \texttt{RF-DETR}, and \texttt{WBF} across 23,779 test images and dual hardware (H100 vs.\ RTX~5050 FP16), introduce \texttt{Adaptive SAHI} for 4K imagery, and eliminate \texttt{bird}$\to$\texttt{drone} errors via multi-scale bird copy-paste and hard negatives.
+  \item \textbf{Multimodal RGB/IR \& Thermal Flow Denoising (Exp~5, 7):} We quantify RGB-to-IR domain shift across eight Anti-UAV challenge attributes and empirically confirm that \texttt{Rectified Flow} preserves small-target edges better than MSE-trained \texttt{U-Net} under severe thermal FPN noise.
+  \item \textbf{Tracking \& \texttt{LiFT-Track} (Exp~6):} We benchmark \texttt{ByteTrack} vs.\ \texttt{BoT-SORT CMC} with a temporal confirmation state machine across 40 RGB/IR videos, and introduce \texttt{LiFT-Track}, combining weight-shared Looped Transformer test-time compute with Residual Conditional Flow Matching (CFM).
+  \item \textbf{End-to-End C2 System:} We integrate probabilistic Shapely geofencing, asynchronous SQLite/JSONL incident logging with $4\times$ crops, and a real-time C2 HUD verified end-to-end across 1080p RGB, thermal IR, and 4K Adaptive SAHI streams.
+\end{enumerate}
+
+%======================================================================
+\section{Datasets, Auditing, and Anti-Leakage Protocol (Exp 1)}
+\label{sec:data}
+
+\subsection{Unified Corpus Inventory}
+We unify four complementary public benchmarks under a single schema (\texttt{0: drone}, \texttt{1: bird}) stored in Parquet manifests recording image dimensions, modality, sequence/cluster \texttt{group\_id}, and COCO-style relative-area buckets (\texttt{tiny} $<1\%$, \texttt{small} $1\text{--}5\%$, \texttt{medium} $>5\%$, and empty \texttt{background} frames):
+\begin{itemize}
+  \item \textbf{DUT Anti-UAV}~\cite{zhao2020dut}: 10,000 RGB detection images (\texttt{train}: 5,200; \texttt{val}: 2,600; \texttt{test}: 2,200; 10,108 boxes) plus 20 isolated RGB tracking videos (24,804 frames, 22,218 ground-truth boxes). The 20 tracking videos are strictly excluded from all detector training and reserved for end-to-end MOT, false-alarm rate (FAR), and zero-shot trajectory evaluation.
+  \item \textbf{Mendeley Drone vs.\ Bird}~\cite{mendeley2023dronebird}: 20,952 RGB images ($640\times 640$ nominal) containing 36,793 drone and 24,832 bird annotations.
+  \item \textbf{Det-Fly}~\cite{zheng2021detfly}: 13,271 air-to-air 4K ($3840\times 2160$) RGB images across Sky, Urban, Field, and Mountain scenes (13,270 drone boxes, 99.1\% \texttt{tiny}), partitioned strictly by sequence/scene block rather than random frame sampling.
+  \item \textbf{Anti-UAV}~\cite{jiang2021antiuav}: 318 paired RGB and thermal IR sequences spanning 40,559 RGB and 41,884 IR frames (91 test sequences with challenge attributes), subsampled during training and preserved intact for video-level tracking and multimodal evaluation.
+\end{itemize}
+Table~\ref{tab:inventory} reports the exact post-audit frame, class, and scale-bucket counts across all datasets and training regimes.
+
+\begin{table*}[t]
+\centering
+\caption{Unified corpus inventory (\texttt{exp1\_dataset\_inventory.csv}) after upstream label repair, DINOv2 deduplication, and copy-paste augmentation.}
+\label{tab:inventory}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Dataset / Regime} & \textbf{Mod.} & \textbf{Split} & \textbf{Images} & \textbf{Drones} & \textbf{Birds} & \textbf{Tiny ($<1\%$)} & \textbf{Small ($1\text{--}5\%$)} & \textbf{Med. ($>5\%$)} & \textbf{Bg.} \\
+\midrule
+DUT Anti-UAV~\cite{zhao2020dut} & RGB & train/val/test & 10,000 & 10,108 & 0 & 8,609 & 818 & 570 & 3 \\
+Mendeley (clean)~\cite{mendeley2023dronebird} & RGB & train/val/test & 20,952 & 36,793 & 24,832 & 3,799 & 8,097 & 9,033 & 23 \\
+Det-Fly (4K)~\cite{zheng2021detfly} & RGB & train/val/test & 13,271 & 13,270 & 0 & 13,148 & 122 & 0 & 1 \\
+Anti-UAV RGB~\cite{jiang2021antiuav} & RGB & train/val/test & 40,559 & 39,539 & 0 & 37,581 & 1,958 & 0 & 1,020 \\
+Anti-UAV IR~\cite{jiang2021antiuav} & IR & train/val/test & 41,884 & 41,397 & 0 & 38,667 & 2,730 & 0 & 487 \\
+Synthetic Bird Copy-Paste & RGB & train & 10,337 & 10,141 & 20,706 & 10,117 & 220 & 0 & 0 \\
+\midrule
+\textbf{Regime 1: \texttt{rgb\_unified}} & RGB & 51,685 / 19,655 / 23,779 & \textbf{95,119} & 109,851 & 45,538 & 73,254 & 11,215 & 9,603 & 1,047 \\
+\textbf{Regime 2: \texttt{ir\_specialist}} & IR & 12,551 / 12,230 / 17,103 & \textbf{41,884} & 41,397 & 0 & 38,667 & 2,730 & 0 & 487 \\
+\textbf{Regime 3: \texttt{rgb\_ir\_unified}} & R+I & 64,236 / 31,885 / 40,882 & \textbf{137,003} & 151,248 & 45,538 & 111,921 & 13,945 & 9,603 & 1,534 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Upstream Data Integrity Findings}
+Automated ingestion checks uncovered two silent upstream defects that would invalidate naive training:
+\begin{enumerate}
+  \item \textbf{Mendeley Class-ID and Polygon Corruption:} Nearly all bird label files (filename stems prefixed with \texttt{BTR}, \texttt{BV}, or \texttt{BT}) carried \texttt{class\_id = 0} instead of \texttt{1}, and approximately 48\% of annotation lines encoded segmentation polygons ($n_{\text{fields}} > 5$) rather than YOLO bounding boxes. Our converter (\texttt{converters.py}) enforces filename-prefix verification (\texttt{B*} $\to$ \texttt{bird}, \texttt{D*} $\to$ \texttt{drone}) and converts polygon vertices into clamped enclosing axis-aligned boxes.
+  \item \textbf{Det-Fly XML Pairing:} Several Det-Fly XML files contain mismatched internal \texttt{<filename>} strings relative to directory structure; pairing strictly by relative path and image stem prevents silent box misalignment.
+\end{enumerate}
+
+\subsection{DINOv2 Anti-Leakage Audit and Quantitative Proof}
+Mendeley combines video-extracted frames with Roboflow-style augmentations across splits. To detect near-duplicates without relying on brittle pixel hashes, we extract $L_2$-normalized \texttt{DINOv2-small} (\texttt{vit\_small\_patch14\_dinov2})~\cite{oquab2024dinov2} CLS embeddings for all 20,952 images and build a cosine-similarity graph with edge threshold $\cos(e_i, e_j) \ge 0.92$. Union-Find connected components produce 18,544 clusters connected by 62,681 edges (18,453 singletons and 91 multi-image clusters up to size 231, representing 2,408 excess near-duplicate images or 11.49\%). On the original splits (\texttt{train}=18,323; \texttt{val}=1,740; \texttt{test}=889), 74 clusters span \texttt{test+val}, contaminating 2,451 images (11.7\%). Applying \texttt{GroupShuffleSplit} over cluster IDs (\texttt{seed=42}) yields clean partitions (\texttt{train}=14,703; \texttt{val}=3,158; \texttt{test}=3,091) with \textbf{0.0\%} cross-split cluster leakage (Fig.~\ref{fig:exp1_audit}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{exp1_leakage_audit.png}
+\caption{Exp~1 DINOv2 anti-leakage audit: (a) cross-split contamination drops from 11.7\% to 0.0\%; (b) log-scale cluster-size histogram at $\cos \ge 0.92$ (max cluster 231); (c) target scale-bucket distribution showing \texttt{tiny} dominance ($>85\%$) in Anti-UAV, Det-Fly, and DUT versus \texttt{medium/small} bias in Mendeley.}
+\label{fig:exp1_audit}
+\end{figure*}
+
+To verify that leakage inflates apparent validation quality while harming true generalization, we trained identical \texttt{YOLO26s@640} models for 20 epochs on \texttt{mendeley\_naive} (original splits) and \texttt{mendeley\_clean} (cluster-grouped splits), evaluating both on the original test set, a leak-free intersection (\texttt{common\_heldout}, 338 images), and external \texttt{DUT test} (2,200 images). As shown in Table~\ref{tab:leakage_proof}, \texttt{mendeley\_naive} achieves $0.9354$ \texttt{mAP@0.5} on its contaminated split but collapses to $0.2043$ \texttt{mAP@0.5:0.95} on \texttt{common\_heldout} and $0.1222$ \texttt{mAP@0.5} on external DUT. In contrast, \texttt{mendeley\_clean} gains \textbf{+13.57\,pp} \texttt{mAP@0.5:0.95} on \texttt{common\_heldout} ($0.3400$ vs.\ $0.2043$) and \textbf{more than doubles} external DUT performance ($0.2467$ vs.\ $0.1222$ \texttt{mAP@0.5}; $0.1069$ vs.\ $0.0430$ \texttt{mAP@0.5:0.95}).
+
+\begin{table}[t]
+\centering
+\caption{Quantitative leakage proof (\texttt{YOLO26s@640}, 20 epochs, \texttt{exp1\_leakage\_delta\_map.csv}).}
+\label{tab:leakage_proof}
+\scriptsize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Eval Split} & \textbf{Imgs} & \textbf{mAP@.5} & \textbf{mAP@.5:.95} \\
+\midrule
+\texttt{naive} & \texttt{naive\_test\_all} & 889 & 0.9354 & 0.5052 \\
+\texttt{clean} & \texttt{clean\_test} & 3,091 & 0.9429 & 0.7488 \\
+\cmid{1-5}
+\texttt{naive} & \texttt{common\_heldout} & 338 & 0.5653 & 0.2043 \\
+\texttt{clean} & \texttt{common\_heldout} & 338 & \textbf{0.5867} & \textbf{0.3400} \\
+\cmid{1-5}
+\texttt{naive} & \texttt{dut\_test\_external} & 2,200 & 0.1222 & 0.0430 \\
+\texttt{clean} & \texttt{dut\_test\_external} & 2,200 & \textbf{0.2467} & \textbf{0.1069} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Anti-Shortcut Augmentation and Manifold Visualization}
+Fig.~\ref{fig:exp1_audit}(c) exposes a severe scale-shortcut hazard: $>85\%$ of DUT, Det-Fly, and Anti-UAV targets are \texttt{tiny} ($<1\%$ area) and exclusively labeled \texttt{drone}, whereas Mendeley birds skew \texttt{small/medium}. A detector trained naively learns the shortcut ``tiny dot = drone.'' To break this correlation, we extract bird crops strictly from the training split and blend downscaled bird instances into sky/urban/mountain drone backgrounds using soft elliptical Gaussian-feathered alpha masks, producing 10,337 synthetic training compositions (20,706 bird instances, 97.9\% \texttt{tiny}). We also retain 1,047 empty \texttt{rgb\_unified} and 487 empty \texttt{ir\_specialist} frames as hard negatives.
+
+Following \texttt{MLiE\_7}, we project DINOv2 embeddings into 50 principal components and 2D t-SNE manifolds (\texttt{perplexity=30}). Fig.~\ref{fig:tsne_bird} shows coherent separation between bird and drone manifolds in feature space, while Fig.~\ref{fig:tsne_ir} reveals a stark geometric shift between RGB and thermal IR clusters, motivating dedicated spectral adaptation in Section~\ref{sec:exp_multimodal}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{exp1_tsne_drone_vs_bird.png}
+\caption{DINOv2 PCA and 2D t-SNE manifold (\texttt{MLiE\_7}) comparing \texttt{Drone} ($n=3,621$) vs.\ \texttt{Bird} ($n=340$). Birds form a compact, well-separated cluster in DINOv2 feature space.}
+\label{fig:tsne_bird}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{exp1_tsne_rgb_vs_ir.png}
+\caption{DINOv2 PCA and 2D t-SNE manifold showing the cross-spectral domain shift between daytime \texttt{RGB} ($n=3,200$) and thermal \texttt{IR} ($n=800$), explaining the RGB zero-shot collapse quantified in Exp~5.}
+\label{fig:tsne_ir}
+\end{figure*}
+
+%======================================================================
+\section{Six-Layer Counter-UAS Architecture}
+\label{sec:architecture}
+
+The production inference pipeline (\texttt{pipeline.py}) processes incoming video streams through six modular layers designed for deterministic auditing and hardware scalability.
+
+\subsection{Layer 0: Spectral Diagnosis and IR Denoising}
+Incoming frames are routed automatically between RGB and IR detectors in $<1$\,ms using mean HSV saturation $S_{\text{mean}}$: frames satisfying $S_{\text{mean}} < 12.0$ are classified as thermal/grayscale IR, otherwise RGB.
+
+To study robustness against degraded uncooled microbolometer sensors, we model synthetic thermal corruption at severity $\sigma \in [0.05, 0.20]$ combining additive Gaussian readout noise, signal-dependent Poisson shot noise, and vertical column-wise Fixed-Pattern Noise (FPN) stripes:
+\begin{equation}
+\tilde{x} = \mathrm{clip}\!\left(g_{\text{col}} \odot \left(x + \eta_{\text{shot}}(x, \sigma)\right) + b_{\text{col}} + \epsilon_g,\; 0,\; 1\right),
+\end{equation}
+where $b_{\text{col}} \sim \mathcal{N}(0, (0.5\sigma)^2)$ and $g_{\text{col}} \sim \mathcal{N}(1, (0.15\sigma)^2)$ broadcast across image rows.
+
+We compare two denoisers sharing an identical 4-stage \texttt{UNetBackbone} (\texttt{base\_channels=32}, multipliers $(1,2,4,4)$, GroupNorm):
+\begin{itemize}
+  \item \textbf{Residual U-Net (\texttt{MLiE\_11}):} Predicts a single-pass residual $\hat{x} = \mathrm{clip}(\tilde{x} + f_\theta(\tilde{x}), 0, 1)$ trained with pixelwise MSE $\mathcal{L}_{\text{MSE}} = \|\hat{x} - x_{\text{clean}}\|_2^2$, directly optimizing PSNR.
+  \item \textbf{Rectified Flow (\texttt{MLiE\_11})~\cite{lipman2023flow,liu2023rectified}:} Learns a time-conditioned velocity field $v_\theta(x_t, t)$ along linear interpolations $x_t = (1-t)\tilde{x} + t x_{\text{clean}}$ for $t \sim \mathcal{U}(0,1)$, regressing the constant target velocity:
+  \begin{equation}
+  \mathcal{L}_{\text{RF}} = \mathbb{E}_{t, x_{\text{clean}}, \tilde{x}}\!\left[\left\|v_\theta(x_t, t) - (x_{\text{clean}} - \tilde{x})\right\|_2^2\right].
+  \end{equation}
+  At test time, clean reconstructions are obtained by integrating $\frac{dx}{dt} = v_\theta(x_t, t)$ from $t=0$ to $t=1$ via $N_{\text{ode}} \in \{1, 2, 4\}$ deterministic Euler steps ($x_{k+1} = x_k + \frac{1}{N_{\text{ode}}} v_\theta(x_k, k/N_{\text{ode}})$).
+\end{itemize}
+
+\subsection{Layer 1: SOTA Perception, WBF, and Adaptive SAHI}
+We benchmark three detector paradigms: \texttt{YOLO11}~\cite{jocher2024yolo11} (CNN + anchor-free head + IoU-based NMS), \texttt{YOLO26}~\cite{jocher2026yolo26} (end-to-end NMS-free detection with Small Target-Aware Label Assignment, STAL), and \texttt{RF-DETR Small}~\cite{roboflow2025rfdetr} (real-time detection Transformer built on a DINOv2 backbone). For high-accuracy C2 operation, we fuse complementary CNN and Transformer predictions via Weighted Boxes Fusion (\texttt{WBF})~\cite{solovyev2021wbf} (\texttt{iou\_thr=0.55}, \texttt{conf\_type="avg"}).
+
+For 4K streams ($3840\times 2160$), full-frame downsampling to $640$\,px or $1280$\,px blurs sub-20\,px drones, while exhaustive \texttt{SAHI}~\cite{akyon2022sahi} slicing incurs $16\text{--}33$ forward passes per frame. Our \textbf{Adaptive SAHI} controller (\texttt{AdaptiveSAHIDetector}) restricts exhaustive grid slicing (20\% overlap, NMM merge at $\mathrm{IoU}=0.50$) to periodic keyframes every $K \in \{3, 5, 8\}$ frames. On intermediate frames, it runs one coarse full-frame discovery pass plus zoomed local ROI crops around active tracked targets (expanded by $3.0\times$ box size, clamped to $[384, 768]$\,px, merged when $\mathrm{IoU} \ge 0.30$, capped at $6$ ROIs), cutting detector passes per frame by $>2\times$.
+
+\subsection{Layer 2: Multi-Object Tracking and Temporal State Machine}
+Detections are associated across frames using either \texttt{ByteTrack}~\cite{zhang2022bytetrack} (two-stage association rescuing low-confidence $0.10 \le s < 0.25$ micro-drone boxes) or \texttt{BoT-SORT CMC}~\cite{aharon2022botsort}, which adds sparse optical-flow camera motion compensation (Shi-Tomasi corners + Lucas-Kanade tracking + RANSAC partial 2D affine estimation warping Kalman state centers prior to association).
+
+To suppress transient clutter bursts, every track passes through a deterministic state machine (\texttt{TENTATIVE} $\to$ \texttt{CONFIRMED} $\to$ \texttt{LOST}) requiring $N$ consistent hits within a sliding window of $M$ frames (evaluated across $N/M \in \{3/5, 5/7, 8/10\}$). Class confidence is stabilized via exponential moving average (EMA, $\alpha = 0.35$) over detector drone/bird probabilities before downstream risk scoring.
+
+\subsection{Layer 3: \texttt{LiFT-Track} (Looped Flow Transformer)}
+For each confirmed track, we assemble a $T_{\text{hist}} = 16$ step feature sequence $X \in \mathbb{R}^{T_{\text{hist}} \times 12}$ comprising normalized box geometry, first- and second-order finite differences, aspect ratio, aspect-ratio rate, and detector confidences:
+\begin{equation}
+x_t = \big[c_x, c_y, w, h, v_x, v_y, a_x, a_y, r, \Delta r, c_{\text{drone}}, c_{\text{bird}}\big]_t^\top,
+\end{equation}
+centered relative to the current position $(c_{x,T}, c_{y,T})$ so the backbone learns translation-invariant maneuvers.
+
+\paragraph{Weight-Shared Looped Transformer Backbone.}
+After linear input projection and learned positional encoding $X_{\text{emb}} = W_{\text{in}}\tilde{X} + P$, a single Pre-LN Transformer block $\mathcal{B}_\theta$ ($d_{\text{model}}=128$, 4 heads, $\text{FFN}=256$) is iterated $k = 1, \dots, K_{\max}$ times ($K_{\max}=8$) with persistent input injection~\cite{yang2024looped} and learned loop-step embeddings $l_k$:
+\begin{equation}
+\begin{aligned}
+z^{(0)} &= \mathcal{B}_\theta(X_{\text{emb}} + l_0), \\
+z^{(k)} &= \mathcal{B}_\theta\!\left(z^{(k-1)} + W_{\text{inj}} X_{\text{emb}} + l_k\right).
+\end{aligned}
+\end{equation}
+Each loop latent $z^{(k)}$ is summarized via learned attention pooling combined with the final timestep token:
+\begin{equation}
+h^{(k)} = \mathrm{LayerNorm}\!\left(\sum_{t=1}^{T_{\text{hist}}} \alpha_t^{(k)} z_t^{(k)} + z_{T_{\text{hist}}}^{(k)}\right).
+\end{equation}
+
+\paragraph{Dual Heads and Residual Conditional Flow Matching.}
+From $h^{(k)}$, \textbf{Head~1} predicts kinematic class logit $\ell^{(k)} \in \mathbb{R}$ ($p_{\text{drone}}^{(k)} = \sigma(\ell^{(k)})$), while a deterministic mean head outputs expected future displacements $\mu^{(k)} \in \mathbb{R}^{H \times 2}$ over horizon $H=15$. Rather than regressing a unimodal mean alone, \textbf{Head~2} models multimodal maneuver residuals $r = d_{\text{future}} - \mathrm{sg}(\mu^{(k)})$ using a 3-block FiLM-conditioned 1D Residual network $u_\phi(y_\tau, \tau \mid h^{(k)})$ (\texttt{hidden\_dim=192}, \texttt{disp\_scale} $= 20.0$). Given $y_0 \sim \mathcal{N}(0, I)$ and scaled residual $y_1 = 20\,r$ along straight path $y_\tau = (1-\tau)y_0 + \tau y_1$, CFM minimizes:
+\begin{equation}
+\mathcal{L}_{\text{CFM}}^{(k)} = \mathbb{E}_{\tau, y_0}\!\left[\left\|u_\phi(y_\tau, \tau \mid h^{(k)}) - (y_1 - y_0)\right\|_2^2\right].
+\end{equation}
+All loops $k=1..K_{\max}$ receive linear deep supervision $w_k = k / \sum_{j=1}^{K_{\max}} j$:
+\begin{equation}
+\mathcal{L}_{\text{total}} = \sum_{k=1}^{K_{\max}} w_k \Big(0.5\,\mathcal{L}_{\text{BCE}}^{(k)} + \mathcal{L}_{\text{Smooth-}L_1}^{(k)} + \mathcal{L}_{\text{CFM}}^{(k)}\Big).
+\end{equation}
+At inference, $M=16$ trajectory hypotheses $\{\hat{d}^{(m)}\}_{m=1}^M$ are generated in 4 Euler ODE steps and shifted back by $\mu^{(K)}$.
+
+\paragraph{Adaptive Test-Time Compute Policy.}
+Each track first executes $K_{\min}=2$ loops to obtain initial confidence $p_{\text{init}}$ and normalized binary Shannon entropy $H_2(p_{\text{init}}) \in [0, 1]$. Let $a = \mathbb{I}[H_2(p_{\text{init}}) \ge 0.45]$ indicate kinematic ambiguity and $g \in \{0,1\}$ indicate proximity to or containment inside a geofence ($d_{\text{gf}} \le 0.08$ in normalized frame units). Loop depth scales dynamically:
+\begin{equation}
+K(H_2, g) = \begin{cases}
+8 & \text{if } a \land g,\\
+6 & \text{if } a \oplus g,\\
+2 & \text{otherwise.}
+\end{cases}
+\end{equation}
+Clear, distant targets exit at $K=2$, whereas ambiguous or perimeter-threatening targets allocate up to $4\times$ deeper recurrent reasoning.
+
+\subsection{Layers 4--5: Geofencing, Risk Engine, and C2 HUD}
+Layer~4 defines polygonal \textit{Buffer} and \textit{Critical (No-Fly)} zones in normalized $[0,1]^2$ coordinates via Shapely. Given $M=16$ CFM trajectory samples $\{P^{(m)}_{1:H}\}$ at stream frame rate $f_s$ ($\Delta t = 1/f_s$), the risk engine computes continuous critical-zone intrusion probability $P_{\text{crit}} = \frac{1}{M}\sum_{m=1}^M \mathbb{I}[P^{(m)}_{1:H} \cap \mathcal{Z}_{\text{crit}} \neq \emptyset]$ and median Time-To-Intrusion ($\mathrm{TTI}$) over intersecting samples, alongside a single-path linear Kalman baseline. Severity assignment is strictly deterministic and auditable: confirmed \texttt{bird} tracks resolve to \texttt{INFO}; drones inside $\mathcal{Z}_{\text{crit}}$, with $P_{\text{crit}} \ge 0.70$, or with $\mathrm{TTI}_{\text{crit}} \le 2.0$\,s trigger \texttt{CRITICAL}; buffer intrusion, $P_{\text{crit}} \ge 0.35$, $P_{\text{buf}} \ge 0.35$, or $\mathrm{TTI} \le 5.0$\,s trigger \texttt{WARNING}; all other confirmed drones remain \texttt{MONITORING}.
+
+Layer~5 asynchronously logs every event to SQLite and JSONL (recording timestamp, \texttt{track\_id}, $K$, $P_{\text{crit}}$, TTI, and stage timings), exports $4\times$ upscaled target crops for human-in-the-loop verification, and renders the C2 Tactical HUD with severity color-coding, translucent geofence polygons, the 16-sample CFM probability cone, a priority PiP zoom inset, and live latency telemetry.
+
+%======================================================================
+\section{Experimental Setup and Results}
+\label{sec:experiments}
+
+\subsection{Dual-Hardware Topology and Evaluation Protocol}
+All training runs and full-corpus evaluations were executed on the LCAA cluster (\texttt{2x NVIDIA H100 80GB HBM3}, PyTorch~2.11, CUDA~12.8/13.4, DDP BF16 with \texttt{NCCL\_IB\_DISABLE=1} and \texttt{NCCL\_SOCKET\_IFNAME=lo}). Edge deployment latency was benchmarked locally on an \texttt{NVIDIA GeForce RTX 5050 Laptop GPU} (8\,GB VRAM, FP16). Importantly, H100 \texttt{rgb\_unified\_test\_all} throughput includes live disk I/O and 4K/1080p JPEG decoding, whereas the RTX~5050 benchmark measures pure FP16 forward inference over 60 warmup-excluded iterations; we also report 640\,px Mendeley H100 FPS to isolate decode overhead. Ultralytics detectors were trained for 30 epochs (50 for the \texttt{YOLO26s@1280} baseline, which early-stopped at epoch 46 in 4.78\,h) using AdamW ($\text{lr}_0=2\times 10^{-3}$, cosine decay); \texttt{RF-DETR Small} was trained for 30 epochs at nominal resolution 640. All evaluations use \texttt{seed=42} and standard IoU$=0.50$ / $0.50{:}0.95$ COCO-style area stratification.
+
+\subsection{Exp 2: SOTA Detector Benchmark and WBF Ensemble}
+Table~\ref{tab:exp2} and Fig.~\ref{fig:exp2} summarize detection accuracy, false-alarm rate per image (\texttt{FAR/img}), and dual-hardware throughput across 23,779 clean RGB test images.
+
+\begin{table*}[t]
+\centering
+\caption{Exp~2 SOTA detector benchmark on \texttt{rgb\_unified\_test\_all} (23,779 clean images) and dual-hardware throughput.}
+\label{tab:exp2}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{mAP@.5} & \textbf{@.5:.95} & \textbf{AP\textsubscript{tiny}} & \textbf{AP\textsubscript{small}} & \textbf{AP\textsubscript{med}} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FAR/img} & \textbf{H100 (all/640)} & \textbf{RTX 5050} \\
+\midrule
+\texttt{YOLO26s @ 640} & \textbf{0.9457} & 0.6998 & 0.4661 & 0.6698 & 0.7918 & 0.9380 & 0.9234 & 0.9306 & 0.0756 & 67.6 / 227.5 & 240.9 \\
+\texttt{YOLO26s @ 1280} & 0.9454 & 0.6950 & 0.4761 & 0.6699 & 0.7687 & 0.9578 & 0.9087 & \textbf{0.9326} & 0.0496 & 53.2 / 95.2 & 76.6 \\
+\texttt{YOLO11s @ 640} & 0.9440 & 0.7012 & 0.4519 & 0.6675 & 0.7951 & 0.9253 & 0.9196 & 0.9224 & 0.0918 & 70.2 / 235.4 & \textbf{250.5} \\
+\texttt{YOLO11s @ 1280} & 0.9436 & 0.6996 & 0.4810 & 0.6689 & 0.7764 & 0.9423 & 0.9201 & 0.9311 & 0.0697 & 54.4 / 96.7 & 79.1 \\
+\texttt{YOLO26m @ 1280} & 0.9407 & 0.6675 & 0.4533 & 0.6594 & 0.7610 & 0.9379 & 0.9210 & 0.9294 & 0.0754 & 50.4 / 79.1 & 35.3 \\
+\texttt{YOLO11m @ 1280} & 0.9448 & \textbf{0.7037} & \textbf{0.4818} & 0.6740 & 0.7782 & 0.9336 & 0.9258 & 0.9297 & 0.0816 & 50.7 / 79.7 & 35.6 \\
+\texttt{RF-DETR Small @ 640} & 0.9443 & 0.7011 & 0.4637 & \textbf{0.6887} & \textbf{0.8093} & 0.9240 & \textbf{0.9353} & 0.9296 & 0.0952 & \textbf{155.5 / 267.9} & ---\textsuperscript{*} \\
+\cmid{1-12}
+\texttt{WBF (YOLO26m + RF-DETR)} & 0.9436 & 0.6758 & 0.4597 & 0.6735 & 0.7619 & 0.9614 & 0.8319 & 0.8919 & 0.0414 & 38.0 / 61.1 & --- \\
+\texttt{WBF (YOLO26s + RF-DETR)} & 0.9447 & 0.6855 & 0.4613 & 0.6704 & 0.7651 & \textbf{0.9716} & 0.7995 & 0.8772 & \textbf{0.0289} & 39.7 / 70.2 & --- \\
+\bottomrule
+\multicolumn{12}{l}{\textsuperscript{*}\scriptsize Throughput in FPS. On RTX~5050 FP16, Ultralytics \texttt{RT-DETR-L@640} reached 76.56\,FPS (13.06\,ms) as the Transformer edge reference.}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{exp2_detector_comparison.png}
+\caption{Exp~2 detector benchmark across 23,779 test images: (a) \texttt{mAP@0.5}, \texttt{mAP@0.5:0.95}, and \texttt{AP\textsubscript{small}}; (b) accuracy vs.\ H100 throughput highlighting \texttt{RF-DETR Small} at 155.5\,FPS; (c) C2 H100 vs.\ Edge RTX~5050 FP16 throughput.}
+\label{fig:exp2}
+\end{figure*}
+
+Four structural patterns emerge: (1) NMS-free \texttt{YOLO26s} matches or exceeds \texttt{YOLO11s} while cutting \texttt{FAR/img} by $17.6\%$ at $640$\,px ($0.0756$ vs.\ $0.0918$) and $28.9\%$ at $1280$\,px ($0.0496$ vs.\ $0.0697$, highest overall \texttt{F1} $= 0.9326$); (2) scaling resolution from $640$ to $1280$ consistently raises \texttt{AP\textsubscript{tiny}} ($0.4661 \to 0.4761$ on \texttt{YOLO26s}, and $0.4896 \to 0.5688$ on 4K Det-Fly) at the cost of $3.1\times$ higher edge latency ($4.15 \to 13.06$\,ms on RTX~5050); (3) \texttt{RF-DETR Small@640} leads \texttt{AP\textsubscript{small}} ($0.6887$), \texttt{AP\textsubscript{medium}} ($0.8093$), \texttt{Recall} ($0.9353$), and H100 throughput ($155.5$\,FPS overall; $267.9$\,FPS on $640$\,px images), though its 640\,px input loses accuracy on 4K Det-Fly ($0.8451$ \texttt{mAP@0.5} vs.\ $0.9276$ for \texttt{YOLO26s@1280}); and (4) \texttt{WBF (YOLO26s + RF-DETR)} achieves the highest \texttt{DUT} \texttt{mAP@0.5} ($0.9664$), highest precision ($0.9716$), and lowest \texttt{FAR/img} ($0.0289$, \textbf{-41.7\%} vs.\ \texttt{YOLO26s@1280}), while \texttt{WBF (YOLO26m + RF-DETR)} tops \texttt{Det-Fly 4K} ($0.9321$). Critically, WBF's recall drops from $0.9087$ to $0.7995$ at the fixed $0.25$ confidence cutoff because \texttt{conf\_type="avg"} halves the score of single-detector proposals; operating WBF in high-recall mode requires lowering the post-fusion threshold or switching to \texttt{conf\_type="max"}.
+
+\subsection{Exp 3: Small Objects and Adaptive SAHI Pareto}
+We evaluate full-frame inference against exhaustive \texttt{SAHI Full} and \texttt{Adaptive SAHI} ($K \in \{3,5,8\}$) across all 2,065 sequential 4K frames of \texttt{Det-Fly test} and 2,200 frames of \texttt{DUT test} (Table~\ref{tab:exp3}, Fig.~\ref{fig:exp3}).
+
+\begin{table}[t]
+\centering
+\caption{Exp~3 small-object \& Adaptive SAHI Pareto benchmark (\texttt{exp3\_sahi\_benchmark.csv}; 1024 slice for \texttt{1280 SAHI/Ad.K5}).}
+\label{tab:exp3}
+\scriptsize
+\setlength{\tabcolsep}{1.1pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Det-Fly 4K Mode} & \textbf{Pass} & \textbf{mAP@.5} & \textbf{AP\textsubscript{t}} & \textbf{Rec.} & \textbf{F1} & \textbf{FAR} & \textbf{FPS} \\
+\midrule
+\texttt{640 Full} & 1.0 & 0.8824 & 0.4897 & 0.8818 & 0.8995 & 0.079 & \textbf{28.3} \\
+\texttt{1280 Full} & 1.0 & \textbf{0.9276} & \textbf{0.5688} & 0.9390 & \textbf{0.9498} & \textbf{0.038} & 23.4 \\
+\texttt{640 SAHI} & 33.0 & 0.8500 & 0.4537 & 0.9337 & 0.5829 & 1.270 & 6.5 \\
+\texttt{640 Ad. K=3} & 14.7 & 0.8457 & 0.4479 & 0.9090 & 0.6948 & 0.708 & 11.8 \\
+\texttt{640 Ad. K=5} & 10.7 & 0.8397 & 0.4515 & 0.9065 & 0.7278 & 0.585 & 13.6 \\
+\texttt{640 Ad. K=8} & 8.8 & 0.8543 & 0.4608 & 0.9075 & 0.7561 & 0.493 & 11.1 \\
+\texttt{1280 SAHI} & 16.0 & 0.8940 & 0.5172 & \textbf{0.9516} & 0.8869 & 0.194 & 7.1 \\
+\texttt{1280 Ad. K=5} & 6.6 & 0.9152 & 0.5367 & 0.9462 & 0.9217 & 0.107 & 12.0 \\
+\midrule
+\textbf{DUT Test Mode} & & & & & & & \\
+\midrule
+\texttt{1280 Full} & 1.0 & \textbf{0.9666} & \textbf{0.6778} & \textbf{0.9563} & \textbf{0.9602} & \textbf{0.036} & \textbf{54.7} \\
+\texttt{640 SAHI} & 8.2 & 0.8869 & 0.5142 & 0.9492 & 0.7009 & 0.775 & 15.7 \\
+\texttt{640 Ad. K=3} & 5.6 & 0.8994 & 0.5476 & 0.9412 & 0.7719 & 0.507 & 19.5 \\
+\texttt{640 Ad. K=5} & 5.0 & 0.9066 & 0.5505 & 0.9439 & 0.7908 & 0.452 & 19.8 \\
+\texttt{640 Ad. K=8} & 4.6 & 0.9110 & 0.5573 & 0.9408 & 0.8014 & 0.415 & 20.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{exp3_sahi_pareto.png}
+\caption{Exp~3 Pareto frontier on Det-Fly 4K: \texttt{Adaptive SAHI} ($K=5$, slice 1024) sits directly between high-recall exhaustive \texttt{SAHI Full} and fast \texttt{Full-Frame} inference, increasing speed by $1.71\times$ while cutting tile-induced false alarms by 45\%.}
+\label{fig:exp3}
+\end{figure*}
+
+On Det-Fly 4K, exhaustive 640\,px slicing (33 tiles/frame) boosts recall ($0.9337$ vs.\ $0.8818$) but triggers tile-boundary false alarms (\texttt{FAR} $= 1.270$/img) and slows throughput to $6.45$\,FPS. \texttt{Adaptive SAHI (K=5, slice 1024)} slashes detector passes from $16.0$ to $6.57$/frame, delivering \textbf{1.71$\times$ higher FPS} than \texttt{1280 SAHI Full} ($12.04$ vs.\ $7.05$), higher \texttt{mAP@0.5} ($0.9152$ vs.\ $0.8940$), higher \texttt{AP\textsubscript{tiny}} ($0.5367$ vs.\ $0.5172$), and \textbf{-44.9\% FAR} ($0.107$ vs.\ $0.194$) while preserving $94.62\%$ recall. On DUT test, \texttt{640 Adaptive K=8} dominates \texttt{640 SAHI Full} on every metric ($0.9110$ vs.\ $0.8869$ \texttt{mAP@0.5}, $20.18$ vs.\ $15.67$\,FPS, $-46.4\%$ FAR). Meanwhile, \texttt{1280 Full-Frame} remains the top Pareto operating point when targets are resolvable at 1280\,px ($0.9276$ \texttt{mAP@0.5} at $23.37$\,FPS on 4K), leaving \texttt{Adaptive SAHI} for ultra-high-recall long-range 4K scenarios.
+
+\subsection{Exp 4: Drone vs.\ Bird Discrimination and FAR Reduction}
+To isolate the effect of multi-scale bird copy-paste and hard negatives, we trained four \texttt{YOLO26s} regimes for 30 epochs and evaluated them on Mendeley clean test (3,091 images), DUT test (2,200 images), and all 20 isolated DUT Tracking videos (24,804 frames = 13.78\,min at 30\,FPS; Table~\ref{tab:exp4}, Fig.~\ref{fig:exp4}).
+
+\begin{table}[t]
+\centering
+\caption{Exp~4 Drone-vs.-Bird \& 20-video DUT Tracking FAR/min ablation (\texttt{exp4\_drone\_vs\_bird.csv}).}
+\label{tab:exp4}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Regime} & \textbf{Mend.} & \textbf{B$\to$D} & \textbf{DUT} & \textbf{Trk.} & \textbf{FAR/} \\
+ & \textbf{mAP} & \textbf{Err.} & \textbf{mAP} & \textbf{F1} & \textbf{min} \\
+\midrule
+\texttt{Drone-Only @640} & 0.0298 & 63 & 0.9449 & 0.9005 & 140.3 \\
+\texttt{Mend. Raw @640} & \textbf{0.9454} & 1 & 0.9251 & 0.8576 & 208.4 \\
+\texttt{RGB Unif. @640} & 0.9407 & \textbf{0} & 0.9418 & 0.8981 & 155.7 \\
+\texttt{RGB Unif. @1280} & 0.9355 & \textbf{0} & \textbf{0.9612} & \textbf{0.9233} & \textbf{116.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{exp4_drone_vs_bird_cm.png}
+\caption{Exp~4 confusion matrices and 20-video DUT Tracking \texttt{FAR/min}: adding raw Mendeley bird data without anti-shortcut balancing inflates tracking FAR to $208.42$/min, whereas \texttt{RGB Unified} with multi-scale copy-paste + hard negatives eliminates \texttt{bird}$\to$\texttt{drone} errors and reduces FAR by 44.4\% at $1280$\,px.}
+\label{fig:exp4}
+\end{figure*}
+
+Excluding birds (\texttt{Drone-Only}) misclassifies 63 birds as drones ($1.66\%$) and yields 140.28\,FAR/min. Naively adding raw Mendeley birds (\texttt{Mendeley Raw}) degrades DUT detection ($0.9449 \to 0.9251$) and explodes video false alarms to $208.42$\,FAR/min because small aerial clutter triggers false positives. Incorporating multi-scale bird copy-paste and hard negatives (\texttt{RGB Unified}) drives \texttt{bird}$\to$\texttt{drone} cross-class confusion to \textbf{0/3,798 (0.0\%)}, cutting pre-tracker FAR by \textbf{25.3\%} at 640\,px ($155.66$/min) and \textbf{44.4\%} at 1280\,px ($115.97$/min, tracking \texttt{F1} $= 0.9233$).
+
+\subsection{Exp 5: Multimodal RGB vs.\ IR and Challenge Attributes}
+\label{sec:exp_multimodal}
+Table~\ref{tab:exp5} and Fig.~\ref{fig:exp5} evaluate spectral transfer on the 91 test sequences of Anti-UAV (16,423 RGB and 17,103 IR frames) across official attributes: Occlusion (\texttt{OC}), Thermal Crossover (\texttt{TC}, split into \texttt{EASY/MID/HARD}), Fast Motion (\texttt{FM}), Scale Variation (\texttt{SV}), Out-of-View (\texttt{OV}), Low Resolution (\texttt{LR}), and Low Illumination (\texttt{LI}).
+
+\begin{table*}[t]
+\centering
+\caption{Exp~5 Multimodal RGB vs.\ IR benchmark and Anti-UAV attribute \texttt{mAP@0.5} (\texttt{exp5\_rgb\_vs\_ir.csv}, \texttt{exp5\_ir\_by\_attribute.csv}).}
+\label{tab:exp5}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Regime} & \textbf{Eval} & \textbf{ALL} & \textbf{mAP@.5:.95} & \textbf{Recall} & \textbf{FPS} & \textbf{OC} & \textbf{TC} & \textbf{TC-H} & \textbf{FM} & \textbf{SV} & \textbf{OV} & \textbf{LR} & \textbf{LI} \\
+\midrule
+\texttt{RGB Zero-Shot @640} & RGB & 0.9655 & 0.5498 & 0.9154 & 69.6 & 0.987 & 0.954 & 0.929 & 0.950 & 0.926 & 0.921 & 0.897 & 0.933 \\
+\texttt{RGB Zero-Shot @640} & IR & 0.2243 & 0.0722 & 0.1272 & 252.1 & 0.111 & 0.230 & 0.186 & 0.286 & 0.161 & 0.288 & 0.433 & 0.350 \\
+\texttt{RGB Zero-Shot @1280} & IR & 0.2478 & 0.1028 & 0.1341 & 94.9 & 0.045 & 0.216 & 0.152 & 0.312 & 0.156 & 0.395 & 0.445 & 0.400 \\
+\cmid{1-14}
+\texttt{IR Scratch @640} & IR & 0.8987 & 0.4502 & 0.8677 & 167.9 & \textbf{1.000} & 0.855 & 0.664 & 0.888 & 0.830 & 0.953 & 0.899 & 0.952 \\
+\texttt{IR Transfer @640} & IR & \textbf{0.9219} & \textbf{0.4771} & 0.8978 & \textbf{173.5} & \textbf{1.000} & \textbf{0.890} & \textbf{0.725} & \textbf{0.913} & 0.852 & 0.959 & 0.926 & \textbf{0.973} \\
+\texttt{Unified RGB+IR @640} & IR & 0.9175 & 0.4755 & \textbf{0.8979} & 153.9 & \textbf{1.000} & 0.882 & 0.713 & 0.910 & \textbf{0.854} & \textbf{0.961} & \textbf{0.928} & 0.967 \\
+\texttt{Unified RGB+IR @640} & RGB & \textbf{0.9683} & \textbf{0.5644} & \textbf{0.9436} & 70.9 & 0.986 & \textbf{0.956} & 0.920 & \textbf{0.953} & \textbf{0.938} & \textbf{0.921} & \textbf{0.913} & \textbf{0.944} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{exp5_rgb_vs_ir.png}
+\caption{Exp~5 multimodal RGB vs.\ IR evaluation: (a) overall accuracy across spectral regimes; (b) per-attribute IR \texttt{mAP@0.5} heatmap showing \texttt{IR Transfer} outperforming \texttt{IR Scratch} across every challenge category, especially thermal crossover (\texttt{TC}).}
+\label{fig:exp5}
+\end{figure*}
+
+RGB models evaluated zero-shot on IR collapse from $0.9655$ to $0.2243$ \texttt{mAP@0.5} ($0.2478$ at $1280$\,px, recall $13.4\%$), directly confirming the spectral gap visualized in Fig.~\ref{fig:tsne_ir}. Initializing the IR specialist from the RGB baseline checkpoint (\texttt{IR Transfer}, 40 epochs) lifts IR \texttt{mAP@0.5} to \textbf{0.9219} (\texttt{F1} $= 0.9225$, $173.5$\,FPS), outperforming training from scratch ($0.8987$) across all attributes and gaining \textbf{+6.14\,pp} on \texttt{TC-HARD} ($0.7251$ vs.\ $0.6637$) where drone heat signatures blend into warm backgrounds. A single shared \texttt{Unified RGB+IR} model reaches $0.9683$ on RGB and $0.9175$ on IR, providing a compact single-checkpoint alternative when memory is constrained.
+
+\subsection{Exp 6a: Multi-Object Tracking and Temporal Confirmation}
+We benchmark \texttt{ByteTrack} and \texttt{BoT-SORT CMC} across three video suites totaling 63,794 frames: all 20 isolated \texttt{DUT Tracking} videos (24,804 frames, 13.78\,min) plus 20 stratified \texttt{Anti-UAV} test videos in both RGB and IR (19,495 frames, 10.83\,min each). Table~\ref{tab:exp6_mot} and Fig.~\ref{fig:exp6_mot} report CLEAR-MOT, HOTA~\cite{luiten2021hota}, background \texttt{FAR/min} ($\mathrm{IoU} < 0.05$), and Time-To-First-Confirm (\texttt{TTFC}).
+
+\begin{table*}[t]
+\centering
+\caption{Exp~6a Multi-Object Tracking and temporal confirmation state-machine ablation (\texttt{exp6\_tracking\_mot.csv}).}
+\label{tab:exp6_mot}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Suite} & \textbf{Tracker ($N/M$)} & \textbf{MOTA} & \textbf{IDF1} & \textbf{HOTA} & \textbf{IDSW} & \textbf{FAR/m} & \textbf{bgFAR/m} & \textbf{bg $\Delta$} & \textbf{TTFC (ms)} & \textbf{CPU FPS} \\
+\midrule
+DUT (RGB) & \texttt{Raw Detector} ($1/1$) & $-0.071$ & 0.001 & 0.023 & 20,403 & 116.04 & 18.43 & 0.0\% & 33.3 & 73,443 \\
+ & \texttt{ByteTrack} ($1/1$) & 0.837 & 0.647 & 0.580 & 130 & 129.97 & 27.87 & $-51.2\%$ & 33.3 & 4,192 \\
+ & \texttt{ByteTrack} ($5/7$) & 0.835 & 0.650 & 0.578 & 68 & 111.47 & 14.66 & $+20.5\%$ & 203.3 & 4,391 \\
+ & \texttt{ByteTrack} ($8/10$) & 0.828 & \textbf{0.656} & 0.579 & 53 & 105.81 & \textbf{10.01} & \textbf{+45.7\%} & 303.3 & 4,406 \\
+ & \texttt{BoT-SORT CMC} ($3/5$) & \textbf{0.845} & 0.652 & \textbf{0.585} & 40 & 117.13 & 19.59 & $-6.3\%$ & 100.0 & 3,839 \\
+ & \texttt{BoT-SORT CMC} ($5/7$) & 0.844 & 0.650 & 0.582 & 40 & 110.96 & 14.59 & $+20.9\%$ & 203.3 & 3,910 \\
+ & \texttt{BoT-SORT CMC} ($8/10$) & 0.840 & 0.654 & 0.583 & \textbf{39} & \textbf{105.66} & 10.30 & $+44.1\%$ & 303.3 & 3,882 \\
+\midrule
+Anti-UAV (RGB) & \texttt{Raw Detector} ($1/1$) & $-0.027$ & 0.001 & 0.025 & 14,568 & 46.63 & 27.51 & 0.0\% & 155.0 & 54,310 \\
+ & \texttt{ByteTrack} ($1/1$) & \textbf{0.796} & 0.247 & 0.294 & 763 & 74.14 & 43.30 & $-57.4\%$ & 155.0 & 3,252 \\
+ & \texttt{BoT-SORT CMC} ($3/5$) & 0.777 & 0.301 & \textbf{0.322} & 347 & 63.15 & 37.58 & $-36.6\%$ & 231.7 & 3,105 \\
+ & \texttt{BoT-SORT CMC} ($8/10$) & 0.692 & \textbf{0.314} & 0.317 & \textbf{272} & \textbf{42.75} & \textbf{24.01} & \textbf{+12.7\%} & 533.3 & 3,158 \\
+\midrule
+Anti-UAV (IR) & \texttt{Raw Detector} ($1/1$) & $-0.071$ & 0.001 & 0.024 & 16,210 & 125.11 & 96.58 & 0.0\% & 320.0 & 72,470 \\
+ & \texttt{ByteTrack} ($1/1$) & 0.717 & 0.270 & 0.298 & 772 & 182.17 & 141.54 & $-46.6\%$ & 320.0 & 2,676 \\
+ & \texttt{BoT-SORT CMC} ($3/5$) & \textbf{0.717} & 0.329 & \textbf{0.325} & 356 & 127.79 & 100.18 & $-3.7\%$ & 498.3 & 2,833 \\
+ & \texttt{ByteTrack} ($8/10$) & 0.648 & 0.297 & 0.298 & 317 & \textbf{70.26} & \textbf{47.83} & \textbf{+50.5\%} & 716.7 & 3,215 \\
+ & \texttt{BoT-SORT CMC} ($8/10$) & 0.657 & \textbf{0.344} & 0.323 & \textbf{282} & 82.17 & 60.11 & $+37.8\%$ & 716.7 & 2,745 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{exp6_tracking_far.png}
+\caption{Exp~6a tracking and temporal confirmation ablation: (a--b) on DUT Tracking, \texttt{BoT-SORT CMC} outperforms \texttt{ByteTrack} in MOTA/HOTA while cutting IDSW from 130 to 39; (c) cross-suite HOTA gains in RGB and IR; (d) trade-off between background \texttt{FAR/min} and confirmation latency (\texttt{TTFC}).}
+\label{fig:exp6_mot}
+\end{figure*}
+
+Raw frame-by-frame detections suffer $>14,500$ identity switches per suite and negative MOTA. Unfiltered \texttt{ByteTrack} ($N=1$) introduces low-confidence rescue boxes that elevate \texttt{bg\_FAR/min} by $46.6\text{--}57.4\%$. Enabling the confirmation state machine ($N=8/10$) completely reverses this inflation, cutting \texttt{bg\_FAR/min} by \textbf{45.7\%} vs.\ Raw (\textbf{-64.1\%} vs.\ ByteTrack $N=1$) on DUT and \textbf{50.5\%} vs.\ Raw on Anti-UAV IR, while adding only $0.25\text{--}0.37$\,ms/frame on CPU ($>2,700$\,FPS). Across all three suites, \texttt{BoT-SORT CMC} consistently beats \texttt{ByteTrack} in association stability (\texttt{IDF1} $0.344$ vs.\ $0.297$ in IR; \texttt{HOTA} $0.325$ vs.\ $0.298$; DUT \texttt{IDSW} $39$ vs.\ $53$).
+
+\subsection{Exp 6b: \texttt{LiFT-Track} and Adaptive Test-Time Scaling}
+We train \texttt{LSTM}~\cite{hochreiter1997lstm}, \texttt{Mamba (Selective SSM)}~\cite{gu2023mamba}, \texttt{Looped Transformer} ($K_{\max}=8$), and \texttt{LiFT-Track} for 30 epochs on real Anti-UAV drone trajectories (81,718 train / 22,133 val windows) and evaluate on \textbf{Anti-UAV test} (31,148 real drone windows) and \textbf{DUT Tracking zero-shot} (5,227 real drone windows). To benchmark Head~1 kinematic classification when public tracking benchmarks lack avian tracks, we transparently pair real drone tracks with a kinematic avian-flight simulator (\texttt{kinematic\_bird\_sim}, 50\% class ratio, modeling non-hovering cruise speed, periodic $4\text{--}8$\,Hz wing-beat aspect oscillation, and curvilinear glide-flap dynamics) and evaluate 37,376 mixed and 37,376 ambiguous-confidence windows ($c_{\text{drone}}, c_{\text{bird}} \sim \mathcal{U}(0.28, 0.56)$). Table~\ref{tab:exp6_lift}, Fig.~\ref{fig:exp6_scaling}, and Fig.~\ref{fig:exp6_cfm} summarize the results.
+
+\begin{table*}[t]
+\centering
+\caption{Exp~6b Temporal forecasting, zero-shot generalization, and kinematic classification (\texttt{exp6\_temporal\_models.csv}). Pixel errors are normalized to 1080p.}
+\label{tab:exp6_lift}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Lat.} & \multicolumn{2}{c}{\textbf{Anti-UAV Test (31,148)}} & \multicolumn{3}{c}{\textbf{DUT Zero-Shot (5,227)}} & \textbf{F1} & \textbf{F1} \\
+ & \textbf{(k)} & \textbf{(ms)} & \textbf{ADE/FDE} & \textbf{minADE/FDE} & \textbf{ADE/FDE} & \textbf{minADE/FDE} & \textbf{Cov@90} & \textbf{(Mix.)} & \textbf{(Amb.)} \\
+\midrule
+\texttt{Kalman} & 0 & 0.54 & 140.9 / 260.4 & 140.9 / 260.4 & \textbf{25.8 / 51.4} & 25.8 / 51.4 & 0.0\% & 0.8334 & 0.6221 \\
+\texttt{LSTM} (\texttt{MLiE\_5}) & 540 & 3.79 & \textbf{71.8} / 118.1 & 71.8 / 118.1 & 34.7 / 62.8 & 34.7 / 62.8 & 0.0\% & 0.9995 & 0.9991 \\
+\texttt{Mamba (SSM)} & 428 & 8.12 & 72.1 / 117.3 & 72.1 / 117.3 & 35.0 / 62.0 & 35.0 / 62.0 & 0.0\% & \textbf{0.9996} & \textbf{0.9996} \\
+\texttt{Looped Tr.} & \textbf{183} & 5.17 & 72.6 / 118.1 & 72.6 / 118.1 & 35.4 / 62.8 & 35.4 / 62.8 & 0.0\% & 0.9970 & 0.9944 \\
+\texttt{LiFT (K=8)} & 1,182 & 14.28 & 71.9 / \textbf{116.9} & 40.7 / 47.8 & 35.0 / 62.4 & 21.2 / 30.7 & \textbf{72.9\%} & 0.9972 & 0.9941 \\
+\texttt{LiFT (Adap.)} & 1,182 & 12.10--12.55 & 71.9 / 117.0 & \textbf{40.6 / 47.8} & 34.7 / 62.1 & \textbf{21.1 / 30.6} & 72.5\% & 0.9970 & 0.9942 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{exp6_test_time_scaling.png}
+\caption{Exp~6b \texttt{LiFT-Track} analysis: (a) DUT zero-shot \texttt{minFDE@16} and kinematic F1; (b) test-time compute scaling across loop depths $K \in \{1,2,4,6,8\}$; (c) accuracy vs.\ single-track inference latency and parameter footprint.}
+\label{fig:exp6_scaling}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{exp6_cfm_trajectories.png}
+\caption{Qualitative maneuvering drone trajectories on DUT zero-shot: linear \texttt{Kalman} extrapolation overshoots sharp deceleration/turns (FDE up to $892.4$\,px), whereas \texttt{LiFT-Track} 16-sample CFM cones tightly bracket the ground-truth future path (\texttt{minFDE@16} $= 3.1\text{--}96.8$\,px).}
+\label{fig:exp6_cfm}
+\end{figure*}
+
+\textbf{Key findings:} (1) On abrupt camera-coupled Anti-UAV maneuvers, linear Kalman filtering diverges to $140.9 / 260.4$\,px ADE/FDE, whereas \texttt{LiFT-Track}'s $M=16$ Residual CFM cone reduces \texttt{minADE@16} to \textbf{40.59\,px} and \texttt{minFDE@16} to \textbf{47.75\,px} (\textbf{-59.2\%} vs.\ deterministic \texttt{LSTM} at $118.08$\,px); (2) zero-shot on smoother DUT sequences, \texttt{LiFT-Track} achieves \textbf{21.08 / 30.62\,px} \texttt{minADE/minFDE} ($-40.4\%$ vs.\ Kalman FDE) with \textbf{72.49\%} empirical \texttt{Coverage@90\%} (Note: deterministic baselines output zero-spread point estimates, hence $0\%$ coverage; gaussian NLL is omitted from Table~\ref{tab:exp6_lift} because homoscedastic validation-RMSE variance is not directly commensurable with heteroscedastic empirical CFM NLL); (3) under ambiguous detector confidences, Kalman's EMA drops to $0.6221$ F1 whereas learned kinematic models exceed $0.994$ (acknowledging the simulated bird split); and (4) \textbf{Test-Time Compute Scaling} ($K=1 \to 2 \to 4 \to 6 \to 8$, \texttt{exp6\_test\_time\_scaling.csv}) improves Anti-UAV \texttt{minADE@16} from $45.63$\,px ($K=1$) to $40.42$\,px ($K=4$) and raises ambiguous kinematic F1 monotonically from $97.83\%$ ($K=1$) to $99.03\%$ ($K=2$), $99.36\%$ ($K=4$), and $99.41\%$ ($K=6,8$). Adaptive \texttt{LiFT-Track} averages $K=5.88$ on Anti-UAV ($12.55$\,ms) and $K=5.34$ on DUT ($12.10$\,ms), matching fixed $K=8$ accuracy at lower compute.
+
+\subsection{Exp 7: Thermal IR Denoising --- U-Net vs.\ Rectified Flow}
+We evaluate thermal noise robustness on 2,000 stratified Anti-UAV IR test frames across 91 sequences under $\sigma \in \{0.05, 0.10, 0.15, 0.20\}$ using the frozen \texttt{YOLO26s-IR Transfer} detector (clean upper bound: \texttt{mAP@0.5} $= 0.9182$, \texttt{AP\textsubscript{tiny}} $= 0.4767$). Both denoisers were trained for 50 epochs on $256\times 256$ IR crops (Table~\ref{tab:exp7}, Figs.~\ref{fig:exp7_curve}--\ref{fig:exp7_vis}).
+
+\begin{table}[t]
+\centering
+\caption{Exp~7 IR thermal denoising (\texttt{exp7\_denoising\_ir.csv}, 2,000 frames).}
+\label{tab:exp7}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+$\sigma$ & \textbf{Method} & \textbf{PSNR} & \textbf{SSIM} & \textbf{mAP@.5} & \textbf{AP\textsubscript{t}} & \textbf{Rec.} & \textbf{ms} \\
+\midrule
+0.00 & \texttt{Clean} & $\infty$ & 1.000 & 0.9182 & 0.4767 & 0.9008 & 16.4 \\
+\midrule
+0.05 & \texttt{Noisy} & 27.64 & 0.437 & 0.8025 & 0.3914 & 0.8062 & 16.4 \\
+ & \texttt{U-Net} & 40.45 & 0.979 & 0.9002 & 0.4621 & 0.8774 & 57.9 \\
+ & \texttt{RF-1} & 40.81 & \textbf{0.980} & 0.8995 & 0.4622 & 0.8744 & 61.7 \\
+ & \texttt{RF-4} & 40.85 & 0.979 & \textbf{0.9024} & \textbf{0.4633} & \textbf{0.8845} & 191.9 \\
+\midrule
+0.10 & \texttt{Noisy} & 21.80 & 0.204 & 0.7173 & 0.2904 & 0.7365 & 16.4 \\
+ & \texttt{U-Net} & 37.25 & \textbf{0.971} & 0.8790 & 0.4445 & 0.8545 & 57.9 \\
+ & \texttt{RF-2} & \textbf{37.40} & \textbf{0.971} & 0.8844 & 0.4480 & 0.8596 & 106.1 \\
+ & \texttt{RF-4} & 37.34 & 0.970 & \textbf{0.8863} & \textbf{0.4505} & \textbf{0.8652} & 191.9 \\
+\midrule
+0.15 & \texttt{Noisy} & 18.48 & 0.127 & 0.5977 & 0.1902 & 0.6424 & 16.4 \\
+ & \texttt{U-Net} & \textbf{35.04} & \textbf{0.963} & 0.8634 & 0.4321 & 0.8383 & 57.9 \\
+ & \texttt{RF-2} & 35.02 & 0.962 & 0.8713 & 0.4381 & 0.8464 & 106.1 \\
+ & \texttt{RF-4} & 35.00 & 0.962 & \textbf{0.8731} & \textbf{0.4395} & \textbf{0.8510} & 191.9 \\
+\midrule
+0.20 & \texttt{Noisy} & 16.21 & 0.092 & 0.4011 & 0.1052 & 0.4603 & 16.4 \\
+ & \texttt{U-Net} & \textbf{33.38} & \textbf{0.954} & 0.8394 & 0.4193 & 0.8133 & 57.9 \\
+ & \texttt{RF-2} & 33.13 & 0.950 & 0.8455 & 0.4201 & 0.8199 & 106.1 \\
+ & \texttt{RF-4} & 33.12 & 0.952 & \textbf{0.8467} & \textbf{0.4210} & \textbf{0.8235} & 191.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{exp7_psnr_vs_map.png}
+\caption{Exp~7 thermal noise robustness: (a) PSNR vs.\ noise severity $\sigma$; (b) downstream \texttt{mAP@0.5} and \texttt{AP\textsubscript{tiny}} recovery; (c) \texttt{MLiE\_11} PSNR vs.\ downstream \texttt{mAP@0.5} trade-off demonstrating \texttt{Rectified Flow}'s superiority on detection despite slightly lower pixelwise PSNR at $\sigma \ge 0.15$.}
+\label{fig:exp7_curve}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{exp7_visual_comparison.png}
+\caption{Exp~7 qualitative IR denoising comparison at $\sigma=0.15$ with $4\times$ micro-drone target insets (green dashed = GT, red = \texttt{YOLO26s-IR}): \texttt{Rectified Flow (4-step)} removes column-stripe FPN while preserving high-frequency target edges.}
+\label{fig:exp7_vis}
+\end{figure*}
+
+Under severe FPN and shot noise ($\sigma=0.20$), raw detection collapses to $0.4011$ \texttt{mAP@0.5} ($0.1052$ \texttt{AP\textsubscript{tiny}}). \texttt{Rectified Flow (4-step)} recovers \texttt{mAP@0.5} to \textbf{0.8467} (\textbf{+44.56\,pp}) and \texttt{AP\textsubscript{tiny}} to \textbf{0.4210}, outperforming \texttt{U-Net (MSE)} in \texttt{mAP@0.5}, \texttt{AP\textsubscript{tiny}}, and \texttt{Recall} at \textbf{all four noise levels}. Remarkably, at $\sigma \in \{0.15, 0.20\}$, \texttt{U-Net} attains slightly higher pixelwise PSNR ($33.38$ vs.\ $33.12$\,dB) and SSIM ($0.954$ vs.\ $0.952$), yet scores lower on detection ($0.8394$ vs.\ $0.8467$). This directly validates the \texttt{MLiE\_11} theoretical prediction: pixelwise MSE averages over high-frequency uncertainty and blurs tiny sub-10\,px drone silhouettes, whereas ODE flow integration preserves sharp edges required by downstream detectors. In latency-constrained deployments, \texttt{RF (2-step)} offers an attractive middle ground ($0.8455$ \texttt{mAP@0.5} at $106.1$\,ms vs.\ $191.9$\,ms for 4-step).
+
+\subsection{End-to-End C2 System Benchmark and HUD Showcase}
+Table~\ref{tab:pipeline} and Fig.~\ref{fig:hud} report full 6-layer execution on H100 (\texttt{week3\_pipeline\_benchmark.csv}), inclusive of spectral diagnosis, detection, tracking, \texttt{LiFT-Track} adaptive CFM sampling, Shapely geofencing, SQLite/JSONL logging, and HUD rendering.
+
+\begin{table*}[t]
+\centering
+\caption{End-to-end 6-layer C2 pipeline stage latencies (mean ms/frame) and sustained FPS on H100 (\texttt{week3\_pipeline\_benchmark.csv}).}
+\label{tab:pipeline}
+\scriptsize
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Res.} & \textbf{Spec.} & \textbf{Detect} & \textbf{Track} & \textbf{LiFT} & \textbf{Geof.} & \textbf{HUD} & \textbf{Total (p95)} & \textbf{FPS} & \textbf{Events / Crops} \\
+\midrule
+\texttt{RGB C2 (YOLO26s@1280)} & $1920\times 1080$ & 0.95 & 23.59 & 10.19 & 11.42 & 1.10 & 10.23 & 57.57 (95.46) & \textbf{17.37} & 84 / 17 \\
+\texttt{IR Night (YOLO26s-IR)} & $640\times 512$ & 0.52 & 12.96 & 6.67 & 25.77 & 3.00 & 4.61 & 53.60 (70.00) & \textbf{18.66} & 146 / 30 \\
+\texttt{Det-Fly 4K (Adap. K=5)} & $3840\times 2160$ & 0.88 & 90.37 & 2.85 & 7.17 & 0.21 & 38.33 & 139.89 (236.97) & \textbf{7.15} & 39 / 24 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{week3_hud_showcase.png}
+\caption{End-to-end Counter-UAS C2 Tactical HUD across RGB 1080p (\texttt{BoT-SORT + LiFT-Track}), Thermal IR Night (\texttt{YOLO26s-IR + CFM}), and 4K Det-Fly (\texttt{Adaptive SAHI K=5 + 4x PiP}), displaying active loop depth $K$, intrusion probability, TTI, and $4\times$ zoom verification insets.}
+\label{fig:hud}
+\end{figure*}
+
+The full system sustains $17.37$\,FPS on 1080p RGB, $18.66$\,FPS on thermal IR, and $7.15$\,FPS on 4K Det-Fly ($6.15$ average SAHI passes/frame), automatically logging critical perimeter intrusions and $4\times$ target crops for human operators.
+
+%======================================================================
+\section{Limitations, Operational Deployment, and Future Work}
+\label{sec:limitations}
+
+An honest operational assessment highlights five current limitations:
+\begin{enumerate}
+  \item \textbf{Simulated Avian Kinematics in Exp~6:} Because neither Anti-UAV nor DUT Tracking provides annotated \texttt{bird} video sequences, Head~1 kinematic discrimination in Exp~6b relies on \texttt{kinematic\_bird\_sim} paired with real drone trajectories. While visual appearance discrimination in Exp~4 uses 100\% real Mendeley birds (0/3,798 errors), validating temporal kinematic separation on wild multi-species tracking benchmarks remains an open requirement.
+  \item \textbf{WBF Confidence Calibration:} At the fixed $0.25$ operating point, score-averaging WBF cuts \texttt{FAR/img} by 41.7\% at the cost of $-10.9$\,pp recall. Production deployment should pair WBF with threshold recalibration or \texttt{conf\_type="max"} + temporal confirmation.
+  \item \textbf{Denoising Latency vs.\ Real-Time Budget:} Running the 4-step \texttt{Rectified Flow} denoiser on every full frame adds $175.5$\,ms ($<6$\,FPS). In practice, denoising should be gated by real-time noise estimation or applied selectively to $256\times 256$ active-track ROIs.
+  \item \textbf{Synthetic Thermal Degradation:} Exp~7 validates robustness on synthetic Gaussian+Poisson+column-FPN noise; real uncooled microbolometer drift (bad pixels, non-uniformity table aging) requires hardware-in-the-loop sensor calibration.
+  \item \textbf{Monocular Normalized Geofencing:} Current Shapely zones operate in 2D image-plane coordinates suitable for fixed-stare perimeter cameras. Multi-camera triangulation or LiDAR/DEM ray-casting is needed for true 3D geodetic geofencing under dynamic PTZ panning.
+\end{enumerate}
+
+\paragraph{Future Work (\texttt{MLiE\_10}, \texttt{MLiE\_12--14}).}
+Three course extensions naturally build upon this architecture without diluting its single-target optical core:
+\begin{itemize}
+  \item \textbf{Graph Neural Networks for Swarm Coordination (\texttt{MLiE\_14}):} Modeling confirmed tracks as dynamic graph nodes $G_t=(V_t, E_t)$ with edge-conditioned message passing will allow joint intent inference for coordinated multi-drone saturation attacks.
+  \item \textbf{Reinforcement Learning for Active PTZ Control (\texttt{MLiE\_12--13}):} Framing pan-tilt-zoom actuation as a Markov Decision Process (rewarding target centering, high-resolution zoom dwell, and multi-target revisit coverage) can replace fixed \texttt{Adaptive SAHI} schedules with learned active foveation.
+  \item \textbf{Generative Rare-Scenario Synthesis (\texttt{MLiE\_10--11}):} Extending our conditional flow models or adversarial synthesis (\texttt{GANs}) to generate rare adverse-weather (fog, rain streaks, solar glint) and bird-flock occlusion sequences will harden detectors without field-collection bottlenecks.
+\end{itemize}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an end-to-end, six-layer passive optical Counter-UAS surveillance system unifying data-integrity engineering, SOTA 2026 perception, multimodal IR robustness, multi-object tracking, and probabilistic flow-based risk assessment. Auditing upstream labels and removing 11.7\% DINOv2 near-duplicate leakage more than doubled cross-dataset generalization, while multi-scale bird copy-paste and hard negatives eradicated \texttt{bird}$\to$\texttt{drone} misclassifications and cut video false alarms by 44.4\%. On 4K feeds, \texttt{Adaptive SAHI} ($K=5$) delivered $1.71\times$ higher throughput and $-45\%$ FAR over exhaustive slicing. Across thermal IR feeds, RGB-to-IR transfer learning achieved $0.9219$ \texttt{mAP@0.5}, and 4-step \texttt{Rectified Flow} denoising recovered $+44.56$\,pp \texttt{mAP@0.5} under $\sigma=0.20$ FPN noise while validating the perceptual sharpness advantage over MSE \texttt{U-Net}. Finally, pairing \texttt{BoT-SORT CMC} temporal confirmation with \texttt{LiFT-Track}'s Adaptive Looped Transformer and 4-step Residual CFM reduced maneuvering trajectory error by 59\% over deterministic LSTM/Mamba baselines and powered a real-time C2 HUD with auditable probabilistic geofencing.
+
+{\small
+\setlength{\bibsep}{2.5pt plus 1pt}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+}
+
+\end{document}

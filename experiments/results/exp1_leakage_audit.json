@@ -1,0 +1,41 @@
+{
+  "total_images": 20952,
+  "num_clusters": 18544,
+  "num_singleton_clusters": 18453,
+  "num_multi_image_clusters": 91,
+  "max_cluster_size": 231,
+  "duplicate_excess_images": 2408,
+  "duplicate_excess_pct": 11.49,
+  "cross_split_clusters_before": 74,
+  "contaminated_images_before": 2451,
+  "contaminated_pct_before": 11.7,
+  "val_leaked_into_train_count": 0,
+  "val_leaked_into_train_pct": 0.0,
+  "test_leaked_into_train_count": 0,
+  "test_leaked_into_train_pct": 0.0,
+  "cross_split_pair_breakdown_before": {
+    "test+val": 74
+  },
+  "cross_split_clusters_after": 0,
+  "cluster_size_histogram": {
+    "1": 18453,
+    "2": 19,
+    "3-5": 24,
+    "6-10": 13,
+    "11-25": 7,
+    ">25": 28
+  },
+  "split_counts_before": {
+    "train": 18323,
+    "val": 1740,
+    "test": 889
+  },
+  "split_counts_after": {
+    "train": 14703,
+    "val": 3158,
+    "test": 3091
+  },
+  "similarity_threshold": 0.92,
+  "num_similarity_edges": 62681,
+  "seed": 42
+}

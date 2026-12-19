@@ -1,0 +1,62 @@
+# Exp 6: Temporal Modeling, Test-Time Scaling & LiFT-Track Configuration
+seed: 42
+
+data:
+  anti_uav_root: "./data/raw/anti_uav"
+  dut_tracking_root: "./data/raw/dut_anti_uav/tracking"
+  history_len: 16
+  horizon_len: 15
+  train_stride: 4
+  val_stride: 6
+  test_stride: 5
+  dut_stride: 4
+  bird_ratio_train: 0.50
+  bird_ratio_eval: 0.50
+  ambiguous_conf_prob: 0.35
+  modalities: ["rgb", "ir"]
+
+model:
+  feature_dim: 12
+  d_model: 128
+  nhead: 4
+  dim_feedforward: 256
+  dropout: 0.10
+  # LSTM baseline
+  lstm_hidden: 128
+  lstm_layers: 2
+  # Mamba (Selective SSM) baseline
+  mamba_layers: 3
+  mamba_d_state: 16
+  mamba_d_conv: 4
+  mamba_expand: 2
+  # Looped Transformer & LiFT-Track
+  k_max: 8
+  k_min: 2
+  eval_k_grid: [1, 2, 4, 6, 8]
+  ambiguity_entropy_threshold: 0.45
+  # Conditional Flow Matching (CFM / Rectified Flow)
+  cfm_hidden_dim: 192
+  cfm_time_dim: 32
+  cfm_disp_scale: 20.0
+  cfm_num_samples: 16
+  cfm_ode_steps: 4
+
+training:
+  epochs: 30
+  batch_size: 512
+  lr: 1.5e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  cls_loss_weight: 0.5
+  traj_loss_weight: 1.0
+  cfm_loss_weight: 1.0
+  amp_bf16: true
+  num_workers: 4
+
+output:
+  run_dir: "./runs/exp6_lift_track"
+  results_csv: "experiments/results/exp6_temporal_models.csv"
+  results_json: "experiments/results/exp6_temporal_models.json"
+  scaling_csv: "experiments/results/exp6_test_time_scaling.csv"
+  scaling_fig: "experiments/figures/exp6_test_time_scaling.png"
+  trajectories_fig: "experiments/figures/exp6_cfm_trajectories.png"

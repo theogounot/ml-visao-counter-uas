@@ -1,0 +1,68 @@
+# Default Counter-UAS Tactical Pipeline Configuration
+seed: 42
+
+spectral:
+  auto_detect: true
+  ir_saturation_threshold: 12.0  # Mean HSV saturation below this -> IR mode
+  denoising_mode: "none"         # none | unet | rectified_flow
+
+detection:
+  rgb_model: "yolo26s"           # yolo11s | yolo11m | yolo26s | yolo26m | rfdetr | wbf_ensemble
+  ir_model: "yolo26s"
+  imgsz: 1280
+  conf_threshold: 0.25
+  low_conf_threshold: 0.10       # Retained for ByteTrack association
+  sahi:
+    mode: "adaptive"             # none | full | adaptive
+    slice_height: 640
+    slice_width: 640
+    overlap_ratio: 0.20
+    keyframe_interval: 5         # Run full SAHI scan every K frames in adaptive mode
+    roi_margin_scale: 2.5        # Local ROI zoom around active tracks on intermediate frames
+
+tracking:
+  algorithm: "bytetrack"         # bytetrack | botsort
+  confirm_hits: 5                # N consistent detections required
+  confirm_window: 7              # Within M consecutive frames
+  max_age: 30                    # Frames before track is dropped
+  class_ema_alpha: 0.35
+
+temporal:
+  model: "lift_track"            # kalman | lstm | mamba | looped_transformer | lift_track
+  history_len: 16
+  horizon_len: 15                # Future steps (e.g. 0.5s - 3.0s depending on FPS)
+  looped_k_min: 2                # Default test-time compute depth (MONITORING)
+  looped_k_max: 8                # Escalated test-time compute depth (ambiguous / near geofence)
+  ambiguity_entropy_threshold: 0.45
+  cfm_num_samples: 16            # M probabilistic trajectories via ODE
+  cfm_ode_steps: 4               # Straight-path Rectified Flow Euler steps
+
+geofencing:
+  # Normalized [0, 1] polygon coordinates (x, y)
+  buffer_zone:
+    - [0.15, 0.15]
+    - [0.85, 0.15]
+    - [0.85, 0.85]
+    - [0.15, 0.85]
+  critical_zone:
+    - [0.30, 0.30]
+    - [0.70, 0.30]
+    - [0.70, 0.70]
+    - [0.30, 0.70]
+  warning_tti_sec: 5.0
+  critical_tti_sec: 2.0
+  warning_intrusion_prob: 0.35
+  critical_intrusion_prob: 0.70
+
+telemetry:
+  output_dir: "incidents"
+  save_crops: true
+  crop_zoom: 4
+  save_sqlite: true
+  save_jsonl: true
+
+visualization:
+  draw_hud: true
+  draw_cfm_cone: true
+  draw_pip_crop: true
+  draw_telemetry_panel: true

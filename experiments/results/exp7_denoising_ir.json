@@ -1,0 +1,2572 @@
+{
+  "experiment": "exp7_ir_denoising",
+  "detector_weights": "./runs/exp5_ir_transfer/train/weights/best.pt",
+  "unet_weights": "./runs/exp7_denoising/unet/best.pt",
+  "rf_weights": "./runs/exp7_denoising/rectified_flow/best.pt",
+  "num_test_images": 2000,
+  "total_test_images": 17103,
+  "sigmas": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "rf_steps": [
+    1,
+    2,
+    4
+  ],
+  "latency_ms": {
+    "detector": 16.387,
+    "unet": 41.5142,
+    "rf_1step": 45.2904,
+    "rf_2step": 89.6699,
+    "rf_4step": 175.4866
+  },
+  "rows": [
+    {
+      "condition": "Clean (Reference)",
+      "method": "clean",
+      "sigma": 0.0,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": "",
+      "ssim": 1.0,
+      "mAP50": 0.918178,
+      "mAP50_95": 0.481716,
+      "AP_tiny": 0.476734,
+      "AP50_tiny": 0.914206,
+      "AP_small": 0.544373,
+      "AP50_small": 1.0,
+      "precision": 0.949598,
+      "recall": 0.900814,
+      "f1": 0.924563,
+      "far_per_image": 0.047,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 17.7
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.05,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 27.635,
+      "ssim": 0.43706,
+      "mAP50": 0.802493,
+      "mAP50_95": 0.397926,
+      "AP_tiny": 0.391399,
+      "AP50_tiny": 0.793527,
+      "AP_small": 0.499729,
+      "AP50_small": 0.940745,
+      "precision": 0.571583,
+      "recall": 0.806205,
+      "f1": 0.668917,
+      "far_per_image": 0.594,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 18.35
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.05,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 40.4536,
+      "ssim": 0.97901,
+      "mAP50": 0.900191,
+      "mAP50_95": 0.46862,
+      "AP_tiny": 0.462072,
+      "AP50_tiny": 0.891818,
+      "AP_small": 0.544713,
+      "AP50_small": 1.0,
+      "precision": 0.943654,
+      "recall": 0.877416,
+      "f1": 0.909331,
+      "far_per_image": 0.0515,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 38.54
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.05,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 40.812,
+      "ssim": 0.97952,
+      "mAP50": 0.899542,
+      "mAP50_95": 0.469834,
+      "AP_tiny": 0.46224,
+      "AP50_tiny": 0.890888,
+      "AP_small": 0.550997,
+      "AP50_small": 1.0,
+      "precision": 0.95447,
+      "recall": 0.874364,
+      "f1": 0.912663,
+      "far_per_image": 0.041,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 39.23
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.05,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 40.9357,
+      "ssim": 0.97986,
+      "mAP50": 0.900908,
+      "mAP50_95": 0.468928,
+      "AP_tiny": 0.462136,
+      "AP50_tiny": 0.89208,
+      "AP_small": 0.545156,
+      "AP50_small": 1.0,
+      "precision": 0.951488,
+      "recall": 0.877925,
+      "f1": 0.913228,
+      "far_per_image": 0.044,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.05
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.05,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 40.8492,
+      "ssim": 0.97873,
+      "mAP50": 0.902443,
+      "mAP50_95": 0.469824,
+      "AP_tiny": 0.463306,
+      "AP50_tiny": 0.896288,
+      "AP_small": 0.541974,
+      "AP50_small": 1.0,
+      "precision": 0.946652,
+      "recall": 0.884537,
+      "f1": 0.914541,
+      "far_per_image": 0.049,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 105.89
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.1,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 21.7955,
+      "ssim": 0.20396,
+      "mAP50": 0.717297,
+      "mAP50_95": 0.293515,
+      "AP_tiny": 0.290398,
+      "AP50_tiny": 0.713002,
+      "AP_small": 0.361247,
+      "AP50_small": 0.799049,
+      "precision": 0.512748,
+      "recall": 0.736521,
+      "f1": 0.604593,
+      "far_per_image": 0.688,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 13.26
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.1,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 37.2486,
+      "ssim": 0.97125,
+      "mAP50": 0.878955,
+      "mAP50_95": 0.452501,
+      "AP_tiny": 0.444466,
+      "AP50_tiny": 0.870258,
+      "AP_small": 0.535037,
+      "AP50_small": 0.970297,
+      "precision": 0.934891,
+      "recall": 0.854527,
+      "f1": 0.892905,
+      "far_per_image": 0.0585,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 28.95
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.1,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 37.2367,
+      "ssim": 0.96913,
+      "mAP50": 0.880284,
+      "mAP50_95": 0.451631,
+      "AP_tiny": 0.444786,
+      "AP50_tiny": 0.872459,
+      "AP_small": 0.524233,
+      "AP50_small": 0.969829,
+      "precision": 0.948646,
+      "recall": 0.855036,
+      "f1": 0.899411,
+      "far_per_image": 0.0455,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 40.99
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.1,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 37.4014,
+      "ssim": 0.97081,
+      "mAP50": 0.884428,
+      "mAP50_95": 0.455713,
+      "AP_tiny": 0.447959,
+      "AP50_tiny": 0.877929,
+      "AP_small": 0.529118,
+      "AP50_small": 0.989033,
+      "precision": 0.942029,
+      "recall": 0.859613,
+      "f1": 0.898936,
+      "far_per_image": 0.052,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.27
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.1,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 37.336,
+      "ssim": 0.97001,
+      "mAP50": 0.886327,
+      "mAP50_95": 0.457094,
+      "AP_tiny": 0.45054,
+      "AP50_tiny": 0.880564,
+      "AP_small": 0.52226,
+      "AP50_small": 0.989941,
+      "precision": 0.926975,
+      "recall": 0.865209,
+      "f1": 0.895028,
+      "far_per_image": 0.067,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 112.79
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.15,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 18.4814,
+      "ssim": 0.12708,
+      "mAP50": 0.597747,
+      "mAP50_95": 0.188837,
+      "AP_tiny": 0.190202,
+      "AP50_tiny": 0.600172,
+      "AP_small": 0.242901,
+      "AP50_small": 0.649569,
+      "precision": 0.518686,
+      "recall": 0.642421,
+      "f1": 0.57396,
+      "far_per_image": 0.586,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 18.11
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.15,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 35.0424,
+      "ssim": 0.96332,
+      "mAP50": 0.863417,
+      "mAP50_95": 0.440172,
+      "AP_tiny": 0.432139,
+      "AP50_tiny": 0.854991,
+      "AP_small": 0.521798,
+      "AP50_small": 0.968932,
+      "precision": 0.935301,
+      "recall": 0.83825,
+      "f1": 0.88412,
+      "far_per_image": 0.057,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 40.8
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.15,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 34.7821,
+      "ssim": 0.95594,
+      "mAP50": 0.861304,
+      "mAP50_95": 0.439745,
+      "AP_tiny": 0.432386,
+      "AP50_tiny": 0.853432,
+      "AP_small": 0.515577,
+      "AP50_small": 0.969214,
+      "precision": 0.935117,
+      "recall": 0.835707,
+      "f1": 0.882622,
+      "far_per_image": 0.057,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 41.27
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.15,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 35.024,
+      "ssim": 0.96161,
+      "mAP50": 0.871328,
+      "mAP50_95": 0.445294,
+      "AP_tiny": 0.438073,
+      "AP50_tiny": 0.864791,
+      "AP_small": 0.521136,
+      "AP50_small": 0.969756,
+      "precision": 0.934831,
+      "recall": 0.846389,
+      "f1": 0.888414,
+      "far_per_image": 0.058,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.81
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.15,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 34.9959,
+      "ssim": 0.96191,
+      "mAP50": 0.873096,
+      "mAP50_95": 0.445206,
+      "AP_tiny": 0.439481,
+      "AP50_tiny": 0.866532,
+      "AP_small": 0.515133,
+      "AP50_small": 0.969904,
+      "precision": 0.923289,
+      "recall": 0.850966,
+      "f1": 0.885654,
+      "far_per_image": 0.0695,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 104.38
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.2,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 16.2134,
+      "ssim": 0.09188,
+      "mAP50": 0.401085,
+      "mAP50_95": 0.10188,
+      "AP_tiny": 0.105201,
+      "AP50_tiny": 0.410511,
+      "AP_small": 0.126253,
+      "AP50_small": 0.476855,
+      "precision": 0.506719,
+      "recall": 0.460326,
+      "f1": 0.482409,
+      "far_per_image": 0.4405,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 12.1
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.2,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 33.3776,
+      "ssim": 0.95422,
+      "mAP50": 0.839353,
+      "mAP50_95": 0.425635,
+      "AP_tiny": 0.419314,
+      "AP50_tiny": 0.82951,
+      "AP_small": 0.504956,
+      "AP50_small": 0.959925,
+      "precision": 0.931818,
+      "recall": 0.813327,
+      "f1": 0.86855,
+      "far_per_image": 0.0585,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 28.08
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.2,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 32.8415,
+      "ssim": 0.9374,
+      "mAP50": 0.832577,
+      "mAP50_95": 0.420153,
+      "AP_tiny": 0.41501,
+      "AP50_tiny": 0.823097,
+      "AP_small": 0.484777,
+      "AP50_small": 0.950495,
+      "precision": 0.928116,
+      "recall": 0.814344,
+      "f1": 0.867516,
+      "far_per_image": 0.062,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 38.6
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.2,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 33.1327,
+      "ssim": 0.95041,
+      "mAP50": 0.845496,
+      "mAP50_95": 0.426755,
+      "AP_tiny": 0.420119,
+      "AP50_tiny": 0.835488,
+      "AP_small": 0.505471,
+      "AP50_small": 0.95985,
+      "precision": 0.920091,
+      "recall": 0.819939,
+      "f1": 0.867133,
+      "far_per_image": 0.07,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 66.15
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.2,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 33.1179,
+      "ssim": 0.95228,
+      "mAP50": 0.846681,
+      "mAP50_95": 0.427399,
+      "AP_tiny": 0.420994,
+      "AP50_tiny": 0.838757,
+      "AP_small": 0.505784,
+      "AP50_small": 0.969216,
+      "precision": 0.90346,
+      "recall": 0.823499,
+      "f1": 0.861629,
+      "far_per_image": 0.0865,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 113.86
+    }
+  ],
+  "detailed": [
+    {
+      "condition": "Clean (Reference)",
+      "method": "clean",
+      "sigma": 0.0,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": "",
+      "ssim": 1.0,
+      "mAP50": 0.918178,
+      "mAP50_95": 0.481716,
+      "AP_tiny": 0.476734,
+      "AP50_tiny": 0.914206,
+      "AP_small": 0.544373,
+      "AP50_small": 1.0,
+      "precision": 0.949598,
+      "recall": 0.900814,
+      "f1": 0.924563,
+      "far_per_image": 0.047,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 17.7,
+      "stratified": {
+        "all": {
+          "mAP50": 0.9181777149470397,
+          "mAP50_95": 0.48171638518405746,
+          "per_class_AP50": {
+            "drone": 0.9181777149470397
+          },
+          "per_class_AP50_95": {
+            "drone": 0.48171638518405746
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.9142058108340173,
+          "mAP50_95": 0.4767337765672295,
+          "per_class_AP50": {
+            "drone": 0.9142058108340173
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4767337765672295
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 1.0,
+          "mAP50_95": 0.5443725818140186,
+          "per_class_AP50": {
+            "drone": 1.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5443725818140186
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1771,
+            195
+          ],
+          [
+            94,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.05,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 27.635,
+      "ssim": 0.43706,
+      "mAP50": 0.802493,
+      "mAP50_95": 0.397926,
+      "AP_tiny": 0.391399,
+      "AP50_tiny": 0.793527,
+      "AP_small": 0.499729,
+      "AP50_small": 0.940745,
+      "precision": 0.571583,
+      "recall": 0.806205,
+      "f1": 0.668917,
+      "far_per_image": 0.594,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 18.35,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8024932565473512,
+          "mAP50_95": 0.39792602445338066,
+          "per_class_AP50": {
+            "drone": 0.8024932565473512
+          },
+          "per_class_AP50_95": {
+            "drone": 0.39792602445338066
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.7935265726018398,
+          "mAP50_95": 0.3913994208305648,
+          "per_class_AP50": {
+            "drone": 0.7935265726018398
+          },
+          "per_class_AP50_95": {
+            "drone": 0.3913994208305648
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9407449261511569,
+          "mAP50_95": 0.4997289128245618,
+          "per_class_AP50": {
+            "drone": 0.9407449261511569
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4997289128245618
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1585,
+            381
+          ],
+          [
+            1188,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.05,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 40.4536,
+      "ssim": 0.97901,
+      "mAP50": 0.900191,
+      "mAP50_95": 0.46862,
+      "AP_tiny": 0.462072,
+      "AP50_tiny": 0.891818,
+      "AP_small": 0.544713,
+      "AP50_small": 1.0,
+      "precision": 0.943654,
+      "recall": 0.877416,
+      "f1": 0.909331,
+      "far_per_image": 0.0515,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 38.54,
+      "stratified": {
+        "all": {
+          "mAP50": 0.9001911141671848,
+          "mAP50_95": 0.46862010424967127,
+          "per_class_AP50": {
+            "drone": 0.9001911141671848
+          },
+          "per_class_AP50_95": {
+            "drone": 0.46862010424967127
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8918176322297062,
+          "mAP50_95": 0.46207219085708173,
+          "per_class_AP50": {
+            "drone": 0.8918176322297062
+          },
+          "per_class_AP50_95": {
+            "drone": 0.46207219085708173
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 1.0,
+          "mAP50_95": 0.5447133251630033,
+          "per_class_AP50": {
+            "drone": 1.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5447133251630033
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1725,
+            241
+          ],
+          [
+            103,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.05,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 40.812,
+      "ssim": 0.97952,
+      "mAP50": 0.899542,
+      "mAP50_95": 0.469834,
+      "AP_tiny": 0.46224,
+      "AP50_tiny": 0.890888,
+      "AP_small": 0.550997,
+      "AP50_small": 1.0,
+      "precision": 0.95447,
+      "recall": 0.874364,
+      "f1": 0.912663,
+      "far_per_image": 0.041,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 39.23,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8995424296881216,
+          "mAP50_95": 0.4698335780043149,
+          "per_class_AP50": {
+            "drone": 0.8995424296881216
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4698335780043149
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8908879104147177,
+          "mAP50_95": 0.46223984877491187,
+          "per_class_AP50": {
+            "drone": 0.8908879104147177
+          },
+          "per_class_AP50_95": {
+            "drone": 0.46223984877491187
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 1.0,
+          "mAP50_95": 0.5509970207384158,
+          "per_class_AP50": {
+            "drone": 1.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5509970207384158
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1719,
+            247
+          ],
+          [
+            82,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.05,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 40.9357,
+      "ssim": 0.97986,
+      "mAP50": 0.900908,
+      "mAP50_95": 0.468928,
+      "AP_tiny": 0.462136,
+      "AP50_tiny": 0.89208,
+      "AP_small": 0.545156,
+      "AP50_small": 1.0,
+      "precision": 0.951488,
+      "recall": 0.877925,
+      "f1": 0.913228,
+      "far_per_image": 0.044,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.05,
+      "stratified": {
+        "all": {
+          "mAP50": 0.9009079914900334,
+          "mAP50_95": 0.4689276633879508,
+          "per_class_AP50": {
+            "drone": 0.9009079914900334
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4689276633879508
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8920797236501251,
+          "mAP50_95": 0.4621363287557709,
+          "per_class_AP50": {
+            "drone": 0.8920797236501251
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4621363287557709
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 1.0,
+          "mAP50_95": 0.5451560630782073,
+          "per_class_AP50": {
+            "drone": 1.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5451560630782073
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1726,
+            240
+          ],
+          [
+            88,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.05,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 40.8492,
+      "ssim": 0.97873,
+      "mAP50": 0.902443,
+      "mAP50_95": 0.469824,
+      "AP_tiny": 0.463306,
+      "AP50_tiny": 0.896288,
+      "AP_small": 0.541974,
+      "AP50_small": 1.0,
+      "precision": 0.946652,
+      "recall": 0.884537,
+      "f1": 0.914541,
+      "far_per_image": 0.049,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 105.89,
+      "stratified": {
+        "all": {
+          "mAP50": 0.9024432572909427,
+          "mAP50_95": 0.4698243798278875,
+          "per_class_AP50": {
+            "drone": 0.9024432572909427
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4698243798278875
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8962880667960514,
+          "mAP50_95": 0.46330562398819375,
+          "per_class_AP50": {
+            "drone": 0.8962880667960514
+          },
+          "per_class_AP50_95": {
+            "drone": 0.46330562398819375
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 1.0,
+          "mAP50_95": 0.541974393314436,
+          "per_class_AP50": {
+            "drone": 1.0
+          },
+          "per_class_AP50_95": {
+            "drone": 0.541974393314436
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1739,
+            227
+          ],
+          [
+            98,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.1,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 21.7955,
+      "ssim": 0.20396,
+      "mAP50": 0.717297,
+      "mAP50_95": 0.293515,
+      "AP_tiny": 0.290398,
+      "AP50_tiny": 0.713002,
+      "AP_small": 0.361247,
+      "AP50_small": 0.799049,
+      "precision": 0.512748,
+      "recall": 0.736521,
+      "f1": 0.604593,
+      "far_per_image": 0.688,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 13.26,
+      "stratified": {
+        "all": {
+          "mAP50": 0.717297221357827,
+          "mAP50_95": 0.2935154242165547,
+          "per_class_AP50": {
+            "drone": 0.717297221357827
+          },
+          "per_class_AP50_95": {
+            "drone": 0.2935154242165547
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.7130020589043117,
+          "mAP50_95": 0.290398257661569,
+          "per_class_AP50": {
+            "drone": 0.7130020589043117
+          },
+          "per_class_AP50_95": {
+            "drone": 0.290398257661569
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.7990490786379472,
+          "mAP50_95": 0.36124659879309967,
+          "per_class_AP50": {
+            "drone": 0.7990490786379472
+          },
+          "per_class_AP50_95": {
+            "drone": 0.36124659879309967
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1448,
+            518
+          ],
+          [
+            1376,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.1,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 37.2486,
+      "ssim": 0.97125,
+      "mAP50": 0.878955,
+      "mAP50_95": 0.452501,
+      "AP_tiny": 0.444466,
+      "AP50_tiny": 0.870258,
+      "AP_small": 0.535037,
+      "AP50_small": 0.970297,
+      "precision": 0.934891,
+      "recall": 0.854527,
+      "f1": 0.892905,
+      "far_per_image": 0.0585,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 28.95,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8789548863630378,
+          "mAP50_95": 0.45250070459376507,
+          "per_class_AP50": {
+            "drone": 0.8789548863630378
+          },
+          "per_class_AP50_95": {
+            "drone": 0.45250070459376507
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8702584789280701,
+          "mAP50_95": 0.44446576228247026,
+          "per_class_AP50": {
+            "drone": 0.8702584789280701
+          },
+          "per_class_AP50_95": {
+            "drone": 0.44446576228247026
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9702970297029703,
+          "mAP50_95": 0.5350371547372307,
+          "per_class_AP50": {
+            "drone": 0.9702970297029703
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5350371547372307
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1680,
+            286
+          ],
+          [
+            117,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.1,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 37.2367,
+      "ssim": 0.96913,
+      "mAP50": 0.880284,
+      "mAP50_95": 0.451631,
+      "AP_tiny": 0.444786,
+      "AP50_tiny": 0.872459,
+      "AP_small": 0.524233,
+      "AP50_small": 0.969829,
+      "precision": 0.948646,
+      "recall": 0.855036,
+      "f1": 0.899411,
+      "far_per_image": 0.0455,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 40.99,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8802837874475035,
+          "mAP50_95": 0.4516309690129211,
+          "per_class_AP50": {
+            "drone": 0.8802837874475035
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4516309690129211
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8724590503483844,
+          "mAP50_95": 0.4447859507575337,
+          "per_class_AP50": {
+            "drone": 0.8724590503483844
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4447859507575337
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.969829266391206,
+          "mAP50_95": 0.5242334266028694,
+          "per_class_AP50": {
+            "drone": 0.969829266391206
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5242334266028694
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1681,
+            285
+          ],
+          [
+            91,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.1,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 37.4014,
+      "ssim": 0.97081,
+      "mAP50": 0.884428,
+      "mAP50_95": 0.455713,
+      "AP_tiny": 0.447959,
+      "AP50_tiny": 0.877929,
+      "AP_small": 0.529118,
+      "AP50_small": 0.989033,
+      "precision": 0.942029,
+      "recall": 0.859613,
+      "f1": 0.898936,
+      "far_per_image": 0.052,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.27,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8844279312236483,
+          "mAP50_95": 0.45571287657797777,
+          "per_class_AP50": {
+            "drone": 0.8844279312236483
+          },
+          "per_class_AP50_95": {
+            "drone": 0.45571287657797777
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8779286839530905,
+          "mAP50_95": 0.44795866092746445,
+          "per_class_AP50": {
+            "drone": 0.8779286839530905
+          },
+          "per_class_AP50_95": {
+            "drone": 0.44795866092746445
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.989032749428789,
+          "mAP50_95": 0.5291181254619508,
+          "per_class_AP50": {
+            "drone": 0.989032749428789
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5291181254619508
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1690,
+            276
+          ],
+          [
+            104,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.1,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 37.336,
+      "ssim": 0.97001,
+      "mAP50": 0.886327,
+      "mAP50_95": 0.457094,
+      "AP_tiny": 0.45054,
+      "AP50_tiny": 0.880564,
+      "AP_small": 0.52226,
+      "AP50_small": 0.989941,
+      "precision": 0.926975,
+      "recall": 0.865209,
+      "f1": 0.895028,
+      "far_per_image": 0.067,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 112.79,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8863272323848277,
+          "mAP50_95": 0.45709372374372215,
+          "per_class_AP50": {
+            "drone": 0.8863272323848277
+          },
+          "per_class_AP50_95": {
+            "drone": 0.45709372374372215
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8805641086962482,
+          "mAP50_95": 0.4505398738567895,
+          "per_class_AP50": {
+            "drone": 0.8805641086962482
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4505398738567895
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9899405940594059,
+          "mAP50_95": 0.5222595716963012,
+          "per_class_AP50": {
+            "drone": 0.9899405940594059
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5222595716963012
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1701,
+            265
+          ],
+          [
+            134,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.15,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 18.4814,
+      "ssim": 0.12708,
+      "mAP50": 0.597747,
+      "mAP50_95": 0.188837,
+      "AP_tiny": 0.190202,
+      "AP50_tiny": 0.600172,
+      "AP_small": 0.242901,
+      "AP50_small": 0.649569,
+      "precision": 0.518686,
+      "recall": 0.642421,
+      "f1": 0.57396,
+      "far_per_image": 0.586,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 18.11,
+      "stratified": {
+        "all": {
+          "mAP50": 0.5977467103985001,
+          "mAP50_95": 0.1888368124091221,
+          "per_class_AP50": {
+            "drone": 0.5977467103985001
+          },
+          "per_class_AP50_95": {
+            "drone": 0.1888368124091221
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.6001718193787144,
+          "mAP50_95": 0.19020238170742873,
+          "per_class_AP50": {
+            "drone": 0.6001718193787144
+          },
+          "per_class_AP50_95": {
+            "drone": 0.19020238170742873
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.6495692830848545,
+          "mAP50_95": 0.2429010638679066,
+          "per_class_AP50": {
+            "drone": 0.6495692830848545
+          },
+          "per_class_AP50_95": {
+            "drone": 0.2429010638679066
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1263,
+            703
+          ],
+          [
+            1172,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.15,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 35.0424,
+      "ssim": 0.96332,
+      "mAP50": 0.863417,
+      "mAP50_95": 0.440172,
+      "AP_tiny": 0.432139,
+      "AP50_tiny": 0.854991,
+      "AP_small": 0.521798,
+      "AP50_small": 0.968932,
+      "precision": 0.935301,
+      "recall": 0.83825,
+      "f1": 0.88412,
+      "far_per_image": 0.057,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 40.8,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8634165611410978,
+          "mAP50_95": 0.4401723957203118,
+          "per_class_AP50": {
+            "drone": 0.8634165611410978
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4401723957203118
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8549911928463644,
+          "mAP50_95": 0.43213875871482027,
+          "per_class_AP50": {
+            "drone": 0.8549911928463644
+          },
+          "per_class_AP50_95": {
+            "drone": 0.43213875871482027
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9689322315690216,
+          "mAP50_95": 0.5217980181098965,
+          "per_class_AP50": {
+            "drone": 0.9689322315690216
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5217980181098965
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1648,
+            318
+          ],
+          [
+            114,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.15,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 34.7821,
+      "ssim": 0.95594,
+      "mAP50": 0.861304,
+      "mAP50_95": 0.439745,
+      "AP_tiny": 0.432386,
+      "AP50_tiny": 0.853432,
+      "AP_small": 0.515577,
+      "AP50_small": 0.969214,
+      "precision": 0.935117,
+      "recall": 0.835707,
+      "f1": 0.882622,
+      "far_per_image": 0.057,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 41.27,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8613035946003758,
+          "mAP50_95": 0.4397448253063561,
+          "per_class_AP50": {
+            "drone": 0.8613035946003758
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4397448253063561
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8534320851317295,
+          "mAP50_95": 0.4323860723361399,
+          "per_class_AP50": {
+            "drone": 0.8534320851317295
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4323860723361399
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9692141089108911,
+          "mAP50_95": 0.5155765487942099,
+          "per_class_AP50": {
+            "drone": 0.9692141089108911
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5155765487942099
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1643,
+            323
+          ],
+          [
+            114,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.15,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 35.024,
+      "ssim": 0.96161,
+      "mAP50": 0.871328,
+      "mAP50_95": 0.445294,
+      "AP_tiny": 0.438073,
+      "AP50_tiny": 0.864791,
+      "AP_small": 0.521136,
+      "AP50_small": 0.969756,
+      "precision": 0.934831,
+      "recall": 0.846389,
+      "f1": 0.888414,
+      "far_per_image": 0.058,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 65.81,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8713278338871899,
+          "mAP50_95": 0.4452935395324726,
+          "per_class_AP50": {
+            "drone": 0.8713278338871899
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4452935395324726
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8647914881949639,
+          "mAP50_95": 0.43807254321125005,
+          "per_class_AP50": {
+            "drone": 0.8647914881949639
+          },
+          "per_class_AP50_95": {
+            "drone": 0.43807254321125005
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9697555693069307,
+          "mAP50_95": 0.5211364389845086,
+          "per_class_AP50": {
+            "drone": 0.9697555693069307
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5211364389845086
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1664,
+            302
+          ],
+          [
+            116,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.15,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 34.9959,
+      "ssim": 0.96191,
+      "mAP50": 0.873096,
+      "mAP50_95": 0.445206,
+      "AP_tiny": 0.439481,
+      "AP50_tiny": 0.866532,
+      "AP_small": 0.515133,
+      "AP50_small": 0.969904,
+      "precision": 0.923289,
+      "recall": 0.850966,
+      "f1": 0.885654,
+      "far_per_image": 0.0695,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 104.38,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8730964159601075,
+          "mAP50_95": 0.44520602313582086,
+          "per_class_AP50": {
+            "drone": 0.8730964159601075
+          },
+          "per_class_AP50_95": {
+            "drone": 0.44520602313582086
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8665319572395382,
+          "mAP50_95": 0.43948050186599585,
+          "per_class_AP50": {
+            "drone": 0.8665319572395382
+          },
+          "per_class_AP50_95": {
+            "drone": 0.43948050186599585
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9699041332704699,
+          "mAP50_95": 0.5151330015799953,
+          "per_class_AP50": {
+            "drone": 0.9699041332704699
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5151330015799953
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1673,
+            293
+          ],
+          [
+            139,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Noisy (No Denoising)",
+      "method": "noisy",
+      "sigma": 0.2,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 16.2134,
+      "ssim": 0.09188,
+      "mAP50": 0.401085,
+      "mAP50_95": 0.10188,
+      "AP_tiny": 0.105201,
+      "AP50_tiny": 0.410511,
+      "AP_small": 0.126253,
+      "AP50_small": 0.476855,
+      "precision": 0.506719,
+      "recall": 0.460326,
+      "f1": 0.482409,
+      "far_per_image": 0.4405,
+      "denoiser_ms": 0.0,
+      "detector_ms": 16.387,
+      "total_ms": 16.387,
+      "eval_sec": 12.1,
+      "stratified": {
+        "all": {
+          "mAP50": 0.40108466109495483,
+          "mAP50_95": 0.1018795127292174,
+          "per_class_AP50": {
+            "drone": 0.40108466109495483
+          },
+          "per_class_AP50_95": {
+            "drone": 0.1018795127292174
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.410510547535998,
+          "mAP50_95": 0.10520111136969383,
+          "per_class_AP50": {
+            "drone": 0.410510547535998
+          },
+          "per_class_AP50_95": {
+            "drone": 0.10520111136969383
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.4768549751672631,
+          "mAP50_95": 0.12625281874790914,
+          "per_class_AP50": {
+            "drone": 0.4768549751672631
+          },
+          "per_class_AP50_95": {
+            "drone": 0.12625281874790914
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            905,
+            1061
+          ],
+          [
+            881,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "U-Net Denoising",
+      "method": "unet",
+      "sigma": 0.2,
+      "ode_steps": "",
+      "num_images": 2000,
+      "psnr_db": 33.3776,
+      "ssim": 0.95422,
+      "mAP50": 0.839353,
+      "mAP50_95": 0.425635,
+      "AP_tiny": 0.419314,
+      "AP50_tiny": 0.82951,
+      "AP_small": 0.504956,
+      "AP50_small": 0.959925,
+      "precision": 0.931818,
+      "recall": 0.813327,
+      "f1": 0.86855,
+      "far_per_image": 0.0585,
+      "denoiser_ms": 41.5142,
+      "detector_ms": 16.387,
+      "total_ms": 57.9012,
+      "eval_sec": 28.08,
+      "stratified": {
+        "all": {
+          "mAP50": 0.83935337103537,
+          "mAP50_95": 0.4256348337615269,
+          "per_class_AP50": {
+            "drone": 0.83935337103537
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4256348337615269
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8295100566342924,
+          "mAP50_95": 0.41931379720579615,
+          "per_class_AP50": {
+            "drone": 0.8295100566342924
+          },
+          "per_class_AP50_95": {
+            "drone": 0.41931379720579615
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9599245638849598,
+          "mAP50_95": 0.5049558890861277,
+          "per_class_AP50": {
+            "drone": 0.9599245638849598
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5049558890861277
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1599,
+            367
+          ],
+          [
+            117,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (1-step)",
+      "method": "rf_1step",
+      "sigma": 0.2,
+      "ode_steps": 1,
+      "num_images": 2000,
+      "psnr_db": 32.8415,
+      "ssim": 0.9374,
+      "mAP50": 0.832577,
+      "mAP50_95": 0.420153,
+      "AP_tiny": 0.41501,
+      "AP50_tiny": 0.823097,
+      "AP_small": 0.484777,
+      "AP50_small": 0.950495,
+      "precision": 0.928116,
+      "recall": 0.814344,
+      "f1": 0.867516,
+      "far_per_image": 0.062,
+      "denoiser_ms": 45.2904,
+      "detector_ms": 16.387,
+      "total_ms": 61.6774,
+      "eval_sec": 38.6,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8325774033119523,
+          "mAP50_95": 0.4201533587994942,
+          "per_class_AP50": {
+            "drone": 0.8325774033119523
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4201533587994942
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8230974534921895,
+          "mAP50_95": 0.4150095993447905,
+          "per_class_AP50": {
+            "drone": 0.8230974534921895
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4150095993447905
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9504950495049505,
+          "mAP50_95": 0.4847768957672149,
+          "per_class_AP50": {
+            "drone": 0.9504950495049505
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4847768957672149
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1601,
+            365
+          ],
+          [
+            124,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (2-step)",
+      "method": "rf_2step",
+      "sigma": 0.2,
+      "ode_steps": 2,
+      "num_images": 2000,
+      "psnr_db": 33.1327,
+      "ssim": 0.95041,
+      "mAP50": 0.845496,
+      "mAP50_95": 0.426755,
+      "AP_tiny": 0.420119,
+      "AP50_tiny": 0.835488,
+      "AP_small": 0.505471,
+      "AP50_small": 0.95985,
+      "precision": 0.920091,
+      "recall": 0.819939,
+      "f1": 0.867133,
+      "far_per_image": 0.07,
+      "denoiser_ms": 89.6699,
+      "detector_ms": 16.387,
+      "total_ms": 106.0569,
+      "eval_sec": 66.15,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8454959826454151,
+          "mAP50_95": 0.4267552605779139,
+          "per_class_AP50": {
+            "drone": 0.8454959826454151
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4267552605779139
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8354875275421795,
+          "mAP50_95": 0.42011907142820915,
+          "per_class_AP50": {
+            "drone": 0.8354875275421795
+          },
+          "per_class_AP50_95": {
+            "drone": 0.42011907142820915
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9598503157402354,
+          "mAP50_95": 0.5054708759550028,
+          "per_class_AP50": {
+            "drone": 0.9598503157402354
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5054708759550028
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1612,
+            354
+          ],
+          [
+            140,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "condition": "Rectified Flow (4-step)",
+      "method": "rf_4step",
+      "sigma": 0.2,
+      "ode_steps": 4,
+      "num_images": 2000,
+      "psnr_db": 33.1179,
+      "ssim": 0.95228,
+      "mAP50": 0.846681,
+      "mAP50_95": 0.427399,
+      "AP_tiny": 0.420994,
+      "AP50_tiny": 0.838757,
+      "AP_small": 0.505784,
+      "AP50_small": 0.969216,
+      "precision": 0.90346,
+      "recall": 0.823499,
+      "f1": 0.861629,
+      "far_per_image": 0.0865,
+      "denoiser_ms": 175.4866,
+      "detector_ms": 16.387,
+      "total_ms": 191.8736,
+      "eval_sec": 113.86,
+      "stratified": {
+        "all": {
+          "mAP50": 0.8466814755880956,
+          "mAP50_95": 0.42739891220787135,
+          "per_class_AP50": {
+            "drone": 0.8466814755880956
+          },
+          "per_class_AP50_95": {
+            "drone": 0.42739891220787135
+          },
+          "gt_counts": {
+            "drone": 1966
+          },
+          "total_gt": 1966
+        },
+        "tiny": {
+          "mAP50": 0.8387568895658213,
+          "mAP50_95": 0.4209936049786648,
+          "per_class_AP50": {
+            "drone": 0.8387568895658213
+          },
+          "per_class_AP50_95": {
+            "drone": 0.4209936049786648
+          },
+          "gt_counts": {
+            "drone": 1842
+          },
+          "total_gt": 1842
+        },
+        "small": {
+          "mAP50": 0.9692155369383091,
+          "mAP50_95": 0.5057843808990432,
+          "per_class_AP50": {
+            "drone": 0.9692155369383091
+          },
+          "per_class_AP50_95": {
+            "drone": 0.5057843808990432
+          },
+          "gt_counts": {
+            "drone": 124
+          },
+          "total_gt": 124
+        },
+        "medium": {
+          "mAP50": null,
+          "mAP50_95": null,
+          "per_class_AP50": {
+            "drone": null
+          },
+          "per_class_AP50_95": {
+            "drone": null
+          },
+          "gt_counts": {
+            "drone": 0
+          },
+          "total_gt": 0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "drone",
+          "background"
+        ],
+        "matrix": [
+          [
+            1619,
+            347
+          ],
+          [
+            173,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "git": {
+    "commit": "unknown",
+    "dirty": null,
+    "source": "none"
+  },
+  "hardware": {
+    "hostname": "lcaa.ien.gov.br",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3",
+    "torch_version": "2.11.0+cu128",
+    "ultralytics_version": "8.4.223",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.17
+      }
+    ]
+  },
+  "timestamp_utc": "2026-12-03T05:42:49.115220+00:00"
+}

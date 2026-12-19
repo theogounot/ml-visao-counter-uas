@@ -1,0 +1,8 @@
+model,weights,imgsz,precision,hardware,iters,ms_per_image,fps
+yolo26s_640,/tmp/edge_weights/yolo26s.pt,640,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,4.151,240.91
+yolo26s_1280,/tmp/edge_weights/yolo26s.pt,1280,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,13.055,76.6
+yolo11s_640,/tmp/edge_weights/yolo11s.pt,640,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,3.993,250.47
+yolo11s_1280,/tmp/edge_weights/yolo11s.pt,1280,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,12.64,79.11
+yolo26m_1280,/tmp/edge_weights/yolo26m.pt,1280,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,28.322,35.31
+yolo11m_1280,/tmp/edge_weights/yolo11m.pt,1280,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,28.123,35.56
+rtdetr_l_640,/tmp/edge_weights/rtdetr-l.pt,640,FP16,NVIDIA GeForce RTX 5050 Laptop GPU,60,13.062,76.56

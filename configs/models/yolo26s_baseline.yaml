@@ -1,0 +1,46 @@
+# Baseline YOLO26s configuration for Counter-UAS (Semana 1)
+# Aligned with MLiE_3 / MLiE_4 (NMS-free end-to-end detection + STAL)
+seed: 42
+deterministic: true
+
+model:
+  family: "ultralytics" # ultralytics | rtdetr
+  weights: "yolo26s.pt"
+  name: "yolo26s_baseline"
+
+train:
+  epochs: 50
+  patience: 15
+  imgsz: 1280
+  batch: 32             # 16 per GPU on 2x H100 80GB DDP (BF16/AMP)
+  amp: true
+  optimizer: "AdamW"
+  lr0: 0.002
+  lrf: 0.01
+  cos_lr: true
+  warmup_epochs: 3.0
+  weight_decay: 0.0005
+  momentum: 0.937
+  workers: 6            # Per DDP rank; stays within Slurm 16-CPU limit on 2 GPUs
+  close_mosaic: 10
+  hsv_h: 0.015
+  hsv_s: 0.5
+  hsv_v: 0.4
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 1.0
+  mixup: 0.1
+  val: true
+  plots: true
+  save: true
+  save_period: -1
+
+eval:
+  imgsz: 1280
+  batch: 16
+  conf_threshold: 0.25
+  iou_threshold: 0.50
+  max_det: 300
