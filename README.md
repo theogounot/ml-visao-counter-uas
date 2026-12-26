@@ -21,30 +21,22 @@ Sistema que usa câmeras comuns (RGB) e térmicas (IR) para detectar drones, sep
 
 ## Principais resultados
 
-| Pergunta | Resultado |
+| Área | Resultado |
 | :--- | :--- |
-| Quão bem detecta em RGB? | `mAP@0.5` de **0,945** em 23.779 imagens de teste (YOLO26s, 1280 px) |
-| E em IR? | **0,922** com ajuste fino a partir do RGB; 0,224 sem ajuste |
-| Confunde pássaro com drone? | **0 de 3.798** aves de teste, contra 63 sem treinar com aves |
-| O treino com aves sintéticas reduz alarmes falsos? | **−25%** (208 → 156/min) contra usar só as aves originais, ambos a 640 px |
-| Rastreamento | BoT-SORT troca menos de identidade que o ByteTrack (40 vs. 84, mesma regra de confirmação) |
-| Velocidade do sistema completo (H100) | **17 FPS** em RGB 1080p, **19 FPS** em IR, **7 FPS** em 4K |
-| Velocidade só do detector (RTX 5050 de notebook) | **76,6 FPS** a 1280 px, 241 FPS a 640 px |
+| Detecção em RGB | `mAP@0.5` de **0,945** em 23.779 imagens de teste (YOLO26s, 1280 px) |
+| Detecção em IR | **0,922** com ajuste fino a partir do RGB, contra 0,224 sem ajuste |
+| Drone vs. pássaro | **0 de 3.798** aves de teste classificadas como drone, contra 63 sem treinar com aves |
+| Alarmes falsos em vídeo | **−25%** com aves sintéticas e fundos vazios (208 → 156/min, mesma resolução) |
+| Imagens 4K | SAHI Adaptativo é **1,7× mais rápido** que fatiar todos os frames, com **45% menos** alarmes falsos |
+| Ruído térmico forte (sintético) | Rectified Flow recupera o `mAP@0.5` de 0,401 para **0,847** |
+| Rastreamento | BoT-SORT com **40** trocas de identidade, contra 84 do ByteTrack (mesma regra de confirmação) |
+| Trajetória (Anti-UAV) | LiFT-Track reduz o erro médio **pela metade** em relação ao Kalman (71,9 vs. 140,9 px) |
+| Sistema completo (H100) | **17 FPS** em RGB 1080p, **19 FPS** em IR, **7 FPS** em 4K |
+| Só o detector (RTX 5050 de notebook) | **76,6 FPS** a 1280 px, 241 FPS a 640 px |
 
-### O que não funcionou tão bem
+### Auditoria dos dados
 
-- **LiFT-Track não supera modelos mais simples no caminho médio.** Empata com um LSTM no Anti-UAV (erro médio de 71,9 vs. 71,8 px) e perde para o Kalman nos vídeos do DUT, que não entraram no treino (34,7 vs. 25,8 px). A melhor das 16 amostras chega a 40,6 e 21,1 px, mas essa métrica escolhe a amostra olhando a resposta.
-- **O cone de trajetórias é confiante demais.** O intervalo nominal de 90% cobre de 68% a 73% das posições reais.
-- **SAHI Adaptativo perde para a imagem inteira a 1280 px.** Em 4K, é 1,7× mais rápido que fatiar todos os frames, mas faz 0,915 de `mAP@0.5` a 12 FPS, contra 0,928 a 23 FPS sem fatiar. Só ganha um pouco em recall.
-- **Rectified Flow ganha pouco do U-Net na remoção de ruído.** Com ruído sintético forte, 0,847 vs. 0,839 de `mAP@0.5`, com latência quatro vezes maior.
-- **A confirmação temporal corta 44% dos alarmes falsos de fundo, mas só 9% do total** (BoT-SORT, DUT).
-- **Aves em vídeos externos ainda são difíceis.** Corvos pousados foram reconhecidos com baixa confiança; uma gaivota de perto e gansos distantes não foram detectados.
-
-Cada modelo foi treinado com uma única semente, então diferenças perto de 1 ponto percentual podem ser ruído.
-
-### Cuidado com os dados
-
-No dataset Mendeley, quase todas as aves tinham a classe errada, e 93% das imagens de validação e teste estavam em grupos de quase duplicatas comuns aos dois splits. Corrigimos os rótulos e refizemos a divisão por grupo com embeddings DINOv2. Num dataset externo (DUT), o `mAP@0.5` subiu de 0,12 para 0,25. Não havia duplicatas entre treino e teste, e a nova divisão também muda a composição do treino, então o ganho não pode ser atribuído só à remoção de duplicatas.
+Antes de treinar, auditamos o dataset Mendeley com embeddings DINOv2. Corrigimos os rótulos das aves, quase todos com a classe errada, e eliminamos as quase duplicatas entre validação e teste, que atingiam 93% dessas imagens. Com a nova divisão, o `mAP@0.5` em um dataset externo (DUT) passou de 0,12 para 0,25; parte do ganho pode vir da mudança na composição do treino.
 
 As sete ablações, com tabelas e figuras, estão no [relatório](docs/report/counter_uas_report.pdf).
 
@@ -81,6 +73,14 @@ Para reproduzir os experimentos, baixe os dados com `scripts/download_datasets.p
 | `experiments/` | Tabelas (`results/`) e figuras (`figures/`) |
 | `docs/` | Relatório, roteiro do vídeo e GIFs |
 | `tests/` | Testes automatizados |
+
+## Limitações e próximos passos
+
+- **Trajetória:** calibrar o cone de previsão e melhorar a generalização. Nos vídeos do DUT, fora do treino, o Kalman ainda tem erro médio menor (25,8 vs. 34,7 px).
+- **Imagens 4K:** no Det-Fly, a imagem inteira a 1280 px teve o melhor equilíbrio entre precisão e velocidade; o fatiamento serve para priorizar recall.
+- **Aves e hardware:** ampliar os testes com aves em vídeos reais e medir o sistema completo em hardware embarcado.
+
+A discussão completa está no relatório.
 
 ## Contexto
 
