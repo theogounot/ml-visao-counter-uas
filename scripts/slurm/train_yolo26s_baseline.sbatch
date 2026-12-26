@@ -38,7 +38,7 @@ export TORCH_HOME="${CACHE_DIR}/torch"
 export YOLO_CONFIG_DIR="${CACHE_DIR}/ultralytics"
 export PYTHONPATH="${REPO_DIR}/src:${PYTHONPATH:-}"
 export OMP_NUM_THREADS=4
-# LCAA 2-GPU DDP requires disabling RoCE (bnxt_re0) while keeping NVLink/P2P active
+# 2-GPU DDP disables RoCE (bnxt_re0) while keeping NVLink/P2P active
 export NCCL_IB_DISABLE=1
 export NCCL_SOCKET_IFNAME=lo
 

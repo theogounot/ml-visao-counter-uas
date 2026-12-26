@@ -234,7 +234,7 @@ def _pick_showcase_frame(results: list[Any]) -> np.ndarray:
 @app.command()
 def main(
     base_dir: Annotated[
-        Path, typer.Option(help="LCAA base directory.")
+        Path, typer.Option(help="Workspace base directory.")
     ] = Path("."),
     repo_dir: Annotated[
         Path, typer.Option(help="Repository root for saving outputs.")

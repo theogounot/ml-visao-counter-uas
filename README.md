@@ -1,5 +1,7 @@
 # Counter-UAS — Passive Optical Anti-Drone Surveillance System
 
+[![CI](https://github.com/theogounot/ml-visao-counter-uas/actions/workflows/ci.yml/badge.svg)](https://github.com/theogounot/ml-visao-counter-uas/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Release v1.0](https://img.shields.io/badge/Release-v1.0%20Video%20%2B%20Weights-10B981)](https://github.com/theogounot/ml-visao-counter-uas/releases/tag/v1.0)
+
 Sistema de vigilância óptica passiva **Counter-UAS** projetado para detecção de microdrones em baixa altitude, discriminação explícita contra aves (`drone` vs. `bird`), operação diurna/noturna (**RGB + Infravermelho**), rastreamento com confirmação temporal, predição probabilística de trajetória e geofencing virtual com HUD tático C2.
 
 > **Documentação arquitetural e contrato técnico completo:** consulte [AGENTS.md](AGENTS.md).
@@ -20,7 +22,7 @@ Sistema de vigilância óptica passiva **Counter-UAS** projetado para detecção
 - `AGENTS.md`: contrato técnico, protocolo anti-leakage dos 4 datasets, matriz de 7 ablações e cronograma.
 - `configs/`: arquivos YAML para datasets, modelos e perfis do pipeline.
 - `src/counter_uas/`: pacote Python principal (`data`, `detection`, `tracking`, `temporal`, `denoising`, `geofencing`, `telemetry`, `visualization`, `cli`).
-- `scripts/slurm/`: jobs reproduzíveis para o cluster LCAA (`2× H100 80 GB`).
+- `scripts/slurm/`: jobs Slurm reproduzíveis (`2× H100 80 GB`).
 - `experiments/`: resultados tabulados (`results/`) e figuras (`figures/`).
 - `tests/`: testes unitários e smoke tests (`pytest`).
 - `docs/`: relatório técnico e material do vídeo de 5 minutos.
@@ -137,8 +139,8 @@ Benchmark completo das 6 camadas na H100 ([`week3_pipeline_benchmark.csv`](exper
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[vision,dev]"   # vision: torch/ultralytics/SAHI/RF-DETR/huggingface-hub
 
-# 2. Pesos treinados (~100 MB; nunca versionados no git — ver abaixo)
-python -m counter_uas.weights    # baixa todos os checkpoints publicados no Hugging Face Hub para ./weights/
+# 2. Pesos treinados (~81 MB; baixe os .pt da Release v1.0 para ./weights/)
+# https://github.com/theogounot/ml-visao-counter-uas/releases/tag/v1.0
 
 # 3. Pipeline C2 completo (6 camadas + HUD + Incident Logger) em vídeo ou diretório de frames
 counter-uas run --source path/to/video.mp4 --config configs/pipeline/default.yaml \
@@ -150,9 +152,9 @@ counter-uas run --source path/to/video.mp4 --config configs/pipeline/default.yam
 
 Testes e lint: `pytest` e `ruff check src tests`.
 
-### Pesos treinados (Hugging Face Hub)
+### Pesos treinados (GitHub Release `v1.0` / Hugging Face Hub)
 
-Checkpoints pesados ficam fora do git (`weights/`, `*.pt` no `.gitignore`). Eles são publicados em um repositório de modelo no Hugging Face Hub (`counter-uas-2026`, com Model Card e `default.yaml`) via [`scripts/publish_hf.py`](scripts/publish_hf.py) e resolvidos por [`counter_uas.weights`](src/counter_uas/weights.py) (pasta local `weights/` → download do Hub):
+Checkpoints pesados ficam fora do git (`weights/`, `*.pt` no `.gitignore`). Todos os 5 pesos treinados (~81 MB no total) estão disponíveis diretamente na [**Release `v1.0`**](https://github.com/theogounot/ml-visao-counter-uas/releases/tag/v1.0) (baixe para `./weights/`) e também podem ser publicados/resolvidos via Hugging Face Hub com [`scripts/publish_hf.py`](scripts/publish_hf.py) e [`counter_uas.weights`](src/counter_uas/weights.py):
 
 | Arquivo | Modelo |
 | :--- | :--- |

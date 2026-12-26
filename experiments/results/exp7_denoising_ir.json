@@ -2553,7 +2553,7 @@
     "source": "none"
   },
   "hardware": {
-    "hostname": "lcaa.ien.gov.br",
+    "hostname": "slurm-h100-node",
     "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
     "python_version": "3.12.3",
     "torch_version": "2.11.0+cu128",

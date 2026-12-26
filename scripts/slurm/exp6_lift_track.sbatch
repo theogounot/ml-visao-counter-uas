@@ -41,7 +41,7 @@ fi
   --config "${CONFIG_PATH}" \
   "${EXTRA_ARGS[@]}"
 
-echo "[$(date -Is)] Running pytest tests/test_temporal.py on LCAA .venv..."
+echo "[$(date -Is)] Running pytest tests/test_temporal.py on cluster .venv..."
 "${VENV_DIR}/bin/pytest" tests/test_temporal.py -v
 
 echo "[$(date -Is)] Finished Exp 6 LiFT-Track."

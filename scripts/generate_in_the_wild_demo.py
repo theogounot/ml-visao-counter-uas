@@ -25,7 +25,7 @@ from counter_uas.visualization.run_week3_demos import (
     _load_video_frames,
 )
 
-app = typer.Typer(help="Generate 1080p H.264 C2 HUD demo clips on LCAA H100.")
+app = typer.Typer(help="Generate 1080p H.264 C2 HUD demo clips.")
 
 WILD_VIDEO_URL = (
     "https://upload.wikimedia.org/wikipedia/commons/0/0f/"

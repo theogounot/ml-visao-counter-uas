@@ -889,7 +889,7 @@ def plot_exp5_rgb_vs_ir(
 
 
 # ---------------------------------------------------------------------------
-# End-to-end CLI runners for LCAA Slurm jobs
+# End-to-end CLI runners for Slurm GPU jobs
 # ---------------------------------------------------------------------------
 
 

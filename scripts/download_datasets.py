@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Download, verify, extract, and inspect the 4 Counter-UAS raw datasets on LCAA.
+"""Download, verify, extract, and inspect the 4 Counter-UAS raw datasets.
 
-Uses only Python 3 standard library + ``curl`` + ``unzip`` so it runs cleanly on
-LCAA without requiring any virtualenv packages.
+Uses only Python 3 standard library + ``curl`` + ``unzip`` so it runs cleanly
+without requiring any virtualenv packages.
 
-Never run this to download datasets onto localhost (which has limited disk).
-Run on LCAA directly under ``./data/raw``.
+Downloads raw archives and extracts them under ``./data/raw`` (ensure >=100 GB free disk).
 """
 
 from __future__ import annotations
@@ -508,7 +507,7 @@ def inspect_raw_datasets(raw_dir: Path) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Download and inspect Counter-UAS raw datasets on LCAA.")
+    parser = argparse.ArgumentParser(description="Download and inspect Counter-UAS raw datasets.")
     parser.add_argument(
         "--dataset",
         choices=["all", "dut", "mendeley", "det_fly", "anti_uav", "inspect"],
@@ -519,7 +518,7 @@ def parse_args() -> argparse.Namespace:
         "--raw-dir",
         type=Path,
         default=DEFAULT_RAW_DIR,
-        help="Destination raw data directory on LCAA.",
+        help="Destination raw data directory.",
     )
     parser.add_argument(
         "--workers",

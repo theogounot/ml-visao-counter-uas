@@ -62,7 +62,7 @@ def collect_git_metadata(repo_dir: Path | None = None) -> dict[str, Any]:
         info["commit"] = commit
         info["dirty"] = bool(status)
     except (OSError, subprocess.SubprocessError):
-        # Repo synced without .git (e.g. LCAA tar sync): fall back to env var or stamp file
+        # Repo exported without .git: fall back to env var or stamp file
         env_commit = os.environ.get("COUNTER_UAS_GIT_COMMIT", "").strip()
         stamp = Path(cwd) / ".git_commit"
         if env_commit:
