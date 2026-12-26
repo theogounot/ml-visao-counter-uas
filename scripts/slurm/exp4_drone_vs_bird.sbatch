@@ -31,6 +31,7 @@ FIGURES_DIR="${FIGURES_DIR:-${REPO_DIR}/experiments/figures}"
 
 SEED="${SEED:-42}"
 BATCH="${BATCH:-64}"
+EVAL_BATCH="${EVAL_BATCH:-64}"
 WORKERS="${WORKERS:-6}"
 
 mkdir -p "${BASE_DIR}/logs" "${CACHE_DIR}" "${RESULTS_DIR}" "${FIGURES_DIR}"
@@ -142,7 +143,7 @@ echo "[$(date -Is)] Using RGB Unified @640 weights: ${RGB_UNIFIED_640_WEIGHTS}"
   --output-csv "${RESULTS_DIR}/exp4_drone_vs_bird.csv" \
   --output-json "${RESULTS_DIR}/exp4_drone_vs_bird.json" \
   --figure-png "${FIGURES_DIR}/exp4_drone_vs_bird_cm.png" \
-  --batch 64 \
+  --batch "${EVAL_BATCH}" \
   --device 0
 
 echo "[$(date -Is)] Finished Exp 4 Drone vs. Bird Ablation."

@@ -40,6 +40,9 @@ vision = [
     "supervision>=0.24.0",
     "lap>=0.5.12",
 ]
+train = [
+    "rfdetr[train,loggers]>=1.0.0",
+]
 dev = [
     "pytest>=8.3.0",
     "pytest-cov>=5.0.0",

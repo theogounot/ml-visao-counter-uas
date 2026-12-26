@@ -31,7 +31,7 @@ Sistema que usa câmeras comuns (RGB) e térmicas (IR) para detectar drones, sep
 | Ruído térmico forte (sintético) | Rectified Flow recupera o `mAP@0.5` de 0,401 para **0,847** |
 | Rastreamento | BoT-SORT com **40** trocas de identidade, contra 84 do ByteTrack (mesma regra de confirmação) |
 | Trajetória (Anti-UAV) | LiFT-Track reduz o erro médio **pela metade** em relação ao Kalman (71,9 vs. 140,9 px) |
-| Sistema completo (H100) | **17 FPS** em RGB 1080p, **19 FPS** em IR, **7 FPS** em 4K |
+| Sistema completo em um notebook (RTX 5050) | **24 FPS** em RGB e **39 FPS** em IR, com HUD |
 | Só o detector (RTX 5050 de notebook) | **76,6 FPS** a 1280 px, 241 FPS a 640 px |
 
 ### Auditoria dos dados
@@ -61,7 +61,7 @@ counter-uas run --source path/to/video.mp4 --config configs/pipeline/default.yam
 
 Zonas proibidas e limiares ficam em `configs/pipeline/`. Para testes e lint: `pytest` e `ruff check src tests`.
 
-Para reproduzir os experimentos, baixe os dados com `scripts/download_datasets.py` e adapte os jobs de `scripts/slurm/` ao seu cluster. Os datasets não são distribuídos aqui.
+Para refazer os experimentos, siga o [guia de reprodução](docs/REPRODUCAO.md). Os datasets são públicos e baixados por script.
 
 ## Estrutura
 
@@ -71,14 +71,14 @@ Para reproduzir os experimentos, baixe os dados com `scripts/download_datasets.p
 | `configs/` | Datasets, modelos e perfis do pipeline |
 | `scripts/` | Download de dados, jobs Slurm e geração do vídeo |
 | `experiments/` | Tabelas (`results/`) e figuras (`figures/`) |
-| `docs/` | Relatório, roteiro do vídeo e GIFs |
+| `docs/` | Relatório, guia de reprodução, roteiro do vídeo e GIFs |
 | `tests/` | Testes automatizados |
 
 ## Limitações e próximos passos
 
 - **Trajetória:** calibrar o cone de previsão e melhorar a generalização. Nos vídeos do DUT, fora do treino, o Kalman ainda tem erro médio menor (25,8 vs. 34,7 px).
 - **Imagens 4K:** no Det-Fly, a imagem inteira a 1280 px teve o melhor equilíbrio entre precisão e velocidade; o fatiamento serve para priorizar recall.
-- **Aves e hardware:** ampliar os testes com aves em vídeos reais e medir o sistema completo em hardware embarcado.
+- **Aves:** ampliar os testes com vídeos reais, em que aves muito próximas ou distantes ainda podem não ser detectadas.
 
 A discussão completa está no relatório.
 

@@ -34,6 +34,7 @@ FIGURES_DIR="${FIGURES_DIR:-${REPO_DIR}/experiments/figures}"
 STAGE="${STAGE:-all}" # phase1 | phase2 | all
 SEED="${SEED:-42}"
 BATCH="${BATCH:-64}"
+EVAL_BATCH="${EVAL_BATCH:-64}"
 WORKERS="${WORKERS:-6}"
 
 mkdir -p "${BASE_DIR}/logs" "${CACHE_DIR}" "${RESULTS_DIR}" "${FIGURES_DIR}"
@@ -103,7 +104,7 @@ run_phase1() {
     --output-json "${RESULTS_DIR}/exp5_phase1_ir.json" \
     --attr-csv "${RESULTS_DIR}/exp5_phase1_ir_by_attribute.csv" \
     --figure-png "${FIGURES_DIR}/exp5_phase1_ir.png" \
-    --batch 64 \
+    --batch "${EVAL_BATCH}" \
     --device 0
 }
 
@@ -138,7 +139,7 @@ run_phase2() {
     --output-json "${RESULTS_DIR}/exp5_rgb_vs_ir.json" \
     --attr-csv "${RESULTS_DIR}/exp5_ir_by_attribute.csv" \
     --figure-png "${FIGURES_DIR}/exp5_rgb_vs_ir.png" \
-    --batch 64 \
+    --batch "${EVAL_BATCH}" \
     --device 0
 }
 
