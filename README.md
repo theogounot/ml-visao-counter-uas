@@ -172,6 +172,7 @@ Para republicar: `export HF_TOKEN=...` (escopo *write*) e `python scripts/publis
 ## Documentação Final
 
 - Relatório técnico: [`docs/report/counter_uas_report.pdf`](docs/report/counter_uas_report.pdf)
+- Vídeo de apresentação (5 min, 1080p): [Download Release v1.0 (`counter_uas_presentation_5min.mp4`)](https://github.com/theogounot/ml-visao-counter-uas/releases/tag/v1.0)
 - Roteiro do vídeo de 5 min: [`docs/video/script_5min.md`](docs/video/script_5min.md)
 
 ## Status Atual

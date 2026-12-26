@@ -74,3 +74,5 @@ docs/report/*.toc
 docs/report/*.fls
 docs/report/*.fdb_latexmk
 docs/video/clips/*.png
+
+docs/video/_build/

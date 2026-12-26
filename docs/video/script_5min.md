@@ -1,57 +1,57 @@
-# Counter-UAS: 5-Minute Conference Presentation Script
+# Counter-UAS: 5-Minute Conference Presentation Script (Accessible + Drone vs. Bird Edition)
 
-- **Target Duration:** ~4:55 – 5:05 (incl. 0.4 s scene transitions + ~60 s live HUD demo showcase)
-- **TTS Model:** Kokoro-82M (`kokoro-onnx`, voice `am_michael`, speed `1.10`)
+- **Target Duration:** ~4:55 – 5:10 (incl. 0.45 s scene transitions + live Drone vs. Bird split-screen & night/4K demos)
+- **TTS Model:** Kokoro-82M (`kokoro-onnx`, voice `am_michael`, speed `1.05`)
 - **Format:** 1920x1080 @ 30 fps (H.264 + AAC)
 
 ---
 
 ### Scene 1 — Title & Problem Statement (`0:00 – 0:22`)
-**[Visual: Dark C2 HUD title card with animated radar/optical reticle, target lock, and project metrics]**
+**[Visual: Dark tactical radar/optical reticle with drone and bird targets + 4 plain-English headline metrics]**
 
-Low-altitude microdrones threaten airports, grids, and critical sites. Radar confuses slow quadcopters with birds, while RF sensors miss autonomous or fiber-optic drones. We present Counter-UAS: a six-layer passive optical pipeline that detects, tracks, classifies, and predicts drone trajectories in real time across RGB, 4K, and thermal infrared.
+Small, low-flying drones are a growing risk for airports, power grids, and public events. Traditional radar often mistakes slow quadcopters for birds, while radio sensors are blind to autonomous drones. We built Counter-UAS: a passive camera system that detects, tracks, and predicts drone paths in real time, day or night.
 
-### Scene 2 — Six-Layer Architecture & Course Foundations (`0:22 – 0:48`)
-**[Visual: Animated 6-layer pipeline flow with glowing data pulses from Layer 0 to Layer 5 + MLiE_3–11 badges]**
+### Scene 2 — How the System Works (`0:22 – 0:50`)
+**[Visual: Animated 6-layer pipeline with plain-English stage descriptions, course links, datasets, and hardware]**
 
-Our pipeline builds directly on core machine learning foundations. Layer 0 handles spectral diagnosis and infrared denoising. Layer 1 pairs NMS-free YOLO26 and transformer-based RF-DETR with Adaptive SAHI. Layer 2 stabilizes tracks via BoT-SORT. Layer 3 introduces LiFT-Track, a Looped Flow Transformer. Layers 4 and 5 compute probabilistic geofence risk and render the live C2 HUD.
+Our pipeline connects six modular layers inspired by our machine learning course. First, it detects daylight or thermal video and cleans heavy sensor noise. Next, modern detectors—YOLO26 and RF-DETR—locate small targets, paired with Adaptive SAHI for wide 4K skies. Then, BoT-SORT tracks objects across frames while LiFT-Track predicts their future paths. Finally, virtual geofences score intrusion risk on a live tactical display.
 
-### Scene 3 — Exp 1: Anti-Leakage Audit & Manifold Learning (`0:48 – 1:15`)
-**[Visual: Animated DINOv2 leakage bars (11.7% -> 0.0%) + DUT zero-shot mAP doubling + pan over exp1_tsne_rgb_vs_ir.png]**
+### Scene 3 — Clean Data & Avoiding Shortcuts (`0:50 – 1:17`)
+**[Visual: Leakage cleanup bars (11.7% -> 0.0%), unseen drone accuracy doubling, and DINOv2 Drone vs. Bird manifold]**
 
-We unified four benchmarks into drone and bird classes. Auditing the 20,952-image Mendeley set with DINOv2 embeddings uncovered 11.7 percent cross-split leakage plus upstream label bugs. Re-splitting via GroupShuffleSplit dropped leakage to zero and more than doubled zero-shot DUT mAP from 12.2 to 24.7 percent.
+Good models start with honest data. We merged four public drone and bird datasets, then audited them using DINOv2 visual embeddings to find near-duplicate images. Nearly twelve percent of a popular drone-and-bird benchmark leaked across train and test splits, alongside mislabeled birds. Fixing those splits removed all leakage and more than doubled accuracy on unseen drone footage.
 
-### Scene 4 — Exp 2 & 3: SOTA Detectors & Adaptive SAHI (`1:15 – 1:45`)
-**[Visual: Animated detector benchmark bars (RTX 5050 vs H100) + Adaptive SAHI Pareto frontier]**
+### Scene 4 — Spotting Tiny Drones Quickly (`1:17 – 1:47`)
+**[Visual: Detector speed vs. accuracy bars + Adaptive SAHI speed-accuracy Pareto frontier]**
 
-Across 23,779 clean test images, YOLO26s reaches 94.5 percent mAP at 76.6 FPS on an RTX 5050 laptop GPU. RF-DETR Small leads small-object AP at 155.5 FPS on H100, while Weighted Boxes Fusion cuts false alarms by 42 percent. On 4K Det-Fly, Adaptive SAHI runs up to 2.1 times faster than full slicing with higher mAP and 45 percent fewer false alarms.
+Across nearly twenty-four thousand test images, we compared leading detectors. YOLO26 reaches 94.5 percent accuracy at over 76 frames per second on an RTX 5050 laptop GPU, while transformer-based RF-DETR excels on tiny distant drones. For wide 4K skies, slicing every single frame is too slow. Our Adaptive SAHI scans the full sky every fifth frame and follows targets in between—running twice as fast with fewer false alarms.
 
-### Scene 5 — Exp 4: Drone vs. Bird Discrimination (`1:45 – 2:08`)
-**[Visual: Animated confusion matrix highlight (0 bird->drone errors) and FAR drop (-44.4%)]**
+### Scene 5 — Practical Focus: Telling Drones Apart from Birds (`1:47 – 2:20`)
+**[Visual: 3 real photographic HUD comparisons (Safe Bird Tracked, Flying Seagull Ignored, Drone Critical Alert) + false alarm drop]**
 
-Scale bias causes naive models to treat every tiny dot as a drone, driving false alarms to 208 per minute on DUT videos. Adding multi-scale bird copy-paste and hard negatives yields zero bird-to-drone errors across 23,779 test images and cuts false alarms by 44.4 percent.
+The biggest headache in real surveillance is birds. Because distant drones look like tiny specks in the sky, naive models treat every small dot as a threat—triggering over two hundred false alarms per minute. To break that shortcut, we blended realistic small birds onto diverse skies and added empty background frames. On our test set, zero birds were mistaken for drones, and real-video false alarms dropped by 44 percent.
 
-### Scene 6 — Exp 5 & 7: RGB vs. IR & Thermal Denoising (`2:08 – 2:38`)
-**[Visual: Animated RGB->IR domain gap (22.4% -> 92.2%) + split-screen IR denoising wipe (Noisy 40.1% -> Rectified Flow 84.7%)]**
+### Scene 6 — Night Thermal Vision & Noise Cleanup (`2:20 – 2:49`)
+**[Visual: Daylight-to-thermal adaptation jump (22% -> 92%) + heavy noise recovery (Rectified Flow vs. U-Net)]**
 
-Thermal infrared exposes a severe domain shift: RGB zero-shot drops to 22.4 percent mAP, while IR transfer learning recovers 92.2 percent at 173 FPS. Under heavy thermal noise, mAP collapses to 40.1 percent. Confirming our generative modeling lectures, 4-step Rectified Flow restores 84.7 percent mAP—beating MSE U-Net across all noise levels despite slightly lower PSNR.
+Cameras also have to work in the dark. A daylight detector drops to just 22 percent accuracy on thermal infrared video, but adapting it to thermal footage recovers 92 percent accuracy. When strong sensor noise hits the thermal feed, detection plunges to 40 percent. Confirming our generative modeling classes, a 4-step Rectified Flow denoiser keeps tiny drone edges sharper than a standard U-Net, lifting detection back to 85 percent.
 
-### Scene 7 — Exp 6: Tracking & LiFT-Track (`2:38 – 3:14`)
-**[Visual: Animated Looped Transformer K=1..8 schematic + Test-Time Scaling curve + Kalman vs CFM cone]**
+### Scene 7 — Stable Tracking & LiFT-Track Prediction (`2:49 – 3:22`)
+**[Visual: Adaptive thinking loop K=2..8 + trajectory error bars (Kalman vs. LiFT-Track) + probabilistic future path cone]**
 
-BoT-SORT with camera motion compensation and 8-of-10 confirmation cuts ID switches from 20,403 to 39 and background false alarms by 45.7 percent. Our LiFT-Track loops a weight-shared Transformer from two to eight steps near geofences or ambiguous targets, then integrates a 4-step Conditional Flow Matching ODE—cutting Anti-UAV trajectory error from 140.9 pixels with Kalman to 40.6 pixels, with 99.4 percent kinematic F1.
+Single frames still flicker, so BoT-SORT tracks objects across time and waits for several consistent detections before raising an alarm—cutting remaining false alarms almost in half. On top of that, we designed LiFT-Track: a looped neural predictor that automatically runs more reasoning steps whenever a target nears a restricted zone or looks ambiguous. Using Flow Matching, it forecasts a fan of likely future paths, cutting trajectory error by 71 percent over a standard Kalman filter.
 
-### Scene 8 — Live C2 HUD Demo: DUT RGB & Anti-UAV IR (`3:14 – 3:50`)
-**[Visual: Full-frame 1080p playback of demo_rgb_dut_1080p.mp4 followed by demo_ir_night_1080p.mp4]**
+### Scene 8 — Live Side-by-Side: Real Birds vs. Real Drones (`3:22 – 4:08`)
+**[Visual: Split-screen live HUD playback — (A) Real Flying Seagull vs. Real DUT Drone; (B) Distant Geese Flock vs. Unseen Public-Domain Outdoor Drone]**
 
-Here is the full six-layer pipeline live on H100. On 1080p DUT RGB at 17.4 FPS, BoT-SORT locks onto the drone while LiFT-Track's CFM cone anticipates critical geofence intrusion with continuous time-to-intrusion telemetry. Switching automatically to thermal infrared on Anti-UAV night footage at 18.7 FPS, the system maintains stable tracking in complete darkness.
+Now let's compare real birds and real drones running live through the exact same system. First, on the left, a real seagull glides straight through the restricted zone—the system stays completely calm with zero false alarms. On the right, a real drone crosses the perimeter, instantly triggering a critical alert, a red predicted path cone, and a 4x zoom. Next, even a flock of tiny distant geese triggers zero alarms, while an unseen public-domain drone is locked and tracked immediately.
 
-### Scene 9 — Live C2 HUD Demo: 4K SAHI & In-The-Wild (`3:50 – 4:32`)
-**[Visual: Full-frame 1080p playback of demo_4k_sahi_1080p.mp4 followed by demo_in_the_wild_1080p.mp4]**
+### Scene 9 — Live Demo: Night Thermal & 4K Wide Skies (`4:08 – 4:44`)
+**[Visual: Full 1080p live HUD playback of Anti-UAV Night Infrared followed by 4K Det-Fly Adaptive SAHI]**
 
-On 4K Det-Fly footage, Adaptive SAHI scans every fifth frame and tracks ROIs in between, locking onto sub-one-percent microdrones with a 4x picture-in-picture zoom. Finally, tested zero-shot on an unseen public-domain outdoor quadcopter video from Wikimedia Commons, our pipeline detects, tracks, and projects the CFM cone into the geofence without fine-tuning.
+Beyond daylight birds and drones, the same pipeline adapts automatically to tough conditions. Switching to thermal infrared at night, it keeps a steady lock on a fast drone in complete darkness while forecasting its path into the no-fly zone. And on wide 4K aerial footage, Adaptive SAHI spots a tiny speck occupying less than one percent of the screen and zooms in four times for human verification.
 
-### Scene 10 — Conclusion & Future Work (`4:32 – 4:58`)
-**[Visual: Summary scorecard + GitHub/tests/reproducibility card + Future Work (GNN, RL, Diffusion)]**
+### Scene 10 — Conclusion & What's Next (`4:44 – 5:06`)
+**[Visual: Plain-English scorecard + Open-source engineering card + Future Work (Swarms & Active Cameras)]**
 
-Counter-UAS delivers a leakage-audited, dual-hardware-benchmarked passive optical surveillance stack—from 76.6 FPS edge inference on RTX 5050 to full six-layer C2 tracking on H100. Future work extends LiFT-Track to multi-drone swarm graphs via GNNs and active PTZ control via reinforcement learning. Thank you.
+Counter-UAS combines clean data, fast detection, bird-safe tracking, and probabilistic path forecasting into one tested, open-source system—running in real time from a laptop GPU up to a data-center cluster. Next steps include coordinating against drone swarms with graph neural networks and active camera steering with reinforcement learning. Thank you for watching.

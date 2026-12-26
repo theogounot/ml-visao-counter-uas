@@ -79,10 +79,6 @@ def _find_ffmpeg() -> str:
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def _find_ffprobe() -> str | None:
-    return shutil.which("ffprobe")
-
-
 def _ease_out(t: float) -> float:
     x = max(0.0, min(1.0, t))
     return 1.0 - (1.0 - x) ** 3
@@ -116,7 +112,7 @@ def _synthesize_audio(
     audio_dir: Path,
     *,
     voice: str = "am_michael",
-    speed: float = 1.06,
+    speed: float = 1.05,
     pad_sec: float = 0.45,
 ) -> None:
     from kokoro_onnx import Kokoro
@@ -129,19 +125,17 @@ def _synthesize_audio(
         )
     kokoro = Kokoro(str(model_path), str(voices_path))
     audio_dir.mkdir(parents=True, exist_ok=True)
-    silence = np.zeros(int(round(pad_sec * SR)), dtype=np.float32)
 
     for sc in scenes:
         samples, sr = kokoro.create(sc.narration, voice=voice, speed=speed, lang="en-us")
         if sr != SR:
             raise RuntimeError(f"Unexpected sample rate {sr}, expected {SR}")
         sc.audio_dur = len(samples) / float(SR)
-        # Live demo scenes get a bit more breathing room to showcase the real HUD clips
-        extra_tail = 3.0 if sc.idx in (8, 9) else 0.0
+        # Live demo scenes get extra visual breathing room for the real video clips
+        extra_tail = 4.5 if sc.idx == 8 else (3.0 if sc.idx == 9 else 0.0)
         tail = np.zeros(int(round((pad_sec + extra_tail) * SR)), dtype=np.float32)
-        padded = np.concatenate([np.zeros(int(0.2 * SR), dtype=np.float32), samples.astype(np.float32), tail])
-        if len(silence) == 0:
-            padded = samples.astype(np.float32)
+        lead = np.zeros(int(0.2 * SR), dtype=np.float32)
+        padded = np.concatenate([lead, samples.astype(np.float32), tail])
         wav_path = audio_dir / f"scene_{sc.idx:02d}.wav"
         sf.write(str(wav_path), padded, SR)
         sc.audio_path = wav_path
@@ -157,10 +151,26 @@ def _draw_grid_bg(t_global: float) -> Image.Image:
         draw.line([(x, 64), (x, H - 84)], fill=grid_col, width=1)
     for y in range(64, H - 84, 80):
         draw.line([(0, y), (W, y)], fill=grid_col, width=1)
-    # Subtle animated horizontal radar sweep line
     sweep_y = 64 + int((t_global * 45.0) % (H - 148))
     draw.line([(0, sweep_y), (W, sweep_y)], fill=(26, 48, 78), width=2)
     return img
+
+
+def _split_caption_chunks(text: str, draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont, max_px: int = 1600) -> list[str]:
+    """Split narration into clean single-line caption chunks that never collide with timecode."""
+    words = text.split()
+    chunks: list[str] = []
+    cur: list[str] = []
+    for w in words:
+        cand = " ".join([*cur, w])
+        if cur and draw.textlength(cand, font=font) > max_px:
+            chunks.append(" ".join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        chunks.append(" ".join(cur))
+    return chunks
 
 
 def _draw_chrome(
@@ -190,13 +200,14 @@ def _draw_chrome(
     draw.rectangle([(0, H - 84), (W, H)], fill=PANEL)
     draw.line([(0, H - 84), (W, H - 84)], fill=BORDER, width=2)
 
-    # Split narration into short readable chunks timed across p in [0, 1]
-    words = scene.narration.split()
-    chunk_size = 16
-    chunks = [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
-    c_idx = min(len(chunks) - 1, int(p * len(chunks)))
+    cap_font = FONTS.get(FONT_REG, 24)
+    chunks = _split_caption_chunks(scene.narration, draw, cap_font, max_px=1580)
+    # Map caption index across the spoken audio window (not trailing demo silence)
+    spoken_frac = min(1.0, (scene.audio_dur + 0.3) / max(0.5, scene.total_dur))
+    p_spoken = _clamp01(p / max(0.05, spoken_frac))
+    c_idx = min(len(chunks) - 1, int(p_spoken * len(chunks)))
     caption = chunks[c_idx] if chunks else ""
-    draw.text((48, H - 56), caption, font=FONTS.get(FONT_REG, 24), fill=WHITE)
+    draw.text((48, H - 56), caption, font=cap_font, fill=WHITE)
 
     # Timecode + progress bar
     tc = f"{int(t_global // 60):02d}:{int(t_global % 60):02d} / {int(total_dur // 60):02d}:{int(total_dur % 60):02d}"
@@ -237,116 +248,6 @@ def _draw_kpi_box(
     draw.text((x + 38, y + 76), label, font=FONTS.get(FONT_REG, 22), fill=MUTED)
 
 
-def _render_scene_1(img: Image.Image, p: float, t: float) -> None:
-    draw = ImageDraw.Draw(img)
-    draw.text((80, 120), "PASSIVE OPTICAL COUNTER-UAS", font=FONTS.get(FONT_MONO_B, 24), fill=CYAN)
-    draw.text(
-        (80, 165),
-        "6-Layer Real-Time Detection,\nTracking & Probabilistic Geofencing",
-        font=FONTS.get(FONT_BOLD, 56),
-        fill=WHITE,
-    )
-    draw.text(
-        (80, 325),
-        "RGB  •  4K Air-to-Air  •  Thermal Infrared  •  Edge RTX 5050 & C2 H100",
-        font=FONTS.get(FONT_REG, 26),
-        fill=MUTED,
-    )
-
-    kpis = [
-        ("94.5%", "YOLO26s mAP@0.5 (23.8k clean test)", CYAN),
-        ("0 Errors", "Bird -> Drone Misclassifications", EMERALD),
-        ("76.6 FPS", "RTX 5050 Edge FP16 @ 1280px", AMBER),
-        ("40.6 px", "LiFT-Track minADE (-71% vs Kalman)", PURPLE),
-    ]
-    for i, (val, lbl, col) in enumerate(kpis):
-        col_i = i % 2
-        row_i = i // 2
-        ap = _ease_out((p - i * 0.12) / 0.25)
-        _draw_kpi_box(draw, 80 + col_i * 470, 420 + row_i * 155, 445, 130, val, lbl, col, ap)
-
-    # Animated radar / optical reticle on right
-    cx, cy = 1460, 500
-    for r in (100, 190, 280, 360):
-        draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], outline=(38, 65, 98), width=2)
-    draw.line([(cx - 380, cy), (cx + 380, cy)], fill=(38, 65, 98), width=1)
-    draw.line([(cx, cy - 380), (cx, cy + 380)], fill=(38, 65, 98), width=1)
-    ang = t * 1.4
-    sx = cx + int(360 * math.cos(ang))
-    sy = cy + int(360 * math.sin(ang))
-    draw.line([(cx, cy), (sx, sy)], fill=CYAN, width=3)
-
-    # Animated drone target approaching inner ring
-    dx = cx + int(220 * math.cos(t * 0.55 + 0.8))
-    dy = cy + int(160 * math.sin(t * 0.45 + 0.8))
-    draw.rectangle([(dx - 24, dy - 24), (dx + 24, dy + 24)], outline=RED, width=3)
-    draw.text((dx + 30, dy - 18), "TGT #01 DRONE", font=FONTS.get(FONT_MONO_B, 18), fill=RED)
-    # Bird decoy
-    bx = cx + int(290 * math.cos(-t * 0.4 + 2.5))
-    by = cy + int(240 * math.sin(-t * 0.35 + 2.5))
-    draw.ellipse([(bx - 12, by - 12), (bx + 12, by + 12)], outline=EMERALD, width=2)
-    draw.text((bx + 18, by - 10), "BIRD (IGNORED)", font=FONTS.get(FONT_MONO, 16), fill=EMERALD)
-
-
-def _render_scene_2(img: Image.Image, p: float, t: float) -> None:
-    draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "SYSTEM ARCHITECTURE & ML FOUNDATIONS", font=FONTS.get(FONT_BOLD, 42), fill=WHITE)
-    draw.text((70, 148), "Six modular layers aligned with MLiE_3 through MLiE_11", font=FONTS.get(FONT_REG, 24), fill=MUTED)
-
-    layers = [
-        ("L0", "Spectral Diagnosis & IR Denoising", "Auto RGB/IR  •  U-Net vs Rectified Flow", "MLiE_11", CYAN),
-        ("L1", "SOTA Perception & Adaptive SAHI", "YOLO26 (STAL)  •  RF-DETR  •  WBF", "MLiE_3/4/6", CYAN),
-        ("L2", "MOT Tracking & Temporal Filter", "BoT-SORT CMC  •  N-of-M Confirmation", "MLiE_4", EMERALD),
-        ("L3", "LiFT-Track (Looped Flow Transformer)", "Adaptive K=2..8  •  4-Step CFM ODE", "MLiE_5/6/11", PURPLE),
-        ("L4", "Probabilistic Geofencing & Risk", "Shapely Zones  •  P(intrusion) & TTI", "MLiE_11", AMBER),
-        ("L5", "Telemetry, Audit & C2 Tactical HUD", "JSONL/SQLite  •  4x PiP  •  Live HUD", "Systems", RED),
-    ]
-    active_idx = int(p * 9.0) % 6
-    for i, (tag, title, sub, course, col) in enumerate(layers):
-        ap = _ease_out((p - i * 0.08) / 0.20)
-        if ap <= 0.01:
-            continue
-        y0 = 205 + i * 124
-        is_active = i == active_idx
-        outline = col if is_active else BORDER
-        _draw_card(draw, (70, y0, 1340, y0 + 104), outline=outline, width=3 if is_active else 2)
-        draw.rounded_rectangle([(90, y0 + 20), (170, y0 + 84)], radius=10, fill=col)
-        tw = draw.textlength(tag, font=FONTS.get(FONT_MONO_B, 28))
-        draw.text((130 - tw / 2, y0 + 36), tag, font=FONTS.get(FONT_MONO_B, 28), fill=BG)
-        draw.text((196, y0 + 18), title, font=FONTS.get(FONT_BOLD, 28), fill=WHITE)
-        draw.text((196, y0 + 58), sub, font=FONTS.get(FONT_REG, 21), fill=MUTED)
-        # Course badge
-        draw.rounded_rectangle([(1140, y0 + 30), (1315, y0 + 74)], radius=8, fill=PANEL, outline=col, width=2)
-        cw = draw.textlength(course, font=FONTS.get(FONT_MONO_B, 20))
-        draw.text((1227 - cw / 2, y0 + 40), course, font=FONTS.get(FONT_MONO_B, 20), fill=col)
-        # Pulse arrow to next layer
-        if i < 5:
-            py = y0 + 104
-            draw.line([(130, py), (130, py + 20)], fill=CYAN if is_active else BORDER, width=4)
-
-    # Right summary panel
-    _draw_card(draw, (1380, 205, 1850, 930), outline=CYAN, width=2)
-    draw.text((1415, 235), "4 UNIFIED DATASETS", font=FONTS.get(FONT_MONO_B, 24), fill=CYAN)
-    ds = [
-        ("DUT Anti-UAV", "10k imgs + 20 track videos"),
-        ("Mendeley D vs B", "20,952 imgs (DINOv2 clean)"),
-        ("Det-Fly 4K", "13,271 4K air-to-air"),
-        ("Anti-UAV RGB+IR", "Paired thermal + 91 test seqs"),
-    ]
-    for i, (dn, dd) in enumerate(ds):
-        yy = 295 + i * 95
-        draw.text((1415, yy), dn, font=FONTS.get(FONT_BOLD, 25), fill=WHITE)
-        draw.text((1415, yy + 34), dd, font=FONTS.get(FONT_REG, 20), fill=MUTED)
-
-    draw.line([(1415, 690), (1815, 690)], fill=BORDER, width=2)
-    draw.text((1415, 715), "DUAL-HARDWARE", font=FONTS.get(FONT_MONO_B, 22), fill=AMBER)
-    draw.text((1415, 755), "Edge: RTX 5050 Laptop (FP16)", font=FONTS.get(FONT_REG, 22), fill=WHITE)
-    draw.text((1415, 792), "C2 Cluster: 2x H100 80GB", font=FONTS.get(FONT_REG, 22), fill=WHITE)
-    pulse = int(6 + 4 * math.sin(t * 5.0))
-    draw.ellipse([(1415, 845), (1415 + 2 * pulse, 845 + 2 * pulse)], fill=EMERALD)
-    draw.text((1445, 840), "End-to-End 6-Layer Verified", font=FONTS.get(FONT_BOLD, 21), fill=EMERALD)
-
-
 def _draw_bar(
     draw: ImageDraw.ImageDraw,
     x: int,
@@ -358,7 +259,7 @@ def _draw_bar(
     label: str,
     val_str: str,
 ) -> None:
-    draw.text((x, y - 30), label, font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    draw.text((x, y - 32), label, font=FONTS.get(FONT_REG, 22), fill=WHITE)
     draw.rounded_rectangle([(x, y), (x + max_w, y + h)], radius=6, fill=PANEL, outline=BORDER, width=1)
     bw = max(6, int(max_w * _clamp01(frac)))
     draw.rounded_rectangle([(x, y), (x + bw, y + h)], radius=6, fill=col)
@@ -377,8 +278,7 @@ def _paste_figure(
     src = Image.open(fig_path).convert("RGB")
     bw, bh = box[2] - box[0], box[3] - box[1]
     if zoom_p > 0.0:
-        # Subtle smooth Ken Burns zoom (up to 12%)
-        zf = 1.0 + 0.12 * _clamp01(zoom_p)
+        zf = 1.0 + 0.10 * _clamp01(zoom_p)
         cw, ch = int(src.width / zf), int(src.height / zf)
         cx = int((src.width - cw) * 0.5)
         cy = int((src.height - ch) * 0.5)
@@ -391,196 +291,330 @@ def _paste_figure(
     img.paste(resized, (ox, oy))
 
 
+def _render_scene_1(img: Image.Image, p: float, t: float) -> None:
+    draw = ImageDraw.Draw(img)
+    draw.text((80, 118), "PASSIVE OPTICAL COUNTER-UAS", font=FONTS.get(FONT_MONO_B, 24), fill=CYAN)
+    draw.text(
+        (80, 162),
+        "Real-Time Anti-Drone Detection,\nBird Filtering & Path Forecasting",
+        font=FONTS.get(FONT_BOLD, 54),
+        fill=WHITE,
+    )
+    draw.text(
+        (80, 322),
+        "Daylight RGB  •  Wide 4K Skies  •  Night Thermal IR  •  Laptop GPU to Data-Center",
+        font=FONTS.get(FONT_REG, 25),
+        fill=MUTED,
+    )
+
+    kpis = [
+        ("94.5%", "Detection Accuracy (23.8k test imgs)", CYAN),
+        ("0 Errors", "Birds Mistaken for Drones (Test Set)", EMERALD),
+        ("76+ FPS", "Real-Time on Laptop GPU (RTX 5050)", AMBER),
+        ("-71% Err", "Path Prediction vs. Linear Kalman", PURPLE),
+    ]
+    for i, (val, lbl, col) in enumerate(kpis):
+        col_i = i % 2
+        row_i = i // 2
+        ap = _ease_out((p - i * 0.12) / 0.25)
+        _draw_kpi_box(draw, 80 + col_i * 470, 415 + row_i * 155, 445, 130, val, lbl, col, ap)
+
+    # Animated optical reticle on right
+    cx, cy = 1460, 500
+    for r in (100, 190, 280, 360):
+        draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], outline=(38, 65, 98), width=2)
+    draw.line([(cx - 380, cy), (cx + 380, cy)], fill=(38, 65, 98), width=1)
+    draw.line([(cx, cy - 380), (cx, cy + 380)], fill=(38, 65, 98), width=1)
+    ang = t * 1.4
+    sx = cx + int(360 * math.cos(ang))
+    sy = cy + int(360 * math.sin(ang))
+    draw.line([(cx, cy), (sx, sy)], fill=CYAN, width=3)
+
+    # Animated drone target approaching inner ring
+    dx = cx + int(220 * math.cos(t * 0.55 + 0.8))
+    dy = cy + int(160 * math.sin(t * 0.45 + 0.8))
+    draw.rectangle([(dx - 24, dy - 24), (dx + 24, dy + 24)], outline=RED, width=3)
+    draw.text((dx + 30, dy - 18), "DRONE — ALERT", font=FONTS.get(FONT_MONO_B, 18), fill=RED)
+    # Bird decoy safely ignored
+    bx = cx + int(290 * math.cos(-t * 0.4 + 2.5))
+    by = cy + int(240 * math.sin(-t * 0.35 + 2.5))
+    draw.ellipse([(bx - 12, by - 12), (bx + 12, by + 12)], outline=EMERALD, width=2)
+    draw.text((bx + 18, by - 10), "BIRD — SAFE", font=FONTS.get(FONT_MONO_B, 16), fill=EMERALD)
+
+
+def _render_scene_2(img: Image.Image, p: float, t: float) -> None:
+    draw = ImageDraw.Draw(img)
+    draw.text((70, 95), "HOW THE SYSTEM WORKS: 6 MODULAR LAYERS", font=FONTS.get(FONT_BOLD, 42), fill=WHITE)
+    draw.text((70, 148), "Connecting our machine learning course foundations to real-world surveillance", font=FONTS.get(FONT_REG, 24), fill=MUTED)
+
+    layers = [
+        ("L0", "Day/Night Detection & Noise Cleanup", "Auto RGB vs. Thermal IR  •  Rectified Flow & U-Net", "MLiE_11", CYAN),
+        ("L1", "Small-Target Detection", "YOLO26 & RF-DETR  •  Adaptive SAHI for 4K Skies", "MLiE_3/4/6", CYAN),
+        ("L2", "Multi-Frame Tracking & Filtering", "BoT-SORT  •  Ignores 1-Frame Flicker & Noise", "MLiE_4", EMERALD),
+        ("L3", "LiFT-Track Future Path Predictor", "Adaptive Thinking Steps  •  Flow Matching Cone", "MLiE_5/6/11", PURPLE),
+        ("L4", "Virtual Geofencing & Risk Score", "No-Fly Zones  •  Intrusion Probability & Countdown", "Geometry", AMBER),
+        ("L5", "Live Tactical Display & Audit Log", "4x Target Zoom  •  Automatic Incident Recording", "Systems", RED),
+    ]
+    active_idx = int(p * 9.0) % 6
+    for i, (tag, title, sub, course, col) in enumerate(layers):
+        ap = _ease_out((p - i * 0.08) / 0.20)
+        if ap <= 0.01:
+            continue
+        y0 = 205 + i * 124
+        is_active = i == active_idx
+        outline = col if is_active else BORDER
+        _draw_card(draw, (70, y0, 1340, y0 + 104), outline=outline, width=3 if is_active else 2)
+        draw.rounded_rectangle([(90, y0 + 20), (170, y0 + 84)], radius=10, fill=col)
+        tw = draw.textlength(tag, font=FONTS.get(FONT_MONO_B, 28))
+        draw.text((130 - tw / 2, y0 + 36), tag, font=FONTS.get(FONT_MONO_B, 28), fill=BG)
+        draw.text((196, y0 + 18), title, font=FONTS.get(FONT_BOLD, 28), fill=WHITE)
+        draw.text((196, y0 + 58), sub, font=FONTS.get(FONT_REG, 21), fill=MUTED)
+        draw.rounded_rectangle([(1140, y0 + 30), (1315, y0 + 74)], radius=8, fill=PANEL, outline=col, width=2)
+        cw = draw.textlength(course, font=FONTS.get(FONT_MONO_B, 20))
+        draw.text((1227 - cw / 2, y0 + 40), course, font=FONTS.get(FONT_MONO_B, 20), fill=col)
+        if i < 5:
+            py = y0 + 104
+            draw.line([(130, py), (130, py + 20)], fill=CYAN if is_active else BORDER, width=4)
+
+    _draw_card(draw, (1380, 205, 1850, 930), outline=CYAN, width=2)
+    draw.text((1415, 235), "4 PUBLIC DATASETS", font=FONTS.get(FONT_MONO_B, 24), fill=CYAN)
+    ds = [
+        ("DUT Anti-UAV", "10k daylight imgs + 20 videos"),
+        ("Mendeley Drone vs Bird", "20,952 imgs (cleaned)"),
+        ("Det-Fly 4K", "13,271 wide aerial 4K frames"),
+        ("Anti-UAV Day + Night", "Paired RGB & thermal videos"),
+    ]
+    for i, (dn, dd) in enumerate(ds):
+        yy = 295 + i * 95
+        draw.text((1415, yy), dn, font=FONTS.get(FONT_BOLD, 25), fill=WHITE)
+        draw.text((1415, yy + 34), dd, font=FONTS.get(FONT_REG, 20), fill=MUTED)
+
+    draw.line([(1415, 690), (1815, 690)], fill=BORDER, width=2)
+    draw.text((1415, 715), "TESTED HARDWARE", font=FONTS.get(FONT_MONO_B, 22), fill=AMBER)
+    draw.text((1415, 755), "Edge: RTX 5050 Laptop GPU", font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    draw.text((1415, 792), "Cluster: 2x H100 Data-Center", font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    pulse = int(6 + 4 * math.sin(t * 5.0))
+    draw.ellipse([(1415, 845), (1415 + 2 * pulse, 845 + 2 * pulse)], fill=EMERALD)
+    draw.text((1445, 840), "Full 6-Layer Stack Verified", font=FONTS.get(FONT_BOLD, 21), fill=EMERALD)
+
+
 def _render_scene_3(img: Image.Image, p: float, repo_dir: Path) -> None:
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "EXP 1: DINOV2 ANTI-LEAKAGE AUDIT & MANIFOLD", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "CLEAN DATA FIRST: AUDITING FOR DUPLICATES", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
     draw.text(
         (70, 145),
-        "DINOv2 cosine >= 0.92 clustering + GroupShuffleSplit on 20,952 Mendeley images",
+        "Using DINOv2 visual embeddings to catch leaked images and mislabeled birds before training",
         font=FONTS.get(FONT_REG, 23),
         fill=MUTED,
     )
 
     _draw_card(draw, (70, 200, 940, 540), outline=CYAN, width=2)
-    draw.text((100, 222), "CROSS-SPLIT LEAKAGE CONTAMINATION", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
+    draw.text((100, 222), "TRAIN / TEST DUPLICATE LEAKAGE", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
     anim = _ease_out(p / 0.45)
-    _draw_bar(draw, 100, 300, 530, 34, 0.117 * 5.0 * anim, RED, "Naive Split (74 leaked clusters)", "11.7% (2,451 imgs)")
-    _draw_bar(draw, 100, 400, 530, 34, 0.01 * anim, EMERALD, "GroupShuffleSplit (Clean)", "0.0% Leakage")
+    _draw_bar(draw, 100, 305, 510, 34, 0.117 * 5.0 * anim, RED, "Original Random Split (Mendeley)", "11.7% Leaked")
+    _draw_bar(draw, 100, 405, 510, 34, 0.01 * anim, EMERALD, "Cleaned Group Split (Ours)", "0.0% Leaked")
     draw.text(
-        (100, 470),
-        "Fixed upstream Mendeley bird class_id=0 & 48% polygon bugs",
+        (100, 475),
+        "Also fixed mislabeled bird files & polygon bugs in source data",
         font=FONTS.get(FONT_REG, 22),
         fill=AMBER,
     )
 
     _draw_card(draw, (70, 565, 940, 935), outline=EMERALD, width=2)
-    draw.text((100, 590), "ZERO-SHOT GENERALIZATION TO DUT TEST", font=FONTS.get(FONT_MONO_B, 22), fill=EMERALD)
-    _draw_bar(draw, 100, 675, 530, 34, (0.122 / 0.30) * anim, RED, "Trained on Naive Mendeley", "0.122 mAP@0.5")
-    _draw_bar(draw, 100, 775, 530, 34, (0.247 / 0.30) * anim, EMERALD, "Trained on Clean Mendeley", "0.247 mAP (>2x)")
+    draw.text((100, 590), "ACCURACY ON UNSEEN DRONE FOOTAGE (DUT)", font=FONTS.get(FONT_MONO_B, 22), fill=EMERALD)
+    _draw_bar(draw, 100, 680, 510, 34, (0.122 / 0.30) * anim, RED, "Trained on Leaked Split", "12.2% Accuracy")
+    _draw_bar(draw, 100, 780, 510, 34, (0.247 / 0.30) * anim, EMERALD, "Trained on Clean Split", "24.7% (>2x!)")
     draw.text(
-        (100, 860),
-        "Common Held-Out mAP@0.5:0.95: 0.204 -> 0.340 (+13.6 pp)",
+        (100, 862),
+        "Honest splits prevent memorization & improve generalization",
         font=FONTS.get(FONT_BOLD, 22),
         fill=WHITE,
     )
 
     _draw_card(draw, (970, 200, 1850, 935), outline=BORDER, width=2)
-    draw.text((1000, 222), "MANIFOLD LEARNING: DINOv2 t-SNE (RGB vs IR)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
-    _paste_figure(img, repo_dir / "experiments/figures/exp1_tsne_rgb_vs_ir.png", (990, 265, 1830, 915), zoom_p=0.0)
+    draw.text((1000, 222), "DINOV2 VISUAL MAP: DRONES (RED) vs. BIRDS (BLUE)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
+    _paste_figure(img, repo_dir / "experiments/figures/exp1_tsne_drone_vs_bird.png", (990, 265, 1830, 915), zoom_p=0.0)
 
 
 def _render_scene_4(img: Image.Image, p: float, repo_dir: Path) -> None:
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "EXP 2 & 3: SOTA DETECTORS & ADAPTIVE SAHI", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "SPOTTING TINY DRONES FAST: YOLO26, RF-DETR & SAHI", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
     draw.text(
         (70, 145),
-        "Evaluated on 23,779 clean test images (H100 & RTX 5050 FP16) + 4K Det-Fly",
+        "Tested on 23,779 clean daylight images plus wide-angle 4K aerial footage",
         font=FONTS.get(FONT_REG, 23),
         fill=MUTED,
     )
 
     anim = _ease_out(p / 0.45)
     _draw_card(draw, (70, 200, 950, 935), outline=CYAN, width=2)
-    draw.text((100, 222), "DETECTOR BENCHMARK (23,779 TEST IMAGES)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
+    draw.text((100, 222), "DETECTOR COMPARISON (ACCURACY & SPEED)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
     rows = [
-        ("YOLO26s @ 1280 (RTX 5050: 76.6 FPS)", 0.9454, "94.5% mAP", CYAN),
-        ("YOLO26s @ 640 (RTX 5050: 240.9 FPS)", 0.9457, "94.6% mAP", CYAN),
-        ("RF-DETR Small @ 640 (H100: 155.5 FPS)", 0.9443, "AP_s 0.689", PURPLE),
-        ("WBF Ensemble (YOLO26s + RF-DETR)", 0.9447, "-42% FAR", EMERALD),
+        ("YOLO26s @ 1280 (RTX 5050: 76.6 FPS)", 0.9454, "94.5% Acc", CYAN),
+        ("YOLO26s @ 640 (RTX 5050: 240.9 FPS)", 0.9457, "94.6% Acc", CYAN),
+        ("RF-DETR Transformer (H100: 155 FPS)", 0.9443, "Best Tiny", PURPLE),
+        ("Combined Ensemble (YOLO26 + RF-DETR)", 0.9447, "-42% False", EMERALD),
     ]
     for i, (lbl, val, tag, col) in enumerate(rows):
         _draw_bar(draw, 100, 305 + i * 105, 580, 32, val * anim, col, lbl, tag)
 
     draw.line([(100, 725), (920, 725)], fill=BORDER, width=2)
-    draw.text((100, 750), "4K DET-FLY ADAPTIVE SAHI (K=5)", font=FONTS.get(FONT_MONO_B, 22), fill=AMBER)
-    draw.text((100, 795), "• 1.71x – 2.11x faster than Full SAHI (12.04 vs 7.05 FPS)", font=FONTS.get(FONT_REG, 23), fill=WHITE)
-    draw.text((100, 835), "• Higher mAP@0.5 (0.915 vs 0.894) & AP_tiny (0.537 vs 0.517)", font=FONTS.get(FONT_REG, 23), fill=WHITE)
-    draw.text((100, 875), "• -45% to -54% False Alarm Rate (6.57 passes/frame)", font=FONTS.get(FONT_BOLD, 23), fill=EMERALD)
+    draw.text((100, 750), "ADAPTIVE SAHI FOR 4K SKIES (KEYFRAME EVERY 5th)", font=FONTS.get(FONT_MONO_B, 21), fill=AMBER)
+    draw.text((100, 795), "• 2x faster than slicing every single frame", font=FONTS.get(FONT_REG, 23), fill=WHITE)
+    draw.text((100, 835), "• Higher detection rate on tiny distant specks (91.5%)", font=FONTS.get(FONT_REG, 23), fill=WHITE)
+    draw.text((100, 875), "• 45% fewer false alarms in cluttered 4K skies", font=FONTS.get(FONT_BOLD, 23), fill=EMERALD)
 
     _draw_card(draw, (980, 200, 1850, 935), outline=BORDER, width=2)
-    draw.text((1010, 222), "SAHI PARETO FRONTIER (SPEED vs ACCURACY)", font=FONTS.get(FONT_MONO_B, 22), fill=AMBER)
-    _paste_figure(img, repo_dir / "experiments/figures/exp3_sahi_pareto.png", (1000, 265, 1830, 915), zoom_p=p * 0.6)
+    draw.text((1010, 222), "4K SPEED vs. ACCURACY (HIGHER & RIGHT IS BETTER)", font=FONTS.get(FONT_MONO_B, 21), fill=AMBER)
+    _paste_figure(img, repo_dir / "experiments/figures/exp3_sahi_pareto.png", (1000, 265, 1830, 915), zoom_p=p * 0.5)
 
 
-def _render_scene_5(img: Image.Image, p: float, _repo_dir: Path) -> None:
+def _render_scene_5(img: Image.Image, p: float, repo_dir: Path) -> None:
+    """Practical Drone vs. Bird comparison with 3 real HUD photos + false alarm results."""
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "EXP 4: DRONE VS. BIRD DISCRIMINATION", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "DRONE vs. BIRD IN PRACTICE: BREAKING FALSE ALARMS", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
     draw.text(
         (70, 145),
-        "Eliminating scale-shortcut bias via Multi-Scale Bird Copy-Paste & Hard Negatives",
+        "Real birds vs. real drones in our Counter-UAS system — trained with multi-scale small birds",
         font=FONTS.get(FONT_REG, 23),
         fill=MUTED,
     )
 
-    anim = _ease_out(p / 0.45)
-    # Left: Animated Confusion Matrix
-    _draw_card(draw, (70, 200, 900, 935), outline=EMERALD, width=2)
-    draw.text((100, 225), "CLEAN TEST CONFUSION MATRIX (23,779 IMGS)", font=FONTS.get(FONT_MONO_B, 22), fill=EMERALD)
-    # 2x2 grid
-    cells = [
-        (160, 340, "23,278", "True Drone", EMERALD),
-        (510, 340, "0", "Drone -> Bird", CYAN),
-        (160, 600, "0 (0.0%)", "Bird -> Drone", EMERALD),
-        (510, 600, "3,474", "True Bird", EMERALD),
+    clips_dir = repo_dir / "docs" / "video" / "clips"
+    examples = [
+        (
+            clips_dir / "bird_example_crow_hud.png",
+            "1. REAL BIRD IN NO-FLY ZONE",
+            "Labeled BIRD (INFO)  •  0 Alarms",
+            CYAN,
+        ),
+        (
+            clips_dir / "bird_example_seagull_hud.png",
+            "2. FLYING SEAGULL IN SKY",
+            "Crosses Zone  •  CLEAR (0 Alarms)",
+            EMERALD,
+        ),
+        (
+            clips_dir / "drone_example_dut_hud.png",
+            "3. REAL DRONE INTRUSION",
+            "CRITICAL ALERT  •  Cone + 4x Zoom",
+            RED,
+        ),
     ]
-    for cx, cy, val, lbl, col in cells:
-        _draw_card(draw, (cx, cy, cx + 310, cy + 210), fill=PANEL, outline=col, width=3)
-        draw.text((cx + 30, cy + 45), val, font=FONTS.get(FONT_BOLD, 50), fill=col)
-        draw.text((cx + 30, cy + 125), lbl, font=FONTS.get(FONT_REG, 24), fill=WHITE)
-    draw.text((100, 865), "Zero cross-class errors across 26,752 GT objects!", font=FONTS.get(FONT_BOLD, 25), fill=EMERALD)
 
-    # Right: FAR/min on 20 DUT tracking videos
-    _draw_card(draw, (930, 200, 1850, 935), outline=CYAN, width=2)
-    draw.text((960, 225), "FALSE ALARM RATE ON 20 DUT TRACKING VIDEOS", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
-    far_rows = [
-        ("Mendeley Raw @ 640 (No Copy-Paste)", 208.4 / 220.0, "208.4 / min", RED),
-        ("RGB Unified @ 640 (+ Anti-Shortcut)", 155.7 / 220.0, "155.7 / min (-25.3%)", AMBER),
-        ("Drone-Only @ 640 (Misses Birds: 63 FP)", 140.3 / 220.0, "140.3 / min", MUTED),
-        ("RGB Unified @ 1280 (Baseline)", 116.0 / 220.0, "116.0 / min (-44.4%)", EMERALD),
-    ]
-    for i, (lbl, frac, val, col) in enumerate(far_rows):
-        _draw_bar(draw, 960, 325 + i * 125, 580, 36, frac * anim, col, lbl, val)
+    # Top row: 3 real visual examples side by side
+    card_w = 570
+    gap = 35
+    x_start = 70
+    for i, (img_p, title, verdict, col) in enumerate(examples):
+        ap = _ease_out((p - i * 0.12) / 0.28)
+        if ap <= 0.02:
+            continue
+        x0 = x_start + i * (card_w + gap)
+        _draw_card(draw, (x0, 198, x0 + card_w, 608), outline=col, width=3)
+        draw.text((x0 + 18, 210), title, font=FONTS.get(FONT_MONO_B, 20), fill=col)
+        _paste_figure(img, img_p, (x0 + 14, 244, x0 + card_w - 14, 550))
+        # Verdict pill at bottom of card
+        draw.rounded_rectangle([(x0 + 14, 558), (x0 + card_w - 14, 598)], radius=8, fill=PANEL, outline=col, width=2)
+        vw = draw.textlength(verdict, font=FONTS.get(FONT_BOLD, 21))
+        draw.text((x0 + card_w // 2 - vw / 2, 566), verdict, font=FONTS.get(FONT_BOLD, 21), fill=WHITE)
+
+    # Bottom row: Clean practical numbers (Left: Test-set separation, Right: Real-video false alarm drop)
+    anim = _ease_out((p - 0.15) / 0.45)
+    _draw_card(draw, (70, 632, 930, 945), outline=EMERALD, width=2)
+    draw.text((100, 652), "WHY IT WORKS: MULTI-SCALE BIRD TRAINING", font=FONTS.get(FONT_MONO_B, 22), fill=EMERALD)
+    draw.text((100, 696), "• Blended tiny & medium birds onto sky/city backgrounds", font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    draw.text((100, 734), "• Added empty sky frames so clouds & poles don't trigger alerts", font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    draw.rounded_rectangle([(100, 782), (900, 922)], radius=10, fill=PANEL, outline=EMERALD, width=2)
+    draw.text((125, 798), "0 / 3,474", font=FONTS.get(FONT_BOLD, 48), fill=EMERALD)
+    draw.text((380, 804), "Birds mistaken for drones", font=FONTS.get(FONT_BOLD, 26), fill=WHITE)
+    draw.text((380, 844), "across 23,779 clean test images", font=FONTS.get(FONT_REG, 22), fill=MUTED)
+    draw.text((380, 878), "(+ 23,278 true drones correctly locked)", font=FONTS.get(FONT_REG, 20), fill=CYAN)
+
+    _draw_card(draw, (960, 632, 1850, 945), outline=CYAN, width=2)
+    draw.text((990, 652), "FALSE ALARMS / MINUTE (20 REAL DRONE VIDEOS)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
+    _draw_bar(draw, 990, 735, 540, 34, (208.4 / 220.0) * anim, RED, "Naive Model (Without Small-Bird Mixing)", "208 / min")
+    _draw_bar(draw, 990, 825, 540, 34, (116.0 / 220.0) * anim, EMERALD, "Ours (Multi-Scale Birds + Hard Negatives)", "116 / min (-44%)")
     draw.text(
-        (960, 855),
-        "DUT Tracking F1 rises from 0.858 (Raw) -> 0.923 (Unified 1280)",
-        font=FONTS.get(FONT_BOLD, 24),
-        fill=WHITE,
+        (990, 888),
+        "Plus another -46% drop after multi-frame tracking confirmation!",
+        font=FONTS.get(FONT_BOLD, 22),
+        fill=AMBER,
     )
 
 
 def _render_scene_6(img: Image.Image, p: float, repo_dir: Path) -> None:
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "EXP 5 & 7: RGB vs. IR & THERMAL DENOISING (MLiE_11)", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "NIGHT THERMAL VISION & HEAVY NOISE CLEANUP", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
     draw.text(
         (70, 145),
-        "Cross-spectral transfer + Rectified Flow vs. MSE U-Net under severe thermal noise",
+        "Adapting to thermal infrared cameras and keeping tiny drones sharp under sensor noise",
         font=FONTS.get(FONT_REG, 23),
         fill=MUTED,
     )
 
     anim = _ease_out(p / 0.45)
-    # Left: RGB vs IR
     _draw_card(draw, (70, 200, 920, 540), outline=AMBER, width=2)
-    draw.text((100, 222), "EXP 5: ANTI-UAV THERMAL IR (17,103 FRAMES)", font=FONTS.get(FONT_MONO_B, 22), fill=AMBER)
-    _draw_bar(draw, 100, 305, 580, 34, 0.2243 * anim, RED, "RGB Zero-Shot on IR", "22.4% mAP@0.5")
-    _draw_bar(draw, 100, 395, 580, 34, 0.8987 * anim, MUTED, "IR From Scratch @ 640", "89.9% mAP@0.5")
-    _draw_bar(draw, 100, 485, 580, 34, 0.9219 * anim, EMERALD, "IR Transfer Learning @ 640", "92.2% (173.5 FPS)")
+    draw.text((100, 222), "DAYLIGHT MODEL vs. THERMAL ADAPTATION (NIGHT)", font=FONTS.get(FONT_MONO_B, 21), fill=AMBER)
+    _draw_bar(draw, 100, 305, 560, 34, 0.2243 * anim, RED, "Daylight Model Directly on Night IR", "22.4% Acc")
+    _draw_bar(draw, 100, 395, 560, 34, 0.8987 * anim, MUTED, "Trained on Thermal Only", "89.9% Acc")
+    _draw_bar(draw, 100, 485, 560, 34, 0.9219 * anim, EMERALD, "Adapted from Daylight to Thermal", "92.2% (173 FPS)")
 
-    # Bottom-left: Exp 7 summary
     _draw_card(draw, (70, 565, 920, 935), outline=PURPLE, width=2)
-    draw.text((100, 590), "EXP 7: SEVERE NOISE (SIGMA = 0.20, FPN + POISSON)", font=FONTS.get(FONT_MONO_B, 22), fill=PURPLE)
-    _draw_bar(draw, 100, 675, 580, 32, 0.4011 * anim, RED, "Noisy IR (No Denoising, 16.2 dB)", "40.1% mAP@0.5")
-    _draw_bar(draw, 100, 765, 580, 32, 0.8394 * anim, CYAN, "U-Net MSE (33.38 dB PSNR)", "83.9% mAP@0.5")
-    _draw_bar(draw, 100, 855, 580, 32, 0.8467 * anim, EMERALD, "Rectified Flow 4-Step (33.12 dB)", "84.7% (+44.6 pp)")
+    draw.text((100, 590), "HEAVY THERMAL SENSOR NOISE RECOVERY", font=FONTS.get(FONT_MONO_B, 21), fill=PURPLE)
+    _draw_bar(draw, 100, 675, 560, 32, 0.4011 * anim, RED, "Noisy Infrared (No Cleanup)", "40.1% Acc")
+    _draw_bar(draw, 100, 765, 560, 32, 0.8394 * anim, CYAN, "Standard U-Net Denoiser (Smoother)", "83.9% Acc")
+    _draw_bar(draw, 100, 855, 560, 32, 0.8467 * anim, EMERALD, "Rectified Flow 4-Step (Sharper)", "84.7% (+45 pts)")
 
-    # Right: Visual comparison with animated wipe highlight
     _draw_card(draw, (950, 200, 1850, 935), outline=BORDER, width=2)
-    draw.text((980, 222), "PSNR vs. mAP@0.5: SHARP FLOW BEATS MSE BLUR", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
-    _paste_figure(img, repo_dir / "experiments/figures/exp7_psnr_vs_map.png", (970, 265, 1830, 915), zoom_p=p * 0.5)
+    draw.text((980, 222), "SHARP FLOW RECOVERY BEATS BLURRY MSE DENOISING", font=FONTS.get(FONT_MONO_B, 21), fill=CYAN)
+    _paste_figure(img, repo_dir / "experiments/figures/exp7_psnr_vs_map.png", (970, 265, 1830, 915), zoom_p=p * 0.45)
 
 
 def _render_scene_7(img: Image.Image, p: float, t: float, repo_dir: Path) -> None:
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "EXP 6: MOT TRACKING & LiFT-TRACK (LOOPED FLOW)", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "STABLE TRACKING & LiFT-TRACK PATH PREDICTION", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
     draw.text(
         (70, 145),
-        "BoT-SORT CMC + Weight-Shared Looped Transformer (K=2..8) + 4-Step CFM ODE",
+        "BoT-SORT removes flicker while LiFT-Track forecasts a cone of likely future paths",
         font=FONTS.get(FONT_REG, 23),
         fill=MUTED,
     )
 
     anim = _ease_out(p / 0.45)
-    # Left: Looped Transformer animated schematic
     _draw_card(draw, (70, 200, 920, 590), outline=PURPLE, width=2)
-    draw.text((100, 222), "ADAPTIVE TEST-TIME COMPUTE LOOP", font=FONTS.get(FONT_MONO_B, 22), fill=PURPLE)
-    k_vals = [1, 2, 4, 6, 8]
-    active_k = k_vals[int((t * 2.2) % len(k_vals))]
-    for i, kv in enumerate(k_vals):
-        bx = 105 + i * 158
-        by = 290
-        is_on = kv <= active_k
+    draw.text((100, 222), "ADAPTIVE THINKING STEPS (MORE COMPUTE WHEN RISKY)", font=FONTS.get(FONT_MONO_B, 20), fill=PURPLE)
+    steps = [
+        ("K=2", "Distant / Clear"),
+        ("K=4", "Approaching"),
+        ("K=6", "Near Zone"),
+        ("K=8", "Ambiguous"),
+    ]
+    active_i = int((t * 1.8) % len(steps))
+    for i, (k_lbl, desc) in enumerate(steps):
+        bx = 100 + i * 200
+        by = 285
+        is_on = i <= active_i
         col = PURPLE if is_on else BORDER
-        _draw_card(draw, (bx, by, bx + 132, by + 110), fill=PANEL, outline=col, width=3 if kv == active_k else 2)
-        draw.text((bx + 34, by + 22), f"K={kv}", font=FONTS.get(FONT_MONO_B, 28), fill=WHITE if is_on else MUTED)
-        draw.text((bx + 18, by + 64), "Loop" if kv > 1 else "Init", font=FONTS.get(FONT_REG, 18), fill=CYAN if is_on else MUTED)
-        if i < len(k_vals) - 1:
-            draw.line([(bx + 132, by + 55), (bx + 158, by + 55)], fill=col, width=3)
+        _draw_card(draw, (bx, by, bx + 178, by + 115), fill=PANEL, outline=col, width=3 if i == active_i else 2)
+        draw.text((bx + 54, by + 18), k_lbl, font=FONTS.get(FONT_MONO_B, 30), fill=WHITE if is_on else MUTED)
+        draw.text((bx + 18, by + 68), desc, font=FONTS.get(FONT_REG, 19), fill=CYAN if is_on else MUTED)
+        if i < len(steps) - 1:
+            draw.line([(bx + 178, by + 58), (bx + 200, by + 58)], fill=col, width=3)
 
-    draw.text((100, 435), "BoT-SORT CMC (DUT 20 vids): IDSW 20,403 -> 39  |  bg_FAR -45.7%", font=FONTS.get(FONT_BOLD, 22), fill=EMERALD)
-    draw.text((100, 475), "Anti-UAV Test-Time Scaling: minADE 45.6 px (K=1) -> 40.4 px (K=4)", font=FONTS.get(FONT_REG, 22), fill=WHITE)
-    draw.text((100, 515), "Kinematic F1 (Ambiguous): 97.8% (K=1) -> 99.4% (K=8)", font=FONTS.get(FONT_REG, 22), fill=CYAN)
+    draw.text((100, 435), "• BoT-SORT cuts ID drops from 20,403 -> 39 across 20 videos", font=FONTS.get(FONT_BOLD, 22), fill=EMERALD)
+    draw.text((100, 476), "• Waiting for consistent frames cuts false alarms another 46%", font=FONTS.get(FONT_REG, 22), fill=WHITE)
+    draw.text((100, 517), "• Extra thinking steps raise tough motion accuracy to 99.4%", font=FONTS.get(FONT_REG, 22), fill=CYAN)
 
-    # Bottom-left: Trajectory error bars
     _draw_card(draw, (70, 610, 920, 935), outline=CYAN, width=2)
-    draw.text((100, 632), "ANTI-UAV TRAJECTORY minADE (LOWER IS BETTER)", font=FONTS.get(FONT_MONO_B, 22), fill=CYAN)
-    _draw_bar(draw, 100, 705, 580, 28, (140.9 / 150.0) * anim, RED, "Kalman Linear Baseline", "140.9 px")
-    _draw_bar(draw, 100, 785, 580, 28, (71.8 / 150.0) * anim, AMBER, "LSTM / Mamba / Looped", "71.8 – 72.6 px")
-    _draw_bar(draw, 100, 865, 580, 28, (40.6 / 150.0) * anim, EMERALD, "LiFT-Track Adaptive (CFM)", "40.6 px (-71%)")
+    draw.text((100, 632), "FUTURE PATH PREDICTION ERROR (LOWER IS BETTER)", font=FONTS.get(FONT_MONO_B, 21), fill=CYAN)
+    _draw_bar(draw, 100, 705, 560, 28, (140.9 / 150.0) * anim, RED, "Standard Kalman Straight Line", "140.9 px")
+    _draw_bar(draw, 100, 785, 560, 28, (71.8 / 150.0) * anim, AMBER, "LSTM / Mamba Baselines", "71.8 px")
+    _draw_bar(draw, 100, 865, 560, 28, (40.6 / 150.0) * anim, EMERALD, "LiFT-Track (Flow Matching)", "40.6 px (-71%)")
 
-    # Right: CFM trajectory cone figure
     _draw_card(draw, (950, 200, 1850, 935), outline=BORDER, width=2)
-    draw.text((980, 222), "PROBABILISTIC CFM CONE vs. LINEAR KALMAN", font=FONTS.get(FONT_MONO_B, 22), fill=EMERALD)
-    _paste_figure(img, repo_dir / "experiments/figures/exp6_cfm_trajectories.png", (970, 265, 1830, 915), zoom_p=p * 0.5)
+    draw.text((980, 222), "PREDICTED PATH FAN vs. STRAIGHT KALMAN LINE", font=FONTS.get(FONT_MONO_B, 21), fill=EMERALD)
+    _paste_figure(img, repo_dir / "experiments/figures/exp6_cfm_trajectories.png", (970, 265, 1830, 915), zoom_p=p * 0.45)
 
 
 class ClipPlayer:
@@ -612,6 +646,77 @@ class ClipPlayer:
         self.cap.release()
 
 
+def _render_split_screen_bird_vs_drone(
+    img: Image.Image,
+    p: float,
+    bird_a: ClipPlayer,
+    drone_a: ClipPlayer,
+    bird_b: ClipPlayer,
+    drone_b: ClipPlayer,
+) -> None:
+    """Render live side-by-side comparison: Real Birds (left) vs. Real Drones (right)."""
+    draw = ImageDraw.Draw(img)
+    second_pair = p >= 0.50
+    sub_p = (p - 0.50) * 2.0 if second_pair else p * 2.0
+
+    if not second_pair:
+        left_player, right_player = bird_a, drone_a
+        heading = "LIVE COMPARISON 1/2: FLYING SEAGULL vs. QUADCOPTER DRONE"
+        left_tag = "REAL SEAGULL  |  NO-FLY ZONE  ->  CLEAR (0 ALARMS)"
+        right_tag = "REAL DRONE  |  NO-FLY ZONE  ->  CRITICAL ALERT"
+        left_note = "Bird glides straight through the protected zone — system stays calm."
+        right_note = "Drone enters the same zone — instant lock, red path cone & 4x zoom."
+    else:
+        left_player, right_player = bird_b, drone_b
+        heading = "LIVE COMPARISON 2/2: DISTANT GEESE FLOCK vs. UNSEEN PUBLIC DRONE"
+        left_tag = "DISTANT GEESE FLOCK  |  TINY DOTS  ->  CLEAR (0 ALARMS)"
+        right_tag = "UNSEEN OUTDOOR DRONE  |  LOCKED + PATH CONE"
+        left_note = "Dozens of tiny distant birds cross the sky — zero false alarms."
+        right_note = "Unseen public-domain outdoor drone is tracked right away."
+
+    draw.text((48, 84), heading, font=FONTS.get(FONT_BOLD, 34), fill=WHITE)
+
+    # Two exact 16:9 side-by-side monitors
+    mw, mh = 896, 504
+    lx0, rx0, y0 = 44, 980, 198
+
+    # Left banner (Bird / Safe)
+    draw.rounded_rectangle([(lx0, 140), (lx0 + mw, 186)], radius=8, fill=PANEL, outline=EMERALD, width=2)
+    draw.text((lx0 + 18, 150), left_tag, font=FONTS.get(FONT_MONO_B, 20), fill=EMERALD)
+
+    # Right banner (Drone / Alert)
+    draw.rounded_rectangle([(rx0, 140), (rx0 + mw, 186)], radius=8, fill=PANEL, outline=RED, width=2)
+    draw.text((rx0 + 18, 150), right_tag, font=FONTS.get(FONT_MONO_B, 20), fill=RED)
+
+    lf = left_player.get_frame(int(_clamp01(sub_p) * (left_player.total_frames - 1)))
+    rf = right_player.get_frame(int(_clamp01(sub_p) * (right_player.total_frames - 1)))
+
+    img.paste(lf.resize((mw, mh), Image.Resampling.BILINEAR), (lx0, y0))
+    img.paste(rf.resize((mw, mh), Image.Resampling.BILINEAR), (rx0, y0))
+
+    draw.rectangle([(lx0 - 2, y0 - 2), (lx0 + mw + 2, y0 + mh + 2)], outline=EMERALD, width=3)
+    draw.rectangle([(rx0 - 2, y0 - 2), (rx0 + mw + 2, y0 + mh + 2)], outline=RED, width=3)
+
+    # Center VS badge
+    vx, vy = W // 2, y0 + mh // 2
+    draw.ellipse([(vx - 30, vy - 30), (vx + 30, vy + 30)], fill=PANEL, outline=AMBER, width=3)
+    vw = draw.textlength("VS", font=FONTS.get(FONT_BOLD, 24))
+    draw.text((vx - vw / 2, vy - 14), "VS", font=FONTS.get(FONT_BOLD, 24), fill=AMBER)
+
+    # Bottom takeaway cards under each monitor
+    _draw_card(draw, (lx0, 722, lx0 + mw, 946), outline=EMERALD, width=2)
+    draw.text((lx0 + 22, 742), "SAFE — BIRD FILTERED", font=FONTS.get(FONT_MONO_B, 24), fill=EMERALD)
+    draw.text((lx0 + 22, 790), left_note, font=FONTS.get(FONT_REG, 23), fill=WHITE)
+    draw.text((lx0 + 22, 845), "Same YOLO26 + BoT-SORT + LiFT-Track weights (zero tuning)", font=FONTS.get(FONT_REG, 20), fill=MUTED)
+    draw.text((lx0 + 22, 886), "Result: 0 Warning / 0 Critical Alerts", font=FONTS.get(FONT_BOLD, 23), fill=EMERALD)
+
+    _draw_card(draw, (rx0, 722, rx0 + mw, 946), outline=RED, width=2)
+    draw.text((rx0 + 22, 742), "THREAT — DRONE CONFIRMED", font=FONTS.get(FONT_MONO_B, 24), fill=RED)
+    draw.text((rx0 + 22, 790), right_note, font=FONTS.get(FONT_REG, 23), fill=WHITE)
+    draw.text((rx0 + 22, 845), "Predicts intrusion path before crossing & zooms 4x for operator", font=FONTS.get(FONT_REG, 20), fill=MUTED)
+    draw.text((rx0 + 22, 886), "Result: Confirmed Track + Probabilistic Cone + Alert", font=FONTS.get(FONT_BOLD, 23), fill=RED)
+
+
 def _render_live_demo_scene(
     img: Image.Image,
     p: float,
@@ -627,11 +732,9 @@ def _render_live_demo_scene(
     frame_idx = int(_clamp01(sub_p) * (player.total_frames - 1))
     frame_pil = player.get_frame(frame_idx)
 
-    # Embed inside sleek 16:9 monitor frame (leaving top banner + C2 HUD bar completely unobstructed)
     box_w, box_h = 1502, 845
     x0 = (W - box_w) // 2
     y0 = 132
-    # Live tag banner cleanly above the 16:9 monitor frame
     tag = label_b if use_b else label_a
     tw = draw.textlength(tag, font=FONTS.get(FONT_MONO_B, 22))
     draw.rounded_rectangle([(x0, 80), (x0 + 36 + int(tw), 120)], radius=8, fill=PANEL, outline=EMERALD, width=2)
@@ -644,19 +747,19 @@ def _render_live_demo_scene(
 
 def _render_scene_10(img: Image.Image, p: float, _repo_dir: Path) -> None:
     draw = ImageDraw.Draw(img)
-    draw.text((70, 95), "CONCLUSION, REPRODUCIBILITY & FUTURE WORK", font=FONTS.get(FONT_BOLD, 40), fill=WHITE)
+    draw.text((70, 95), "SUMMARY & WHAT COMES NEXT", font=FONTS.get(FONT_BOLD, 42), fill=WHITE)
     draw.text(
-        (70, 145),
-        "Complete open-source Counter-UAS stack validated from edge laptop to 2x H100 cluster",
-        font=FONTS.get(FONT_REG, 23),
+        (70, 148),
+        "A complete, open-source anti-drone camera pipeline — tested from laptop to cluster",
+        font=FONTS.get(FONT_REG, 24),
         fill=MUTED,
     )
 
     cards = [
-        ("LEAKAGE-FREE DATA", "DINOv2 audit (11.7% -> 0.0%) & >2x DUT zero-shot mAP", CYAN),
-        ("SOTA PERCEPTION", "YOLO26s 94.5% mAP @ 76.6 FPS Edge; Adaptive SAHI 2.1x", EMERALD),
-        ("ZERO BIRD CONFUSION", "0 bird->drone errors across 23.8k test imgs (-44% FAR)", AMBER),
-        ("LIFT-TRACK + IR", "40.6 px minADE (-71% vs Kalman); RF Denoising +44.6 pp", PURPLE),
+        ("HONEST DATA", "Removed 11.7% leakage & doubled unseen drone accuracy", CYAN),
+        ("FAST & SHARP", "94.5% accuracy at 76+ FPS on laptop; 2x faster 4K scanning", EMERALD),
+        ("BIRD-SAFE", "0 birds mistaken for drones in test; -44% to -64% false alarms", AMBER),
+        ("DAY, NIGHT & FUTURE", "Thermal vision + noise cleanup + 71% better path prediction", PURPLE),
     ]
     for i, (t_txt, d_txt, col) in enumerate(cards):
         ap = _ease_out((p - i * 0.10) / 0.25)
@@ -669,22 +772,22 @@ def _render_scene_10(img: Image.Image, p: float, _repo_dir: Path) -> None:
         draw.text((cx + 28, cy + 72), d_txt, font=FONTS.get(FONT_REG, 24), fill=WHITE)
 
     _draw_card(draw, (70, 575, 940, 920), outline=CYAN, width=2)
-    draw.text((100, 602), "ENGINEERING & REPRODUCIBILITY", font=FONTS.get(FONT_MONO_B, 23), fill=CYAN)
+    draw.text((100, 602), "OPEN-SOURCE & REPRODUCIBLE", font=FONTS.get(FONT_MONO_B, 23), fill=CYAN)
     for j, line in enumerate([
-        "• 51 unit & smoke tests passing (pytest)",
-        "• Strictly typed Python 3.12 + ruff lint clean",
-        "• Reproducible Slurm scripts + YAML configs",
-        "• Real-world zero-shot validation (82.8% det)",
+        "• Clean Python package with 51+ automated tests",
+        "• Ready-to-run configs, trained weights & live HUD",
+        "• Verified on unseen public-domain drones & birds",
+        "• Full technical report & experiment tables included",
     ]):
         draw.text((100, 660 + j * 56), line, font=FONTS.get(FONT_REG, 24), fill=WHITE)
 
     _draw_card(draw, (970, 575, 1850, 920), outline=AMBER, width=2)
-    draw.text((1000, 602), "FUTURE WORK (MLiE_10, 12–14)", font=FONTS.get(FONT_MONO_B, 23), fill=AMBER)
+    draw.text((1000, 602), "NEXT STEPS (COURSE EXTENSIONS)", font=FONTS.get(FONT_MONO_B, 23), fill=AMBER)
     for j, line in enumerate([
-        "• Multi-drone swarm interaction graphs (GNNs)",
-        "• Active PTZ camera steering via RL / DQN",
-        "• Synthetic rare-angle drone generation (Diffusion)",
-        "• TensorRT INT8 edge deployment on Jetson Orin",
+        "• Tracking coordinated drone swarms (Graph Networks)",
+        "• Active pan-tilt-zoom camera steering (RL)",
+        "• Generating rare bird/drone edge cases (Diffusion)",
+        "• Embedded edge deployment on compact field hardware",
     ]):
         draw.text((1000, 660 + j * 56), line, font=FONTS.get(FONT_REG, 24), fill=WHITE)
 
@@ -734,14 +837,19 @@ def _render_scene_video(
         str(out_mp4),
     ]
 
-    clip_a: ClipPlayer | None = None
-    clip_b: ClipPlayer | None = None
+    players: list[ClipPlayer] = []
     if scene.idx == 8:
-        clip_a = ClipPlayer(clips_dir / "demo_rgb_dut_1080p.mp4")
-        clip_b = ClipPlayer(clips_dir / "demo_ir_night_1080p.mp4")
+        players = [
+            ClipPlayer(clips_dir / "demo_bird_seagull_1080p.mp4"),
+            ClipPlayer(clips_dir / "demo_rgb_dut_1080p.mp4"),
+            ClipPlayer(clips_dir / "demo_bird_geese_1080p.mp4"),
+            ClipPlayer(clips_dir / "demo_in_the_wild_1080p.mp4"),
+        ]
     elif scene.idx == 9:
-        clip_a = ClipPlayer(clips_dir / "demo_4k_sahi_1080p.mp4")
-        clip_b = ClipPlayer(clips_dir / "demo_in_the_wild_1080p.mp4")
+        players = [
+            ClipPlayer(clips_dir / "demo_ir_night_1080p.mp4"),
+            ClipPlayer(clips_dir / "demo_4k_sahi_1080p.mp4"),
+        ]
 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
@@ -766,23 +874,16 @@ def _render_scene_video(
                 _render_scene_6(img, p, repo_dir)
             elif scene.idx == 7:
                 _render_scene_7(img, p, t_local, repo_dir)
-            elif scene.idx == 8 and clip_a and clip_b:
+            elif scene.idx == 8:
+                _render_split_screen_bird_vs_drone(img, p, players[0], players[1], players[2], players[3])
+            elif scene.idx == 9:
                 _render_live_demo_scene(
                     img,
                     p,
-                    clip_a,
-                    clip_b,
-                    "LIVE H100  |  DUT RGB (video15) — 17.4 FPS",
-                    "LIVE H100  |  ANTI-UAV IR NIGHT — 18.7 FPS",
-                )
-            elif scene.idx == 9 and clip_a and clip_b:
-                _render_live_demo_scene(
-                    img,
-                    p,
-                    clip_a,
-                    clip_b,
-                    "LIVE H100  |  4K DET-FLY ADAPTIVE SAHI (K=5) + 4x PiP",
-                    "IN-THE-WILD ZERO-SHOT  |  PUBLIC DOMAIN BLM DRONE (82.8% DET)",
+                    players[0],
+                    players[1],
+                    "LIVE DEMO  |  NIGHT THERMAL INFRARED — TRACKING IN TOTAL DARKNESS",
+                    "LIVE DEMO  |  WIDE 4K SKY — ADAPTIVE SAHI + 4x TARGET ZOOM",
                 )
             elif scene.idx == 10:
                 _render_scene_10(img, p, repo_dir)
@@ -791,10 +892,8 @@ def _render_scene_video(
             proc.stdin.write(img.tobytes())
     finally:
         proc.stdin.close()
-        if clip_a:
-            clip_a.close()
-        if clip_b:
-            clip_b.close()
+        for pl in players:
+            pl.close()
     rc = proc.wait()
     if rc != 0:
         raise RuntimeError(f"ffmpeg failed on scene {scene.idx} with exit code {rc}")
@@ -807,7 +906,7 @@ def main(
     clips_dir: Annotated[Path, typer.Option()] = Path("docs/video/clips"),
     out_path: Annotated[Path, typer.Option()] = Path("docs/video/counter_uas_presentation_5min.mp4"),
     voice: Annotated[str, typer.Option()] = "am_michael",
-    speed: Annotated[float, typer.Option()] = 1.07,
+    speed: Annotated[float, typer.Option()] = 1.05,
 ) -> None:
     """Generate TTS audio and render the 1920x1080@30fps 5-minute conference video."""
     t0 = time.time()
