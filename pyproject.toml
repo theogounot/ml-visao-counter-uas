@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "counter-uas"
 version = "0.1.0"
-description = "Passive Optical Counter-UAS Surveillance System with SOTA 2026 Perception, Adaptive SAHI, Looped Flow Transformer (LiFT-Track), and Probabilistic Geofencing"
+description = "Passive optical drone detection, tracking, trajectory forecasting and geofencing for RGB and thermal video"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
