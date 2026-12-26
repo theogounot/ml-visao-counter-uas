@@ -319,7 +319,7 @@ def main(
     showcase_panels.append(("RGB C2 — BoT-SORT + LiFT-Track CFM", _pick_showcase_frame(rgb_results)))
 
     # ------------------------------------------------------------------
-    # Demo 2: Thermal IR Night (Anti-UAV Test IR + YOLO26s-IR Transfer)
+    # Demo 2: Thermal IR (Anti-UAV Test IR + YOLO26s-IR Transfer)
     # ------------------------------------------------------------------
     anti_uav_root = base_dir / "data" / "raw" / "anti_uav"
     ir_mp4, ir_start, ir_gf = _find_anti_uav_ir_video(anti_uav_root, num_frames=75)
@@ -347,7 +347,7 @@ def main(
         )
         ir_results = ir_pipe.run_frames(
             ir_frames,
-            save_gif_path=assets_dir / "demo_ir_night.gif",
+            save_gif_path=assets_dir / "demo_ir_thermal.gif",
             gif_fps=12.0,
         )
         ir_summary = ir_pipe.profiler.summary()
@@ -365,7 +365,7 @@ def main(
             "warning_events": ir_inc["counts_by_threat"].get("WARNING", 0),
         }
     )
-    showcase_panels.append(("Thermal IR Night — YOLO26s-IR + CFM", _pick_showcase_frame(ir_results)))
+    showcase_panels.append(("Thermal IR — YOLO26s-IR + CFM", _pick_showcase_frame(ir_results)))
 
     # ------------------------------------------------------------------
     # Demo 3: 4K Det-Fly with Adaptive SAHI (K=5) + 4x PiP Zoom
